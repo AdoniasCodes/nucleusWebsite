@@ -37,9 +37,21 @@ export function WhyCambridgeBlock(props: WhyCambridgeProps) {
             {stats.map((s, i) => (
               <Reveal key={i} variant="scale" delay={i * 90}>
                 <div className="text-center">
-                  <p className="font-display text-4xl font-bold text-ochre sm:text-5xl">
-                    <CountUp value={s.value} />
-                  </p>
+                  {s.value.includes(' – ') ? (
+                    // A range like "Early Years – Year 9" may only break at the dash, never inside a word.
+                    <p className="font-display text-3xl font-bold leading-tight text-ochre sm:text-4xl">
+                      {s.value.split(' – ').map((part, j) => (
+                        <span key={j}>
+                          {j > 0 && ' '}
+                          <span className="inline-block whitespace-nowrap">{j > 0 ? `– ${part}` : part}</span>
+                        </span>
+                      ))}
+                    </p>
+                  ) : (
+                    <p className="font-display text-4xl font-bold text-ochre sm:text-5xl">
+                      <CountUp value={s.value} />
+                    </p>
+                  )}
                   <p className="mt-2 text-sm font-medium uppercase tracking-wide text-pale/75">{s.label}</p>
                 </div>
               </Reveal>

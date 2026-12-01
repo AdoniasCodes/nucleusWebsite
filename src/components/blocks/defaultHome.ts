@@ -89,7 +89,7 @@ export const defaultHomeLayout: RenderableBlock[] = [
     background: 'white',
     reveal: 'scale',
     eyebrow: 'Why Nucleus',
-    heading: 'Why Leaders Choose Nucleus',
+    heading: 'Why Parents Choose Nucleus',
     intro: 'A holistic, innovative environment that prepares children for a global future.',
     columns: '3',
     cards: [
