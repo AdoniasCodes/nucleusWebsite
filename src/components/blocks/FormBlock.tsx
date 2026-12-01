@@ -13,18 +13,19 @@ import { submitForm, type FormState } from '@/app/(frontend)/actions/submitForm'
 import { trackLead } from '@/lib/pixels'
 import { gradeLabel } from '@/components/admissions/applicationVariants'
 
-/** Grades served: Preschool through Year 9 (Grade 8). Used by the "Grade applying for" dropdown. */
+/** Year groups served: Early Years through Year 9. Used by the "Year group applying for" dropdown. */
 const GRADE_OPTIONS = [
-  'Preschool',
-  'KG',
-  'Grade 1',
-  'Grade 2',
-  'Grade 3',
-  'Grade 4',
-  'Grade 5',
-  'Grade 6',
-  'Grade 7',
-  'Grade 8',
+  'Early Year 1',
+  'Early Year 2',
+  'Year 1',
+  'Year 2',
+  'Year 3',
+  'Year 4',
+  'Year 5',
+  'Year 6',
+  'Year 7',
+  'Year 8',
+  'Year 9',
   'Not sure yet',
 ]
 
@@ -174,14 +175,14 @@ export function FormBlock(props: FormBlockType & { anchor?: string; formToken?: 
                 <Field label="Preferred campus">
                   <select name="preferredCampus" className={inputBase} defaultValue="">
                     <option value="">No preference</option>
-                    <option value="Mekanisa">Mekanisa Campus</option>
-                    <option value="Vatican">Vatican Campus</option>
+                    <option value="Mekanisa">Early Years Campus (Mekanisa)</option>
+                    <option value="Vatican">Primary and Middle School Campus (Vatican)</option>
                   </select>
                 </Field>
               ) : (
-                <Field label="Grade applying for">
+                <Field label="Year group applying for">
                   <select name="childGrade" className={inputBase} defaultValue="">
-                    <option value="">Select a grade…</option>
+                    <option value="">Select a year group…</option>
                     {GRADE_OPTIONS.map((g) => (
                       <option key={g} value={g}>
                         {gradeLabel(g)}

@@ -5,7 +5,7 @@ import { PRESCHOOL_PHONES, VATICAN_PHONES, phoneText, phoneTels } from '@/lib/ca
 /** Non-breaking spaces inside each phone number, so a card never wraps one across two lines. */
 const keepNumbersWhole = (text: string) => text.replace(/\+\d+(?: \d+)+/g, (n) => n.replace(/ /g, '\u00a0'))
 
-/** One primary "Call" button per campus (first number of each), preschool first. */
+/** One primary "Call" button per campus (first number of each), Early Years campus first. */
 const campusCallLinks = () =>
   [PRESCHOOL_PHONES, VATICAN_PHONES].map((set) => ({
     link: {
@@ -38,7 +38,7 @@ export const defaultPages: Record<string, DefaultPage> = {
     title: 'About',
     seoTitle: 'About Nucleus | International Cambridge Curriculum at Vatican, Addis Ababa',
     description:
-      'The story, mission and values behind Nucleus International Schools: from a trusted Addis preschool to the international Cambridge curriculum at Vatican.',
+      'The story, mission and values behind Nucleus International Schools: from a trusted Addis Early Years school to the international Cambridge curriculum at Vatican.',
     layout: [
       {
         blockType: 'hero',
@@ -99,7 +99,7 @@ export const defaultPages: Record<string, DefaultPage> = {
             iconName: 'Compass',
             title: 'Our Mission',
             description:
-              'To empower a generation of thinkers, creators, and problem solvers as self-aware, innovative leaders who navigate a globalized world with humility, compassion, and a heart for service.',
+              'To empower a generation of thinkers, creators, and problem solvers as self-aware, innovative leaders who navigate a globalised world with humility, compassion, and a heart for service.',
           },
           {
             iconName: 'Globe',
@@ -116,10 +116,10 @@ export const defaultPages: Record<string, DefaultPage> = {
         columns: '3',
         cards: [
           { iconName: 'Handshake', title: 'Honesty', description: 'Living and speaking with absolute truthfulness to build a community rooted in mutual trust.' },
-          { iconName: 'ShieldCheck', title: 'Integrity', description: 'Doing what is right, honorable, and ethical in all circumstances, even when no one is watching.' },
+          { iconName: 'ShieldCheck', title: 'Integrity', description: 'Doing what is right, honourable, and ethical in all circumstances, even when no one is watching.' },
           { iconName: 'Eye', title: 'Transparency', description: 'Maintaining open, clear, and visible communication with students, parents, and stakeholders.' },
           { iconName: 'Mountain', title: 'Resilience', description: 'Embracing challenges with grit, learning from mistakes, and persisting through obstacles to solve complex problems.' },
-          { iconName: 'Heart', title: 'Care', description: 'Putting the emotional, social, and physical well-being of every child at the center of all decisions.' },
+          { iconName: 'Heart', title: 'Care', description: 'Putting the emotional, social, and physical well-being of every child at the centre of all decisions.' },
           { iconName: 'Award', title: 'Excellence', description: 'Striving for the highest standards in innovation, academic growth, and personal achievement.' },
         ],
       },
@@ -186,7 +186,7 @@ export const defaultPages: Record<string, DefaultPage> = {
         columns: '3',
         cards: [
           { iconName: 'CalendarCheck', title: 'Dates', description: 'July 6 – August 12, 2026. Join for all six weeks or by the week.' },
-          { iconName: 'MapPin', title: 'Campuses', description: 'Mekanisa Campus and the Vatican Campus, Addis Ababa.' },
+          { iconName: 'MapPin', title: 'Campuses', description: 'Early Years Campus and Primary and Middle School Campus, Addis Ababa.' },
           { iconName: 'Sun', title: 'Ages', description: 'Open to children ages 4–14, grouped by age for the right challenge.' },
         ],
       },
@@ -217,7 +217,7 @@ export const defaultPages: Record<string, DefaultPage> = {
     title: 'Academics',
     seoTitle: 'International Cambridge Curriculum in Addis Ababa | Nucleus Academics',
     description:
-      'The international Cambridge curriculum at Nucleus, Addis Ababa: Early Years to Year 9 (Grade 8), with robotics, STEM, agriculture and multilingual learning.',
+      'The international Cambridge curriculum at Nucleus, Addis Ababa: Early Years to Year 9, with robotics, STEM, agriculture and multilingual learning.',
     layout: [
       {
         blockType: 'hero',
@@ -243,7 +243,7 @@ export const defaultPages: Record<string, DefaultPage> = {
           },
           {
             type: 'p',
-            text: 'We teach across three stages, growing with your child from their earliest years through to Year 9 (Grade 8).',
+            text: 'We teach across three stages, growing with your child from their earliest years through to Year 9.',
           },
         ],
       },
@@ -251,12 +251,21 @@ export const defaultPages: Record<string, DefaultPage> = {
         blockType: 'cardsGrid',
         background: 'mist',
         heading: 'The Stages',
-        intro: 'A continuous Cambridge journey from first steps to Year 9 (Grade 8).',
+        intro: 'A continuous Cambridge journey from first steps to Year 9.',
         columns: '3',
         cards: [
           { iconName: 'Baby', title: 'Early Years', description: 'Play-based foundations: language, numeracy, curiosity and confidence.' },
           { iconName: 'BookOpen', title: 'Primary', description: 'Cambridge Primary across English, Mathematics, Science and more.' },
-          { iconName: 'GraduationCap', title: 'Lower Secondary', description: 'Cambridge Lower Secondary through Year 9 (Grade 8), building toward IGCSE-readiness.' },
+          { iconName: 'GraduationCap', title: 'Lower Secondary', description: 'Cambridge Lower Secondary through Year 9, building toward IGCSE-readiness.' },
+        ],
+      },
+      {
+        // A calm, plain notice so no parent has to ask. Update it when Upper Secondary opens.
+        blockType: 'prose',
+        background: 'offwhite',
+        align: 'center',
+        items: [
+          { type: 'p', text: 'Cambridge Upper Secondary (IGCSE, Year 10 and above) is not offered yet. It will open with our new campus.' },
         ],
       },
       {
@@ -337,7 +346,7 @@ export const defaultPages: Record<string, DefaultPage> = {
     title: 'Contact & Visit',
     seoTitle: 'Contact & Visit | Nucleus International Schools, Vatican, Addis Ababa',
     description:
-      'Visit Nucleus: grade school at Sarbet Vatican, preschool and KG at South African Campus, Bisrate Gebriel, Addis Ababa. Directions, phone numbers and how to book a campus tour.',
+      'Visit Nucleus: Cambridge Primary and Lower Secondary Campus at Sarbet Vatican, Early Years Campus at South African Campus, Bisrate Gebriel, Addis Ababa. Directions, phone numbers and how to book a campus tour.',
     layout: [
       {
         blockType: 'hero',
@@ -346,28 +355,8 @@ export const defaultPages: Record<string, DefaultPage> = {
         heading: 'Come See a Full Life\nin Motion',
         bgImage: '/images/stock/contact-hero.webp',
         subhead:
-          'We’d love to show you around. Visit us at Vatican (grade school, behind the Vatican Embassy) or Bisrate Gebriel (preschool and KG, South African Campus, next to Adot Building), and watch this space for Totot, opening soon.',
+          'We’d love to show you around. Visit us at Vatican (Cambridge Primary and Lower Secondary Campus, behind the Vatican Embassy) or Bisrate Gebriel (Early Years Campus, South African Campus, next to Adot Building), and watch this space for Totot, opening soon.',
         links: [...campusCallLinks()],
-      },
-      {
-        blockType: 'cardsGrid',
-        background: 'white',
-        heading: 'Reach Us',
-        columns: '4',
-        // Every card is a link: the two call cards dial, Visit scrolls to the campus maps,
-        // Visit Now scrolls to the visit form.
-        cards: [
-          { iconName: 'Phone', title: 'Call Preschool and KG', description: `Bisrate Gebriel: ${keepNumbersWhole(phoneText(PRESCHOOL_PHONES))}` },
-          { iconName: 'Phone', title: 'Call Grade School', description: `Year 2 to Year 9 (Grade 1 to Grade 8), Vatican: ${keepNumbersWhole(phoneText(VATICAN_PHONES))}` },
-          { iconName: 'MapPin', title: 'Visit', description: 'Vatican (grade school), behind the Vatican Embassy. Bisrate Gebriel (preschool and KG), South African Campus, next to Adot Building. Addis Ababa.' },
-          { iconName: 'CalendarCheck', title: 'Visit Now', description: 'Arrange a visit and meet our team in person.' },
-        ],
-        cardHrefs: [
-          `tel:${PRESCHOOL_PHONES.numbers[0].tel}`,
-          `tel:${VATICAN_PHONES.numbers[0].tel}`,
-          '#our-campuses',
-          '#visit-form',
-        ],
       },
       {
         blockType: 'formBlock',
@@ -379,6 +368,26 @@ export const defaultPages: Record<string, DefaultPage> = {
         successMessage: 'Thank you. We’ll be in touch within one business day to confirm your visit.',
       },
       {
+        blockType: 'cardsGrid',
+        background: 'mist',
+        heading: 'Reach Us',
+        columns: '4',
+        // Every card is a link: the two call cards dial, Visit scrolls to the campus maps,
+        // Visit Now scrolls to the visit form.
+        cards: [
+          { iconName: 'Phone', title: 'Call Early Years Campus', description: `Bisrate Gebriel: ${keepNumbersWhole(phoneText(PRESCHOOL_PHONES))}` },
+          { iconName: 'Phone', title: 'Call Primary and Middle School Campus', description: `Vatican: ${keepNumbersWhole(phoneText(VATICAN_PHONES))}` },
+          { iconName: 'MapPin', title: 'Visit', description: 'Vatican (Cambridge Primary and Lower Secondary Campus), behind the Vatican Embassy. Bisrate Gebriel (Early Years Campus), South African Campus, next to Adot Building. Addis Ababa.' },
+          { iconName: 'CalendarCheck', title: 'Visit Now', description: 'Arrange a visit and meet our team in person.' },
+        ],
+        cardHrefs: [
+          `tel:${PRESCHOOL_PHONES.numbers[0].tel}`,
+          `tel:${VATICAN_PHONES.numbers[0].tel}`,
+          '#our-campuses',
+          '#visit-form',
+        ],
+      },
+      {
         blockType: 'map',
         anchor: 'our-campuses',
         layout: 'columns',
@@ -387,7 +396,7 @@ export const defaultPages: Record<string, DefaultPage> = {
         intro: 'Easy to reach from across Addis Ababa, including Bole, Old Airport, Kazanchis and Gerji.',
         campuses: [
           {
-            name: 'Grade School Campus',
+            name: 'Primary and Middle School Campus',
             embedSrc: 'https://www.google.com/maps?q=8.9874375,38.7364375&z=17&hl=en&output=embed',
             directionsUrl: 'https://maps.app.goo.gl/DHQMbtpZc7PBDWEF8',
             callLabel: `Call ${VATICAN_PHONES.short}`,
@@ -397,19 +406,19 @@ export const defaultPages: Record<string, DefaultPage> = {
             rows: [
               {
                 iconName: 'MapPin',
-                title: 'Grade School Campus Address',
-                description: 'Sarbet Vatican Campus, 50 metres behind the Vatican Embassy, Addis Ababa, Ethiopia.',
+                title: 'Primary and Middle School Campus Address',
+                description: 'Sarbet Vatican, 50 metres behind the Vatican Embassy, Addis Ababa, Ethiopia.',
               },
               { iconName: 'Phone', title: 'Call Us', description: phoneText(VATICAN_PHONES) },
               { iconName: 'Clock', title: 'School Hours', description: 'Monday–Friday, 8:00 AM – 3:30 PM' },
             ],
           },
           {
-            name: 'Preschool Campus',
+            name: 'Early Years Campus',
             embedSrc: 'https://www.google.com/maps?q=Nucleus+International+Schools+-+Preschool+Campus+XPVH%2B5CV&z=17&hl=en&output=embed',
             directionsUrl: 'https://www.google.com/maps/search/?api=1&query=Nucleus+International+Schools+-+Preschool+Campus+XPVH%2B5CV',
         websiteUrl: 'https://nucleusinternationalpreschool.com',
-        websiteLabel: 'Visit the preschool website',
+        websiteLabel: 'Visit the Early Years website',
             callLabel: `Call ${PRESCHOOL_PHONES.short}`,
             callTel: PRESCHOOL_PHONES.numbers[0].tel,
             streetAddress: 'South African Campus, Bisrate Gebriel, next to Adot Building',
@@ -417,7 +426,7 @@ export const defaultPages: Record<string, DefaultPage> = {
             rows: [
               {
                 iconName: 'MapPin',
-                title: 'Preschool Campus Address',
+                title: 'Early Years Campus Address',
                 description: 'South African Campus, Bisrate Gebriel, next to Adot Building, Addis Ababa, Ethiopia.',
               },
               { iconName: 'Phone', title: 'Call Us', description: phoneText(PRESCHOOL_PHONES) },
@@ -448,7 +457,7 @@ export const defaultPages: Record<string, DefaultPage> = {
 
   /**
    * /register is the fork, not a form. One combined form meant parents picked the wrong campus,
-   * so this page sends them to the campus-locked form that matches their child's grade. The
+   * so this page sends them to the campus-locked form that matches their child's year group. The
    * `#application` anchor sits on the chooser so every existing "Register Now" link still lands
    * on the thing a parent needs to act on.
    */
@@ -456,7 +465,7 @@ export const defaultPages: Record<string, DefaultPage> = {
     title: 'Registration',
     seoTitle: 'Register Your Child | Nucleus International Schools, Addis Ababa',
     description:
-      'Register for the international Cambridge curriculum in Addis Ababa: Preschool and KG at Bisrate Gebriel, Year 2 to Year 9 (Grade 1 to Grade 8) at Vatican.',
+      'Register for the international Cambridge curriculum in Addis Ababa: Early Years at Bisrate Gebriel, Year 1 to Year 9 at Vatican.',
     layout: [
       {
         blockType: 'hero',
@@ -465,7 +474,7 @@ export const defaultPages: Record<string, DefaultPage> = {
         heading: 'Register\nYour Child',
         bgImage: '/images/stock/admissions-hero.webp',
         subhead:
-          'Our full admission form, online. Pick the campus that matches your child\u2019s grade and the form takes about ten minutes. It saves as you go, so you can stop and come back to it any time on the same device.',
+          'Our full admission form, online. Pick the campus that matches your child\u2019s year group and the form takes about ten minutes. It saves as you go, so you can stop and come back to it any time on the same device.',
         links: [
           { link: { appearance: 'primary', type: 'custom', label: 'Choose a campus', url: '#application' } },
           { link: { appearance: 'outline', type: 'custom', label: 'Visit Now first', url: '/contact' } },
@@ -477,19 +486,19 @@ export const defaultPages: Record<string, DefaultPage> = {
         anchor: 'application',
         eyebrow: 'Step one',
         heading: 'Which campus is your child joining?',
-        intro: 'Each campus has its own form. Choose by your child\u2019s grade.',
+        intro: 'Each campus has its own form. Choose by your child\u2019s year group.',
         options: [
           {
-            grades: 'Preschool & KG',
-            campus: 'Bisrate Gebriel Campus',
-            where: 'Our primary school, South African Campus, Bisrate Gebriel, next to Adot Building.',
+            grades: 'Early Year 1 and Early Year 2',
+            campus: 'Early Years Campus',
+            where: 'South African Campus, Bisrate Gebriel, next to Adot Building.',
             iconName: 'Baby',
             href: '/register/primary',
           },
           {
-            grades: 'Year 2 to Year 9 (Grade 1 to Grade 8)',
-            campus: 'Vatican Campus',
-            where: 'Our grade school at Sarbet Vatican, 50 metres behind the Vatican Embassy.',
+            grades: 'Year 1 to Year 9',
+            campus: 'Primary and Middle School Campus',
+            where: 'Our Cambridge Primary and Lower Secondary Campus at Sarbet Vatican, 50 metres behind the Vatican Embassy.',
             iconName: 'GraduationCap',
             href: '/register/grade-school',
           },
@@ -575,7 +584,7 @@ export const defaultPages: Record<string, DefaultPage> = {
             iconName: 'Award',
             title: 'A real Cambridge programme',
             description:
-              'The international Cambridge curriculum from the early years through Year 9 (Grade 8), with a Cambridge Coordinator and proper exam procedure behind it.',
+              'The international Cambridge curriculum from the early years through Year 9, with a Cambridge Coordinator and proper exam procedure behind it.',
           },
           {
             iconName: 'Users',
@@ -655,7 +664,7 @@ export const defaultPages: Record<string, DefaultPage> = {
     title: 'Cambridge Pathway',
     seoTitle: 'The Cambridge Pathway at Nucleus | International Cambridge Curriculum, Addis Ababa',
     description:
-      'The Cambridge pathway at Nucleus International Schools, Vatican: a portable, internationally recognised education from the early years to Year 9 (Grade 8).',
+      'The Cambridge pathway at Nucleus International Schools, Vatican: a portable, internationally recognised education from the early years to Year 9.',
     layout: [
       {
         blockType: 'hero',
@@ -676,7 +685,7 @@ export const defaultPages: Record<string, DefaultPage> = {
         heading: 'An education that opens doors',
         items: [
           { type: 'lead', text: 'The Cambridge pathway is one of the world’s most recognised curricula: structured, rigorous and respected by universities across Europe, North America and beyond.' },
-          { type: 'p', text: 'At Nucleus we follow the Cambridge pathway from the early years through Year 9 (Grade 8), so a child who begins at Vatican is prepared to continue, and to thrive, wherever life takes your family next.' },
+          { type: 'p', text: 'At Nucleus we follow the Cambridge pathway from the early years through Year 9, so a child who begins at Vatican is prepared to continue, and to thrive, wherever life takes your family next.' },
           { type: 'p', text: 'It is content-rich and clearly assessed, which suits children who like defined goals and steady, visible progress.' },
         ],
       },
@@ -685,12 +694,12 @@ export const defaultPages: Record<string, DefaultPage> = {
         blockType: 'cardsGrid',
         background: 'mist',
         heading: 'The Stages',
-        intro: 'A continuous Cambridge journey from first steps to Year 9 (Grade 8).',
+        intro: 'A continuous Cambridge journey from first steps to Year 9.',
         columns: '3',
         cards: [
           { iconName: 'Baby', title: 'Early Years', description: 'Play-based foundations: language, numeracy, curiosity and confidence.' },
           { iconName: 'BookOpen', title: 'Primary', description: 'Cambridge Primary across English, Mathematics, Science and more.' },
-          { iconName: 'GraduationCap', title: 'Lower Secondary', description: 'Cambridge Lower Secondary through Year 9 (Grade 8), building toward IGCSE-readiness.' },
+          { iconName: 'GraduationCap', title: 'Lower Secondary', description: 'Cambridge Lower Secondary through Year 9, building toward IGCSE-readiness.' },
         ],
       },
       {

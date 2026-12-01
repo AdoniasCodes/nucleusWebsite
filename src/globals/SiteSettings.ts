@@ -42,8 +42,8 @@ export const SiteSettings: GlobalConfig = {
                   type: 'select',
                   required: true,
                   options: [
-                    { label: 'Preschool and KG (Bisrate Gebriel)', value: 'preschool' },
-                    { label: 'Year 2 to Year 9 (Grade 1 to Grade 8), Vatican', value: 'grade-school' },
+                    { label: 'Early Years Campus (Bisrate Gebriel)', value: 'preschool' },
+                    { label: 'Cambridge Primary and Lower Secondary Campus (Vatican)', value: 'grade-school' },
                   ],
                 },
                 { name: 'number', type: 'text', required: true },
@@ -54,7 +54,7 @@ export const SiteSettings: GlobalConfig = {
               name: 'address',
               type: 'textarea',
               defaultValue:
-                'Vatican campus (grade school): Sarbet Vatican, behind the Vatican Embassy. Bisrate Gebriel campus (preschool and KG): South African Campus, Bisrate Gebriel, next to Adot Building. Totot campus: behind World Vision. Addis Ababa, Ethiopia.',
+                'Cambridge Primary and Lower Secondary Campus: Sarbet Vatican, behind the Vatican Embassy. Early Years Campus: South African Campus, Bisrate Gebriel, next to Adot Building. Totot campus: behind World Vision. Addis Ababa, Ethiopia.',
             },
             {
               type: 'row',

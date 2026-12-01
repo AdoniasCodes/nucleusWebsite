@@ -34,7 +34,7 @@ export function buildOrganizationSchema(settings?: SiteSetting | null, seo?: Seo
     address: {
       '@type': 'PostalAddress',
       streetAddress:
-        settings?.address ?? 'Sarbet Vatican, behind the Vatican Embassy (grade school); South African Campus, Bisrate Gebriel (preschool and KG)',
+        settings?.address ?? 'Sarbet Vatican, behind the Vatican Embassy (Cambridge Primary and Lower Secondary Campus); South African Campus, Bisrate Gebriel (Early Years Campus)',
       addressLocality: 'Addis Ababa',
       addressCountry: 'ET',
     },

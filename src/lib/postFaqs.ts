@@ -28,7 +28,7 @@ export const POST_FAQS: Record<string, PostFaq[]> = {
     },
     {
       q: 'Which international schools in Addis Ababa follow the Cambridge curriculum?',
-      a: 'Cambridge and British-curriculum options in Addis Ababa include Cambridge Academy Ethiopia, Bingham Academy, Reach (RICE), One Planet and Nucleus International Schools, with Sandford offering a mix of curricula. Ask any school which Cambridge stages are actually being taught at your child’s grade this year, rather than which stages are planned.',
+      a: 'Cambridge and British-curriculum options in Addis Ababa include Cambridge Academy Ethiopia, Bingham Academy, Reach (RICE), One Planet and Nucleus International Schools, with Sandford offering a mix of curricula. Ask any school which Cambridge stages are actually being taught at your child’s year group this year, rather than which stages are planned.',
     },
     {
       q: 'What is the difference between an international school and a private school in Ethiopia?',
@@ -40,7 +40,7 @@ export const POST_FAQS: Record<string, PostFaq[]> = {
     },
     {
       q: 'What age can my child start international school in Addis Ababa?',
-      a: 'Most international schools in Addis Ababa begin at nursery or preschool age, typically between two and four years old, then continue through the primary years. Nucleus takes children from age 2 through Year 9 (Grade 8) on one planned Cambridge pathway, so the early years and what follows are built as a single journey rather than a transfer.',
+      a: 'Most international schools in Addis Ababa begin at nursery or preschool age, typically between two and four years old, then continue through the primary years. Nucleus takes children from Early Years through Year 9 on one planned Cambridge pathway, so the early years and what follows are built as a single journey rather than a transfer.',
     },
   ],
   'taekwondo-classes-for-kids-addis-ababa': [
@@ -94,7 +94,7 @@ export const POST_FAQS: Record<string, PostFaq[]> = {
     },
     {
       q: 'Is Global Perspectives a real subject or an extra activity?',
-      a: 'It is a full timetabled subject with its own teacher, topics and assessment, not a club or an enrichment slot. At Nucleus it is taught across all year groups, and in Year 7 to Year 9 (Grade 6 to Grade 8) it is taught by a subject teacher.',
+      a: 'It is a full timetabled subject with its own teacher, topics and assessment, not a club or an enrichment slot. At Nucleus it is taught across all year groups, and in Year 7 to Year 9 it is taught by a subject teacher.',
     },
     {
       q: 'What topics do students study in Global Perspectives?',
@@ -184,7 +184,7 @@ export const POST_FAQS: Record<string, PostFaq[]> = {
     },
     {
       q: 'Is the Cambridge curriculum recognised in Ethiopia?',
-      a: 'Yes. Cambridge programmes are taught in a number of private and international schools in Ethiopia, and Cambridge IGCSE and A Level qualifications are recognised by universities worldwide. Families planning to re-enter the Ethiopian national system later should ask the school and the Ministry of Education about equivalence for their child’s grade.',
+      a: 'Yes. Cambridge programmes are taught in a number of private and international schools in Ethiopia, and Cambridge IGCSE and A Level qualifications are recognised by universities worldwide. Families planning to re-enter the Ethiopian national system later should ask the school and the Ministry of Education about equivalence for their child’s year group.',
     },
     {
       q: 'What age does the Cambridge curriculum start?',
@@ -218,13 +218,13 @@ export const POST_FAQS: Record<string, PostFaq[]> = {
     },
     {
       q: 'What is the difference between Early Years and kindergarten?',
-      a: 'Kindergarten (KG) is the name of the classes; Early Years is the curriculum stage those classes follow. In a Cambridge school, children in nursery and KG classes are taught the early years curriculum before moving into Cambridge Primary.',
+      a: 'Kindergarten is the common name for the classes; Early Years is the curriculum stage those classes follow. In a Cambridge school, children in nursery and kindergarten classes are taught the early years curriculum before moving into Cambridge Primary.',
     },
   ],
   'what-children-learn-in-year-1': [
     {
       q: 'What age is Year 1?',
-      a: 'Year 1 is usually for children aged five to six. In Cambridge Primary it is Stage 1, the first of six primary stages. At Nucleus, the first primary class is Year 2 (Grade 1), and entry is assessed individually.',
+      a: 'Year 1 is usually for children aged five to six. In Cambridge Primary it is Stage 1, the first of six primary stages. At Nucleus, Year 1 is taught at our Vatican campus, and entry is assessed individually.',
     },
     {
       q: 'What do children learn in Year 1 maths?',
@@ -356,7 +356,7 @@ export const POST_FAQS: Record<string, PostFaq[]> = {
   'best-kindergarten-addis-ababa': [
     {
       q: 'What age do children start kindergarten in Addis Ababa?',
-      a: 'Most private and international kindergartens in Addis Ababa take children from about age three, with two or three kindergarten years before Year 2 (Grade 1). At Nucleus, KG1 is for children aged three to four and KG2 for children aged four to five, followed by Year 2 (Grade 1) at five to six.',
+      a: 'Most private and international kindergartens in Addis Ababa take children from about age three, with two or three kindergarten years before Year 1. At Nucleus, Early Year 1 is for children aged three to four and Early Year 2 for children aged four to five, followed by Year 1 at five to six.',
     },
     {
       q: 'What is a good teacher to child ratio for kindergarten?',

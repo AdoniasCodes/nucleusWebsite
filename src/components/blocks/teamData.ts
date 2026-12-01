@@ -46,7 +46,7 @@ export const TEAM: TeamMember[] = [
     dept: 'Leadership',
     photo: '/images/team/sharon-ashton.webp',
     bio: [
-      'Originally from Canada, Sharon brings more than 40 years of international leadership experience in communications, strategic planning, marketing and organizational development across the education, health, business and non-profit sectors. She has spent the past decade in Ethiopia, building partnerships that improve education, healthcare and community development.',
+      'Originally from Canada, Sharon brings more than 40 years of international leadership experience in communications, strategic planning, marketing and organisational development across the education, health, business and non-profit sectors. She has spent the past decade in Ethiopia, building partnerships that improve education, healthcare and community development.',
       'At Nucleus she is dedicated to creating a welcoming experience for every family, working with parents from their first inquiry through their child’s journey to ensure clear communication, strong partnerships and a genuine sense of belonging. She also leads the school’s marketing and communications.',
     ],
   },
@@ -70,7 +70,7 @@ export const TEAM: TeamMember[] = [
     bio: [
       'Teklebrhan Tesfay Kassaye serves as the Cambridge Coordinator at Nucleus International Schools (NIS). With over a decade of experience in academic leadership, curriculum management and English language education, Teklebrhan plays a central role in maintaining rigorous academic standards and driving educational excellence at NIS.',
       'He holds a Bachelor of Arts in English Language and Literature from Arba Minch University and is a certified Cambridge Examination Officer. His extensive professional background includes serving as Cambridge Coordinator and Department Head at International Maarif Schools of Ethiopia, as well as teaching roles at prestigious institutions like Lideta Catholic Cathedral School.',
-      'Teklebrhan has completed specialized training through Cambridge Assessment International Education, the British Council and Kotebe University of Education, covering areas such as exam security protocols, active learning methodologies, learner-centered instruction and teacher supervision. At NIS, he is dedicated to ensuring seamless Cambridge curriculum delivery, fostering teacher professional development, and empowering students to achieve their full potential as global citizens.',
+      'Teklebrhan has completed specialised training through Cambridge Assessment International Education, the British Council and Kotebe University of Education, covering areas such as exam security protocols, active learning methodologies, learner-centred instruction and teacher supervision. At NIS, he is dedicated to ensuring seamless Cambridge curriculum delivery, fostering teacher professional development, and empowering students to achieve their full potential as global citizens.',
     ],
   },
   {
@@ -80,7 +80,7 @@ export const TEAM: TeamMember[] = [
     dept: 'Operations',
     photo: '/images/team/meaza-mekuria.webp',
     bio: [
-      'Meaza is an accomplished HR professional with over 18 years of experience spanning international education, the airline industry and the international NGO sector. For the past 13 years she has specialized in international education, leading recruitment, employee relations, policy development, performance management and staff development.',
+      'Meaza is an accomplished HR professional with over 18 years of experience spanning international education, the airline industry and the international NGO sector. For the past 13 years she has specialised in international education, leading recruitment, employee relations, policy development, performance management and staff development.',
       'Passionate about empowering people, she is dedicated to fostering an inclusive, professional and supportive workplace where educators and staff thrive. She believes investing in people is fundamental to a strong school community.',
     ],
   },
@@ -91,7 +91,7 @@ export const TEAM: TeamMember[] = [
     dept: 'Operations',
     photo: '/images/team/shewangizaw-teffera.webp',
     bio: [
-      'Captain Shewangizaw brings over 35 years of experience in safety, security and risk management across law enforcement, international education and multinational organizations. His career includes Country Security Manager at Heineken Ethiopia, Safety & Security Officer at the International Community School of Addis Ababa (ICS), and Police Captain in the Ethiopian Police Force.',
+      'Captain Shewangizaw brings over 35 years of experience in safety, security and risk management across law enforcement, international education and multinational organisations. His career includes Country Security Manager at Heineken Ethiopia, Safety & Security Officer at the International Community School of Addis Ababa (ICS), and Police Captain in the Ethiopian Police Force.',
       'A Management graduate of Addis Ababa University, he has completed advanced international training in crisis management, emergency response and soft-target risk assessment, including counterterrorism training through the U.S. Department of State’s Anti-Terrorism Assistance (ATA) Program. At Nucleus he leads the school’s security strategy.',
     ],
   },
@@ -102,8 +102,8 @@ export const TEAM: TeamMember[] = [
     dept: 'PE & Sports',
     photo: '/images/team/mandefro-melaku.webp',
     bio: [
-      'Mandefro brings over 10 years of experience in physical education, youth development and sports coaching. He holds an MBA, a BSc in Sport Science and a CAF D Football Coaching License, and has served as a PE teacher at leading international schools while coaching youth football and wellness programs.',
-      'He supports the school’s PE and sports programs, drawing on his expertise in the Cambridge curriculum, student leadership and holistic child development. As Summer Camp Director he designs camp experiences that build confidence, teamwork and creativity, so every child enjoys a safe, enriching and memorable summer.',
+      'Mandefro brings over 10 years of experience in physical education, youth development and sports coaching. He holds an MBA, a BSc in Sport Science and a CAF D Football Coaching Licence, and has served as a PE teacher at leading international schools while coaching youth football and wellness programs.',
+      'He supports the school’s PE and sports programmes, drawing on his expertise in the Cambridge curriculum, student leadership and holistic child development. As Summer Camp Director he designs camp experiences that build confidence, teamwork and creativity, so every child enjoys a safe, enriching and memorable summer.',
     ],
   },
   {
@@ -124,7 +124,7 @@ export const TEAM: TeamMember[] = [
     dept: 'Front Office',
     photo: '/images/team/lia-muhammed.webp',
     bio: [
-      'Lia is a dedicated and versatile professional who brings international experience in hospitality, healthcare, translation and executive support to Nucleus. She previously worked as a Receptionist at the Marriott Hotel in the United Kingdom and has more than four years of nursing experience in London, developing exceptional customer-service, communication and organizational skills.',
+      'Lia is a dedicated and versatile professional who brings international experience in hospitality, healthcare, translation and executive support to Nucleus. She previously worked as a Receptionist at the Marriott Hotel in the United Kingdom and has more than four years of nursing experience in London, developing exceptional customer-service, communication and organisational skills.',
       'She completed her secondary education at the Netherlands American School, studied Nursing Access at Kensington and Chelsea College, and earned a BSc in Nursing from the University of West London. A Dutch citizen and UK resident, she has extensive experience working with people from diverse cultures and backgrounds.',
       'As the first point of contact for many families and visitors, she is committed to creating a warm, welcoming and professional environment while providing efficient administrative support that reflects the caring, inclusive values of Nucleus.',
     ],

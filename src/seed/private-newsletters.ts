@@ -23,16 +23,16 @@ const p = (text: string): ContentBlock => ({ p: text })
 const ISSUES: { slug: string; title: string; excerpt: string; heroImageUrl: string; publishedAt: string; sections: Sec[] }[] = [
   {
     slug: 'private-fruit-day-year-5-k7f3q9x2m4',
-    title: 'Fruit Day in Year 5 (Grade 4): Learning to Eat Well',
+    title: 'Fruit Day in Year 5 (ages 9–10): Learning to Eat Well',
     excerpt:
-      'Year 5 (Grade 4) turned a table of fresh fruit into a lesson on healthy eating, teamwork and sharing, and finished with a fruit-eating competition.',
+      'Year 5 (ages 9–10) turned a table of fresh fruit into a lesson on healthy eating, teamwork and sharing, and finished with a fruit-eating competition.',
     heroImageUrl: `${IMG}/overview.webp`,
     publishedAt: '2026-11-20T09:00:00.000Z',
     sections: [
       {
         heading: 'A table full of questions',
         body: [
-          p('Year 5 (Grade 4) celebrated Fruit Day with a fun, hands-on lesson about healthy eating and nutrition.'),
+          p('Year 5 (ages 9–10) celebrated Fruit Day with a fun, hands-on lesson about healthy eating and nutrition.'),
           p('Each student brought fruit from home. Grapes, strawberries, blueberries, oranges, pineapple, bananas and apples soon filled the table, and the class had plenty to talk about.'),
         ],
         images: [
@@ -44,8 +44,8 @@ const ISSUES: { slug: string; title: string; excerpt: string; heroImageUrl: stri
         heading: 'Looking closely, tasting slowly',
         style: 'gallery',
         body: [
-          p('Students explored every fruit with all their senses. They compared colors, shapes, sizes and textures, then tasted and described the flavors.'),
-          p('Each child shared a favorite fruit and why they liked it. Along the way they learned what each fruit gives the body, from vitamins to fiber to natural energy.'),
+          p('Students explored every fruit with all their senses. They compared colours, shapes, sizes and textures, then tasted and described the flavours.'),
+          p('Each child shared a favourite fruit and why they liked it. Along the way they learned what each fruit gives the body, from vitamins to fibre to natural energy.'),
         ],
         images: [
           { imageUrl: `${IMG}/grapes.webp`, alt: 'A teacher helping students choose fruit from a bowl of grapes and strawberries' },

@@ -6,7 +6,7 @@ import { buildBreadcrumbSchema } from '@/lib/seo'
 import { shareImages } from '@/lib/shareImage'
 
 /**
- * Preschool / KG registration, locked to the Bisrate Gebriel (South African Campus). Its own route (rather
+ * Early Years registration, locked to the Early Years Campus (South African Campus, Bisrate Gebriel). Its own route (rather
  * than a `defaultPages` entry) because the slug has a path segment and `[slug]` matches only one.
  */
 const page = registerPages.primary

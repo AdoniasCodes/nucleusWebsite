@@ -57,7 +57,7 @@ export const FAQS_C: Record<string, PostFaq[]> = {
     },
     {
       q: 'Which schools in Addis Ababa teach the Cambridge curriculum?',
-      a: 'From their own websites, Bingham Academy teaches it from Kindergarten to Year 13 (Grade 12), One Planet lists Cambridge stages from Early Years to Advanced, and Nucleus teaches the international Cambridge curriculum from Preschool to Year 9 (Grade 8). Other schools also appear in directories, so confirm each one with Cambridge’s school search.',
+      a: 'From their own websites, Bingham Academy teaches it from Kindergarten to Year 13, One Planet lists Cambridge stages from Early Years to Advanced, and Nucleus teaches the international Cambridge curriculum from Early Years to Year 9. Other schools also appear in directories, so confirm each one with Cambridge’s school search.',
     },
     {
       q: 'Can Ethiopian children attend Cambridge schools in Addis Ababa?',
@@ -65,7 +65,7 @@ export const FAQS_C: Record<string, PostFaq[]> = {
     },
     {
       q: 'How do I know if a school really teaches Cambridge?',
-      a: 'Look the school up on Cambridge’s Find a Cambridge school tool, then ask which stages are taught at your child’s grade today. Cambridge notes that approved exam centres are not schools, so a centre listing alone does not show that a school teaches the curriculum.',
+      a: 'Look the school up on Cambridge’s Find a Cambridge school tool, then ask which stages are taught at your child’s year group today. Cambridge notes that approved exam centres are not schools, so a centre listing alone does not show that a school teaches the curriculum.',
     },
     {
       q: 'Is a Cambridge school better than an IB school?',

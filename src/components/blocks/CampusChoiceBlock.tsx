@@ -25,7 +25,7 @@ export type CampusChoiceProps = {
 }
 
 /**
- * The fork at the top of /register: two campuses, two forms. A parent knows their child's grade,
+ * The fork at the top of /register: two campuses, two forms. A parent knows their child's year group,
  * not our campus names, so the grade band leads and the campus follows. The whole card is the
  * link (a full-card tap target beats a small button on a phone on mobile data), and the ochre
  * spine on the left is the only decoration: it thickens on hover and focus so the active card is

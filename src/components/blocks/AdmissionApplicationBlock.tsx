@@ -11,7 +11,7 @@ import { mintFormToken } from '@/lib/formToken'
  * itself is a client component.
  *
  * `variant` picks a campus-locked version of the form: 'primary' registers for the Bisrate Gebriel
- * (South African Campus) campus (Preschool and KG), 'grade-school' for the Vatican campus (Grade 1 to Grade 8).
+ * (South African Campus) campus (Early Years), 'grade-school' for the Vatican campus (Year 1 to Year 9).
  * Without it the form shows every grade and lets the parent choose a campus.
  */
 export type AdmissionApplicationProps = {

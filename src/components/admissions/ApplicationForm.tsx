@@ -38,23 +38,24 @@ const PHONE_KEYS: PhoneKey[] = [
 ]
 
 const GRADES = [
-  'Preschool',
-  'KG',
-  'Grade 1',
-  'Grade 2',
-  'Grade 3',
-  'Grade 4',
-  'Grade 5',
-  'Grade 6',
-  'Grade 7',
-  'Grade 8',
+  'Early Year 1',
+  'Early Year 2',
+  'Year 1',
+  'Year 2',
+  'Year 3',
+  'Year 4',
+  'Year 5',
+  'Year 6',
+  'Year 7',
+  'Year 8',
+  'Year 9',
 ]
 
-const CAMPUSES = ['Vatican Campus (grade school)', 'Bisrate Gebriel Campus (preschool and KG)', 'Totot Campus', 'Not sure yet']
+const CAMPUSES = ['Cambridge Primary and Lower Secondary Campus (Vatican)', 'Early Years Campus (Bisrate Gebriel)', 'Totot Campus', 'Not sure yet']
 
 
 const STEPS = [
-  { id: 'application', title: 'Application', blurb: 'Which grade and campus you are applying for.' },
+  { id: 'application', title: 'Application', blurb: 'Which year group and campus you are applying for.' },
   { id: 'student', title: 'Student', blurb: 'Your child’s details, exactly as on their documents.' },
   { id: 'father', title: 'Father', blurb: 'Father or first guardian.' },
   { id: 'mother', title: 'Mother', blurb: 'Mother or second guardian.' },
@@ -73,7 +74,7 @@ const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
 
 /** Fields that must be answered, per step, with the message shown when they are not. */
 const REQUIRED: Record<number, { key: string; label: string }[]> = {
-  0: [{ key: 'gradeApplyingTo', label: 'the grade you are applying for' }],
+  0: [{ key: 'gradeApplyingTo', label: 'the year group you are applying for' }],
   1: [
     { key: 'childFirstName', label: 'your child’s first name' },
     { key: 'childLastName', label: 'your child’s last name' },
@@ -333,7 +334,7 @@ export function ApplicationForm({
   variant,
 }: {
   formToken: string
-  /** Campus-locked variant. Omitted = the full Preschool to Year 9 (Grade 8) form with a campus choice. */
+  /** Campus-locked variant. Omitted = the full Early Years to Year 9 form with a campus choice. */
   variant?: ApplicationVariant
 }) {
   const [state, action, isPending] = useActionState(submitApplication, initialState)
@@ -673,13 +674,13 @@ export function ApplicationForm({
                 <Grid>
                   <Select
                     name="gradeApplyingTo"
-                    label="Grade applying to"
+                    label="Year group applying to"
                     required
                     value={val('gradeApplyingTo')}
                     onChange={(v) => set('gradeApplyingTo', v)}
                     options={grades}
                     error={errors.gradeApplyingTo}
-                    placeholder="Select a grade…"
+                    placeholder="Select a year group…"
                   />
                   {variant ? (
                     <LockedCampus campus={variant.campus} note={variant.campusNote} />
@@ -708,7 +709,7 @@ export function ApplicationForm({
                   />
                   <Text
                     name="currentGrade"
-                    label="Current year level / grade"
+                    label="Current year group"
                     value={val('currentGrade')}
                     onChange={(v) => set('currentGrade', v)}
                   />
@@ -1014,7 +1015,7 @@ export function ApplicationForm({
                 {val('hasSiblings') === 'Yes' && (
                   <Textarea
                     name="siblingDetails"
-                    label="Sibling names and grades"
+                    label="Sibling names and year groups"
                     value={val('siblingDetails')}
                     onChange={(v) => set('siblingDetails', v)}
                   />

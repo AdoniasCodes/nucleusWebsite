@@ -8,9 +8,8 @@ import type { FormState } from '@/app/(frontend)/actions/submitForm'
 import { normalizePhone, PHONE_ERROR } from '@/lib/phone'
 
 const YEAR_OPTIONS = [
-  'Preschool',
-  'KG',
-  ...Array.from({ length: 8 }, (_, i) => `Year ${i + 2} (Grade ${i + 1})`),
+  'Early Years',
+  ...Array.from({ length: 9 }, (_, i) => `Year ${i + 1} (ages ${i + 5}\u2013${i + 6})`),
   'Former parent',
 ]
 
@@ -54,7 +53,7 @@ export function ExperienceForm({ formToken, facebookUrl }: { formToken: string; 
           href={facebookUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-flex min-h-[3rem] items-center justify-center rounded-full bg-ochre px-7 py-3 font-display font-semibold text-navy transition-colors hover:bg-ochre-600"
+          className="mt-4 inline-flex min-h-[3rem] items-center justify-center rounded-full bg-ochre px-7 py-3 font-display font-semibold text-navy transition-colours hover:bg-ochre-600"
         >
           Also leave a review on Facebook
         </a>
@@ -133,7 +132,7 @@ export function ExperienceForm({ formToken, facebookUrl }: { formToken: string; 
         <button
           type="submit"
           disabled={isPending}
-          className="mt-7 inline-flex min-h-[3rem] w-full items-center justify-center rounded-full bg-ochre px-7 py-3 font-display font-semibold text-navy transition-colors hover:bg-ochre-600 disabled:opacity-60 sm:w-auto"
+          className="mt-7 inline-flex min-h-[3rem] w-full items-center justify-center rounded-full bg-ochre px-7 py-3 font-display font-semibold text-navy transition-colours hover:bg-ochre-600 disabled:opacity-60 sm:w-auto"
         >
           {isPending ? 'Sending…' : 'Share my experience'}
         </button>

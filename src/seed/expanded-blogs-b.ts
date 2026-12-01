@@ -114,7 +114,7 @@ const posts: SeedPost[] = [
             p: 'For a family on a three or four year posting, this is the practical point. A child who finishes a year in Addis Ababa can start the next in another Cambridge school without relearning the syllabus. Cambridge says of its Global Perspectives programme that each stage builds on the learner’s development “whether from a previous Cambridge stage or from another educational system” ([Cambridge Global Perspectives](https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-global-perspectives/)), which is the same arrangement that makes arrivals from other systems manageable.',
           },
           {
-            p: 'Nucleus International Schools is registered with Cambridge International and teaches the international Cambridge curriculum from Preschool to Year 9 (Grade 8) at its Bisrate Gebriel and Sarbet Vatican campuses. The school plans to add Year 10 to Year 13 (Grade 9 to Grade 12) at a new Totot Campus in Gerji for the 2027/28 academic year, with a Cambridge IGCSE and A Level pathway.',
+            p: 'Nucleus International Schools is registered with Cambridge International and teaches the international Cambridge curriculum from Early Years to Year 9 at its Bisrate Gebriel and Sarbet Vatican campuses. The school plans to add Year 10 to Year 13 at a new Totot Campus in Gerji for the 2027/28 academic year, with a Cambridge IGCSE and A Level pathway.',
           },
         ],
         images: [
@@ -132,7 +132,7 @@ const posts: SeedPost[] = [
             p: 'Smaller classes matter because they let a teacher notice who has stalled. In a very large room a child can stop following long division for weeks without anyone seeing it. In a small group the teacher sees the pencil stop.',
           },
           {
-            p: 'The Nucleus prospectus gives a student-to-teacher ratio of 9:1. Treat any ratio as the start of a question rather than the answer. Does it count every adult on staff or only the lead teacher? What is the real class size at your child’s grade? The simplest test is to count heads in a classroom during a visit.',
+            p: 'The Nucleus prospectus gives a student-to-teacher ratio of 9:1. Treat any ratio as the start of a question rather than the answer. Does it count every adult on staff or only the lead teacher? What is the real class size at your child’s year group? The simplest test is to count heads in a classroom during a visit.',
           },
           {
             p: 'Attention is also about structure. According to its prospectus, Nucleus has a Learning Support Department that works with families and teachers on individual learning plans and on enrichment for children who need more challenge. It also runs a pastoral care programme in which each student is connected with a dedicated staff member who follows their progress and wellbeing.',
@@ -157,7 +157,7 @@ const posts: SeedPost[] = [
             p: 'Cambridge builds its programmes around five learner attributes: confident, responsible, reflective, innovative and engaged. It says they are built into all of its syllabuses ([Cambridge teaching and learning](https://www.cambridgeinternational.org/why-choose-us/benefits-of-a-cambridge-education/teaching-and-learning)). In a lesson that usually means children explain their reasoning, work in groups and say what they would do differently next time.',
           },
           {
-            p: 'Cambridge Global Perspectives goes further. It is a skills programme for ages 5 to 19 that focuses on critical thinking, research and collaboration, using global issues where there is more than one point of view ([Cambridge Global Perspectives](https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-global-perspectives/)). A school can offer every stage or only some, so ask whether it is taught at your child’s grade. Our [explainer on Global Perspectives](/news/cambridge-global-perspectives-explained) shows what a lesson looks like.',
+            p: 'Cambridge Global Perspectives goes further. It is a skills programme for ages 5 to 19 that focuses on critical thinking, research and collaboration, using global issues where there is more than one point of view ([Cambridge Global Perspectives](https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-global-perspectives/)). A school can offer every stage or only some, so ask whether it is taught at your child’s year group. Our [explainer on Global Perspectives](/news/cambridge-global-perspectives-explained) shows what a lesson looks like.',
           },
         ],
       },
@@ -214,7 +214,7 @@ const posts: SeedPost[] = [
           },
           {
             ul: [
-              'Which Cambridge stages, or which other programme, are taught at my child’s grade this year, not planned for later?',
+              'Which Cambridge stages, or which other programme, are taught at my child’s year group this year, not planned for later?',
               'Can I see the registration certificate from the awarding body?',
               'How many children are in the classroom I am standing in, and how many adults?',
               'What happened to last year’s leavers, and where did they go next?',
@@ -236,7 +236,7 @@ const posts: SeedPost[] = [
         style: 'highlight',
         body: [
           {
-            p: 'Nucleus International Schools teaches the international Cambridge curriculum from Preschool to Year 9 (Grade 8) at Bisrate Gebriel and Sarbet Vatican, with STEM and AI labs, agricultural labs, music, workshop and sport built into the week. Admission is open to students of all nationalities and starts with an age-appropriate placement assessment. To begin, [register your child](/register) or see [the Cambridge pathway at Nucleus](/cambridge-pathway).',
+            p: 'Nucleus International Schools teaches the international Cambridge curriculum from Early Years to Year 9 at Bisrate Gebriel and Sarbet Vatican, with STEM and AI labs, agricultural labs, music, workshop and sport built into the week. Admission is open to students of all nationalities and starts with an age-appropriate placement assessment. To begin, [register your child](/register) or see [the Cambridge pathway at Nucleus](/cambridge-pathway).',
           },
         ],
       },
@@ -341,7 +341,7 @@ const posts: SeedPost[] = [
         body: [
           { h3: 'Cost' },
           {
-            p: 'Private fees vary enormously, and tuition is rarely the whole bill. Ask every school for the full first-year cost in writing, including registration, uniform, meals and transport. We do not publish Nucleus fees in articles. They are shared by phone on +2519 81 99 99 22, and our guide to [international school fees in Addis Ababa](/news/international-school-fees-addis-ababa-2026) explains how to compare. At a public school, ask what costs such as uniforms or materials apply to your child’s grade.',
+            p: 'Private fees vary enormously, and tuition is rarely the whole bill. Ask every school for the full first-year cost in writing, including registration, uniform, meals and transport. We do not publish Nucleus fees in articles. They are shared by phone on +2519 81 99 99 22, and our guide to [international school fees in Addis Ababa](/news/international-school-fees-addis-ababa-2026) explains how to compare. At a public school, ask what costs such as uniforms or materials apply to your child’s year group.',
           },
           { h3: 'Class size and attention' },
           {
@@ -387,7 +387,7 @@ const posts: SeedPost[] = [
         style: 'highlight',
         body: [
           {
-            p: 'Nucleus International Schools is a private school teaching the international Cambridge curriculum from Preschool to Year 9 (Grade 8) at Bisrate Gebriel and Sarbet Vatican. Teaching is in English by a mix of local and internationally qualified staff, with a Learning Support Department and a pastoral care programme. Admission is open to students of all nationalities, and every child sits an age-appropriate placement assessment. To take the next step, [register your child](/register) or call +2519 81 99 99 22.',
+            p: 'Nucleus International Schools is a private school teaching the international Cambridge curriculum from Early Years to Year 9 at Bisrate Gebriel and Sarbet Vatican. Teaching is in English by a mix of local and internationally qualified staff, with a Learning Support Department and a pastoral care programme. Admission is open to students of all nationalities, and every child sits an age-appropriate placement assessment. To take the next step, [register your child](/register) or call +2519 81 99 99 22.',
           },
         ],
       },
@@ -451,13 +451,13 @@ const posts: SeedPost[] = [
         heading: 'Choose by age, because the campuses differ',
         body: [
           {
-            p: 'Nucleus International Schools runs two campuses in Addis Ababa, split by age. The Preschool campus is the South African Campus at Bisrate Gebriel, next to Adot Building, and you can read about [our preschool campus at Bisrate Gebriel](https://nucleusinternationalpreschool.com/new-campus) on its own site. The Grade School campus is at Sarbet Vatican, 50 metres behind the Embassy of Indonesia. The prospectus gives the entry ages: Kindergarten 1 at 3 to 4 years, Kindergarten 2 at 4 to 5, and Year 2 (Grade 1) at 5 to 6.',
+            p: 'Nucleus International Schools runs two campuses in Addis Ababa, split by age. The Early Years Campus is the South African Campus at Bisrate Gebriel, next to Adot Building, and you can read about [our Early Years Campus at Bisrate Gebriel](https://nucleusinternationalpreschool.com/new-campus) on its own site. The Cambridge Primary and Lower Secondary Campus is at Sarbet Vatican, 50 metres behind the Embassy of Indonesia. The prospectus gives the entry ages: Early Year 1 at 3 to 4 years, Early Year 2 at 4 to 5, and Year 1 at 5 to 6.',
           },
           {
             p: 'For the youngest children, see [the best kindergarten in Addis Ababa](/news/best-kindergarten-addis-ababa) and [the Cambridge Early Years curriculum](/news/cambridge-early-years-curriculum). For older ones, [Cambridge Primary subjects](/news/cambridge-primary-curriculum-subjects) and [Cambridge Lower Secondary](/news/cambridge-lower-secondary-curriculum) show what each stage covers.',
           },
           {
-            p: 'Teenagers need a plan of their own. Nucleus currently teaches to Year 9 (Grade 8), and the school plans to open Year 10 to Year 13 (Grade 9 to Grade 12) at its Totot Campus in Gerji for 2027/28, with a Cambridge IGCSE and A Level pathway. If your child will be in the IGCSE years during your posting, ask every school whether it can carry them through the exams, because moving partway through a two-year course is the hardest transfer.',
+            p: 'Teenagers need a plan of their own. Nucleus currently teaches to Year 9, and the school plans to open Year 10 to Year 13 at its Totot Campus in Gerji for 2027/28, with a Cambridge IGCSE and A Level pathway. If your child will be in the IGCSE years during your posting, ask every school whether it can carry them through the exams, because moving partway through a two-year course is the hardest transfer.',
           },
         ],
       },
@@ -494,14 +494,14 @@ const posts: SeedPost[] = [
           },
           {
             ul: [
-              'Is there a place in my child’s grade now, and is there a waiting list?',
+              'Is there a place in my child’s year group now, and is there a waiting list?',
               'How is a child who arrives mid-year assessed and placed?',
               'Who is my child’s first point of contact, and how soon do they meet the class teacher?',
               'What help is there if my child is behind in one subject and ahead in another?',
             ],
           },
           {
-            p: 'The Nucleus prospectus describes an orientation process once enrolment is confirmed. It may include meeting the class teacher, a school orientation, campus familiarisation, transition activities, information for parents and a welcome meeting with the admissions team. It also describes a Learning Support Department and a pastoral care programme in which each student is connected with a dedicated staff member. The admissions team can tell you what is possible for your child’s grade and dates.',
+            p: 'The Nucleus prospectus describes an orientation process once enrolment is confirmed. It may include meeting the class teacher, a school orientation, campus familiarisation, transition activities, information for parents and a welcome meeting with the admissions team. It also describes a Learning Support Department and a pastoral care programme in which each student is connected with a dedicated staff member. The admissions team can tell you what is possible for your child’s year group and dates.',
           },
         ],
       },
@@ -539,7 +539,7 @@ const posts: SeedPost[] = [
         style: 'highlight',
         body: [
           {
-            p: 'Nucleus International Schools is registered with Cambridge International and teaches the international Cambridge curriculum from Preschool to Year 9 (Grade 8). Its prospectus says the student body includes children from Ethiopia, Canada, the United States, France, Nigeria, Turkey and India, among others, taught in English by local and internationally qualified staff. See [the benefits of an international school](/news/benefits-of-international-school-addis-ababa) for what that means in practice.',
+            p: 'Nucleus International Schools is registered with Cambridge International and teaches the international Cambridge curriculum from Early Years to Year 9. Its prospectus says the student body includes children from Ethiopia, Canada, the United States, France, Nigeria, Turkey and India, among others, taught in English by local and internationally qualified staff. See [the benefits of an international school](/news/benefits-of-international-school-addis-ababa) for what that means in practice.',
           },
         ],
       },

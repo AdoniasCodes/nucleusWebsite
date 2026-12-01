@@ -54,7 +54,9 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={buildOrganizationSchema(settings, seo)} />
-      <BlockRenderer blocks={blocks} />
+      <div className="home-page">
+        <BlockRenderer blocks={blocks} />
+      </div>
     </>
   )
 }

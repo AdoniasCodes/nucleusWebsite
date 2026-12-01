@@ -37,7 +37,7 @@ const DEFAULT_FOUNDERS: Founder[] = [
     height: 1500,
     paragraphs: [
       'Nucleus International School was born out of love, a love for our four children, and a deep belief that every child deserves an education that sees the whole person, not just the student.',
-      'Three years ago we opened our Cambridge-certified preschool at Abo Mekanisa. What began there has grown into a full Preschool to Year 9 (Grade 8) school teaching the international Cambridge curriculum at our Vatican campus, and we are only just beginning.',
+      'Three years ago we opened our Cambridge-certified Early Years school at Abo Mekanisa. What began there has grown into a full Early Years to Year 9 school teaching the international Cambridge curriculum at our Vatican campus, and we are only just beginning.',
     ],
   },
   {
@@ -48,7 +48,7 @@ const DEFAULT_FOUNDERS: Founder[] = [
     height: 1355,
     paragraphs: [
       'To be a mother of four and an engineer is to understand that the strongest structures are built on a foundation of absolute love. Every detail of this campus we perfect is for our children.',
-      'When we welcomed our first preschool families, I made a quiet promise: to build a complete, world-class academic sanctuary where their children could grow safely, all the way through their school years. Our Vatican campus is that promise kept.',
+      'When we welcomed our first Early Years families, I made a quiet promise: to build a complete, world-class academic sanctuary where their children could grow safely, all the way through their school years. Our Vatican campus is that promise kept.',
     ],
   },
 ]

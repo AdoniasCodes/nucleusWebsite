@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 /**
  * Makes a stat value feel alive when it scrolls into view:
  *  • PURE numbers ("160", "10,000+", "95%") count UP from zero;
- *  • everything else ("Cambridge", "2–G8", "8:1") reveals letter-by-letter.
+ *  • everything else ("Cambridge", "Early Years", "8:1") reveals letter-by-letter.
  * One IntersectionObserver, fires once. SSR renders the plain value (no hydration
  * mismatch, never invisible without JS). Respects prefers-reduced-motion.
  */

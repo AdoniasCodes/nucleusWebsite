@@ -14,7 +14,7 @@ import { PRESCHOOL_PHONES, VATICAN_PHONES } from '@/lib/campusPhones'
  * Any change of substance must be made in the source document first, then mirrored here.
  */
 
-const VATICAN = 'Vatican Campus, behind the Vatican Embassy, Addis Ababa, Ethiopia'
+const VATICAN = 'Cambridge Primary and Lower Secondary Campus, Vatican, behind the Vatican Embassy, Addis Ababa, Ethiopia'
 /** Contact lines for each campus's phones, labelled by campus. */
 const CAMPUS_PHONE_LINES = [PRESCHOOL_PHONES, VATICAN_PHONES].flatMap((set) =>
   set.numbers.map((n, i) => ({
@@ -23,7 +23,7 @@ const CAMPUS_PHONE_LINES = [PRESCHOOL_PHONES, VATICAN_PHONES].flatMap((set) =>
     href: `tel:${n.tel}`,
   })),
 )
-const ABO = 'South African Campus, Bisrate Gebriel (next to Adot Building), Addis Ababa, Ethiopia'
+const ABO = 'Early Years Campus, South African Campus, Bisrate Gebriel (next to Adot Building), Addis Ababa, Ethiopia'
 const EFFECTIVE = '16 August 2026'
 
 export const legalPages: Record<string, DefaultPage> = {
@@ -53,7 +53,7 @@ export const legalPages: Record<string, DefaultPage> = {
               },
               {
                 type: 'p',
-                text: 'By enrolling a child at NIS, accessing our online portals, or utilizing our educational services, you acknowledge that you have read, understood, and agree to be bound by these Terms, along with our internal policies, codes of conduct, and academic regulations.',
+                text: 'By enrolling a child at NIS, accessing our online portals, or utilising our educational services, you acknowledge that you have read, understood, and agree to be bound by these Terms, along with our internal policies, codes of conduct, and academic regulations.',
               },
             ],
           },
@@ -143,11 +143,11 @@ export const legalPages: Record<string, DefaultPage> = {
                   },
                   {
                     label: 'Academic integrity:',
-                    text: 'Students are expected to maintain high standards of academic honesty. Plagiarism, cheating, or unauthorized assistance on assessments will result in disciplinary action in accordance with school policy.',
+                    text: 'Students are expected to maintain high standards of academic honesty. Plagiarism, cheating, or unauthorised assistance on assessments will result in disciplinary action in accordance with school policy.',
                   },
                   {
                     label: 'Assessment and progression:',
-                    text: 'Student advancement between grade levels is governed by continuous assessment, examinations, and Cambridge benchmark evaluations where applicable.',
+                    text: 'Student advancement between year groups is governed by continuous assessment, examinations, and Cambridge benchmark evaluations where applicable.',
                   },
                 ],
               },
@@ -171,7 +171,7 @@ export const legalPages: Record<string, DefaultPage> = {
                   },
                   {
                     label: 'Parental conduct:',
-                    text: 'Respectful collaboration between parents and school staff is essential. Verbal abuse, harassment, or defamatory behavior by a parent toward school personnel may lead to the cancellation of the family’s enrollment contract.',
+                    text: 'Respectful collaboration between parents and school staff is essential. Verbal abuse, harassment, or defamatory behaviour by a parent toward school personnel may lead to the cancellation of the family’s enrollment contract.',
                   },
                 ],
               },
@@ -187,7 +187,7 @@ export const legalPages: Record<string, DefaultPage> = {
                 items: [
                   {
                     label: 'Medical consent:',
-                    text: 'In the event of a medical emergency on campus or during a school-sanctioned outing, NIS staff will attempt to contact parents immediately. If parents are unreachable, authorization is granted to school staff to secure emergency medical treatment from licensed healthcare professionals in Ethiopia.',
+                    text: 'In the event of a medical emergency on campus or during a school-sanctioned outing, NIS staff will attempt to contact parents immediately. If parents are unreachable, authorisation is granted to school staff to secure emergency medical treatment from licensed healthcare professionals in Ethiopia.',
                   },
                   {
                     label: 'Special needs and medical conditions:',
@@ -211,7 +211,7 @@ export const legalPages: Record<string, DefaultPage> = {
                   },
                   {
                     label: 'Third-party trademarks:',
-                    text: '“Cambridge” and “Cambridge Assessment International Education” are registered trademarks of the University of Cambridge. Their use by NIS is strictly in accordance with authorization and affiliation guidelines.',
+                    text: '“Cambridge” and “Cambridge Assessment International Education” are registered trademarks of the University of Cambridge. Their use by NIS is strictly in accordance with authorisation and affiliation guidelines.',
                   },
                   {
                     label: 'Media release:',
@@ -282,8 +282,8 @@ export const legalPages: Record<string, DefaultPage> = {
           intro: 'For questions or official notices regarding these Terms and Conditions, please contact:',
           orgName: 'Nucleus International Schools',
           lines: [
-            { label: 'Grade campus', value: VATICAN },
-            { label: 'Primary campus', value: ABO },
+            { label: 'Primary and Middle School campus', value: VATICAN },
+            { label: 'Early Years campus', value: ABO },
             ...CAMPUS_PHONE_LINES,
             { label: 'Admissions', value: 'melat.a@nucints.com', href: 'mailto:melat.a@nucints.com' },
           ],
@@ -370,7 +370,7 @@ export const legalPages: Record<string, DefaultPage> = {
                   },
                   {
                     label: 'Health and medical information:',
-                    text: 'Blood group, allergies, immunization records, pre-existing medical conditions, doctor contact details, and emergency treatment logs.',
+                    text: 'Blood group, allergies, immunisation records, pre-existing medical conditions, doctor contact details, and emergency treatment logs.',
                   },
                 ],
               },
@@ -531,11 +531,11 @@ export const legalPages: Record<string, DefaultPage> = {
                 items: [
                   {
                     label: 'Security measures:',
-                    text: 'NIS employs physical, technical, and administrative safeguards to protect personal data against unauthorized access, loss, alteration, or disclosure. Digital records are stored on secure servers with restricted user access.',
+                    text: 'NIS employs physical, technical, and administrative safeguards to protect personal data against unauthorised access, loss, alteration, or disclosure. Digital records are stored on secure servers with restricted user access.',
                   },
                   {
                     label: 'Retention period:',
-                    text: 'Personal data is retained only for as long as necessary to fulfill the educational purpose for which it was collected, or to comply with statutory retention periods under Ethiopian law. Permanent academic records are archived in accordance with Ministry of Education regulations.',
+                    text: 'Personal data is retained only for as long as necessary to fulfil the educational purpose for which it was collected, or to comply with statutory retention periods under Ethiopian law. Permanent academic records are archived in accordance with Ministry of Education regulations.',
                   },
                 ],
               },
@@ -580,7 +580,7 @@ export const legalPages: Record<string, DefaultPage> = {
             body: [
               {
                 type: 'p',
-                text: 'Our website uses standard technical cookies to improve user experience, measure traffic, and optimize website functionality. Users can adjust their web browser settings to block cookies, though certain features of our online portal may be affected.',
+                text: 'Our website uses standard technical cookies to improve user experience, measure traffic, and optimise website functionality. Users can adjust their web browser settings to block cookies, though certain features of our online portal may be affected.',
               },
             ],
           },
@@ -602,8 +602,8 @@ export const legalPages: Record<string, DefaultPage> = {
             'If you have questions, concerns, or requests regarding this Privacy Policy or your personal data, please contact the administration:',
           orgName: 'Nucleus International Schools',
           lines: [
-            { label: 'Grade campus', value: VATICAN },
-            { label: 'Primary campus', value: ABO },
+            { label: 'Primary and Middle School campus', value: VATICAN },
+            { label: 'Early Years campus', value: ABO },
             ...CAMPUS_PHONE_LINES,
             {
               label: 'HR and Admin Manager',

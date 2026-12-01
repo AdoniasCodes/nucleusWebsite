@@ -15,10 +15,10 @@ import { PRESCHOOL_PHONES, VATICAN_PHONES, bothCampusesText, phoneText, phoneTel
  */
 const coreValuesCards = [
   { iconName: 'Handshake', title: 'Honesty', description: 'Living and speaking with absolute truthfulness to build a community rooted in mutual trust.' },
-  { iconName: 'ShieldCheck', title: 'Integrity', description: 'Doing what is right, honorable, and ethical in all circumstances, even when no one is watching.' },
+  { iconName: 'ShieldCheck', title: 'Integrity', description: 'Doing what is right, honourable, and ethical in all circumstances, even when no one is watching.' },
   { iconName: 'Eye', title: 'Transparency', description: 'Maintaining open, clear, and visible communication with students, parents, and stakeholders.' },
   { iconName: 'Mountain', title: 'Resilience', description: 'Embracing challenges with grit, learning from mistakes, and persisting through obstacles to solve complex problems.' },
-  { iconName: 'Heart', title: 'Care', description: 'Putting the emotional, social, and physical well-being of every child at the center of all decisions.' },
+  { iconName: 'Heart', title: 'Care', description: 'Putting the emotional, social, and physical well-being of every child at the centre of all decisions.' },
   { iconName: 'Award', title: 'Excellence', description: 'Striving for the highest standards in innovation, academic growth, and personal achievement.' },
 ]
 
@@ -33,7 +33,7 @@ export const defaultHomeLayout: RenderableBlock[] = [
       label: 'Watch Our Video',
       title: 'Nucleus International Schools: Learning Beyond Books',
       description:
-        'The Nucleus International Schools brand film: classrooms, science and AI labs, robotics, music, sport and the campus at Vatican, Addis Ababa, from pre-K through Year 10 (Grade 9).',
+        'The Nucleus International Schools brand film: classrooms, science and AI labs, robotics, music, sport and the campus at Vatican, Addis Ababa, from Early Years through Year 9.',
       duration: 'PT1M',
       uploadDate: '2026-08-16',
     },
@@ -65,7 +65,7 @@ export const defaultHomeLayout: RenderableBlock[] = [
         heading: 'Nucleus International Schools',
         tagline: 'Think Deeply. Create Boldly. Solve Truly.',
         subhead:
-          'A Cambridge international education in the heart of Addis Ababa, raising secure, curious, globally-minded children from age 2 through Year 9 (Grade 8).',
+          'A Cambridge international education in the heart of Addis Ababa, raising secure, curious, globally-minded children from Early Years through Year 9.',
         links: [
           { label: 'Register Now', url: '/register#application', appearance: 'primary' },
           { label: 'Visit Now', url: '/contact', appearance: 'outline' },
@@ -79,9 +79,9 @@ export const defaultHomeLayout: RenderableBlock[] = [
     background: 'navy',
     items: [
       { value: 'Cambridge', label: 'International Pathway' }, // soft until Q2 (registered vs aligned)
-      { value: 'Pre K-G8', label: 'Grades Served' },
+      { value: 'Early Years – Year 9', label: 'Year Groups Served' },
       { value: 'STEM', label: 'Labs & Robotics' },
-      { value: 'Vatican', label: 'Secure Campus' },
+      { value: 'Two Secure Campuses', label: 'Vatican + South African' },
     ],
   },
   {
@@ -110,7 +110,7 @@ export const defaultHomeLayout: RenderableBlock[] = [
     stats: [
       { value: '160', label: 'Countries recognise Cambridge' },
       { value: '10,000+', label: 'Cambridge schools worldwide' },
-      { value: 'Pre K-G8', label: 'One portable journey' },
+      { value: 'Early Years – Year 9', label: 'One portable journey' },
     ],
     points: [
       { iconName: 'Globe', title: 'Globally portable', description: 'Move countries without losing a step. Cambridge is understood everywhere.' },
@@ -149,7 +149,7 @@ export const defaultHomeLayout: RenderableBlock[] = [
         iconName: 'Compass',
         title: 'Our Mission',
         description:
-          'To empower a generation of thinkers, creators, and problem solvers as self-aware, innovative leaders who navigate a globalized world with humility, compassion, and a heart for service.',
+          'To empower a generation of thinkers, creators, and problem solvers as self-aware, innovative leaders who navigate a globalised world with humility, compassion, and a heart for service.',
       },
       {
         iconName: 'Globe',
@@ -197,10 +197,10 @@ export const defaultHomeLayout: RenderableBlock[] = [
     background: 'mist',
     heading: 'Parents Often Ask',
     items: [
-      { q: 'What curriculum does Nucleus follow?', a: 'The Cambridge pathway, from the early years through Year 9 (Grade 8): a portable, internationally recognised education.' },
-      { q: 'What ages does Nucleus accept?', a: 'Children from age 2 through Year 9 (Grade 8), on a single planned journey from the early years into the Cambridge primary and middle years.' },
-      { q: 'Where is Nucleus located?', a: 'Two campuses are open in Addis Ababa: the Vatican grade school campus (behind the Vatican Embassy) and the Bisrate Gebriel preschool and KG campus (South African Campus, next to Adot Building). A third campus at Totot, behind World Vision, is being finished now.' },
-      { q: 'How much are the fees?', a: `Call us (${bothCampusesText()}) and our admissions team will talk you through the fees for your child’s grade.` },
+      { q: 'What curriculum does Nucleus follow?', a: 'The Cambridge pathway, from the early years through Year 9: a portable, internationally recognised education.' },
+      { q: 'What ages does Nucleus accept?', a: 'Children from Early Years through Year 9, on a single planned journey from the early years into the Cambridge primary and middle years.' },
+      { q: 'Where is Nucleus located?', a: 'Two campuses are open in Addis Ababa: the Cambridge Primary and Lower Secondary Campus at Vatican (behind the Vatican Embassy) and the Early Years Campus at Bisrate Gebriel (South African Campus, next to Adot Building). A third campus at Totot, behind World Vision, is being finished now.' },
+      { q: 'How much are the fees?', a: `Call us (${bothCampusesText()}) and our admissions team will talk you through the fees for your child’s year group.` },
       { q: 'How safe is the campus?', a: 'Safety comes first. A secure, supervised campus with controlled access is the foundation of everything we do.' },
       { q: 'Is an international school worth it compared to a local school?', a: 'A good international school gives a portable, globally recognised education, smaller classes and learning beyond the textbook. It costs more, so the value depends on the school delivering it in practice, which is why we encourage you to visit and see for yourself.' },
       { q: 'Cambridge or IB: which is better for my child?', a: 'Neither is automatically better. Cambridge is structured and exam-based; the IB is inquiry and project-led. Nucleus follows Cambridge for its clear structure and global portability.' },
@@ -223,9 +223,9 @@ export const defaultHomeLayout: RenderableBlock[] = [
     intro: 'Easy to reach from Bole, Old Airport, Kazanchis, Mexico and Jemo. Come and see a full life in motion.',
     campuses: [
       {
-        name: 'Grade School Campus',
+        name: 'Primary and Middle School Campus',
         // Pinned by coordinates (from the Vatican listing's maps.app.goo.gl link): the plain
-        // name query lands on the preschool listing.
+        // name query lands on the Early Years listing.
         embedSrc: 'https://www.google.com/maps?q=8.9874375,38.7364375&z=17&hl=en&output=embed',
         directionsUrl: 'https://maps.app.goo.gl/DHQMbtpZc7PBDWEF8',
         callLabel: `Call ${VATICAN_PHONES.short}`,
@@ -235,19 +235,19 @@ export const defaultHomeLayout: RenderableBlock[] = [
         rows: [
           {
             iconName: 'MapPin',
-            title: 'Grade School Campus Address',
-            description: 'Sarbet Vatican Campus, 50 metres behind the Vatican Embassy, Addis Ababa, Ethiopia.',
+            title: 'Primary and Middle School Campus Address',
+            description: 'Sarbet Vatican, 50 metres behind the Vatican Embassy, Addis Ababa, Ethiopia.',
           },
           { iconName: 'Phone', title: 'Call Us', description: phoneText(VATICAN_PHONES) },
           { iconName: 'Clock', title: 'School Hours', description: 'Monday–Friday, 8:00 AM – 3:30 PM' },
         ],
       },
       {
-        name: 'Preschool Campus',
+        name: 'Early Years Campus',
         embedSrc: 'https://www.google.com/maps?q=Nucleus+International+Schools+-+Preschool+Campus+XPVH%2B5CV&z=17&hl=en&output=embed',
         directionsUrl: 'https://www.google.com/maps/search/?api=1&query=Nucleus+International+Schools+-+Preschool+Campus+XPVH%2B5CV',
         websiteUrl: 'https://nucleusinternationalpreschool.com',
-        websiteLabel: 'Visit the preschool website',
+        websiteLabel: 'Visit the Early Years website',
         callLabel: `Call ${PRESCHOOL_PHONES.short}`,
         callTel: PRESCHOOL_PHONES.numbers[0].tel,
         streetAddress: 'South African Campus, Bisrate Gebriel, next to Adot Building',
@@ -255,7 +255,7 @@ export const defaultHomeLayout: RenderableBlock[] = [
         rows: [
           {
             iconName: 'MapPin',
-            title: 'Preschool Campus Address',
+            title: 'Early Years Campus Address',
             description: 'South African Campus, Bisrate Gebriel, next to Adot Building, Addis Ababa, Ethiopia.',
           },
           { iconName: 'Phone', title: 'Call Us', description: phoneText(PRESCHOOL_PHONES) },

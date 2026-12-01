@@ -41,11 +41,11 @@ export const Testimonials: CollectionConfig = {
     {
       name: 'relationship',
       type: 'text',
-      admin: { description: 'e.g. "Parent of Year 4 (Grade 3) student" or "Alumnus, Class of 2024".' },
+      admin: { description: 'e.g. "Parent of Year 4 (ages 8–9) student" or "Alumnus, Class of 2024".' },
     },
     { name: 'photo', type: 'upload', relationTo: 'media' },
     { name: 'rating', type: 'number', min: 1, max: 5, admin: { description: 'Optional star rating, 1 to 5.' } },
-    { name: 'childYear', type: 'text', admin: { description: 'Shown publicly, e.g. "Year 4 (Grade 3)".' } },
+    { name: 'childYear', type: 'text', admin: { description: 'Shown publicly, e.g. "Year 4 (ages 8–9)".' } },
     {
       name: 'status',
       type: 'select',

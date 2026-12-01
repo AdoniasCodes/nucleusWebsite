@@ -160,7 +160,7 @@ const week1Sections: SeedSection[] = [
       {
         ul: [
           'Campers learned about the butterfly life cycle, from caterpillar to butterfly.',
-          'Children created colorful butterflies inspired by what they learned.',
+          'Children created colourful butterflies inspired by what they learned.',
           'Through storytelling, campers explored positive characters built on kindness and honesty.',
         ],
       },
@@ -236,7 +236,7 @@ const week1Sections: SeedSection[] = [
     style: 'gallery',
     body: [{ p: 'Week one at Nucleus Summer Camp, in pictures.' }],
     images: [
-      { imageUrl: `${IMG}/week1-hula-hoops.webp`, alt: 'Two campers practicing hula hoop skills on the blue outdoor court' },
+      { imageUrl: `${IMG}/week1-hula-hoops.webp`, alt: 'Two campers practising hula hoop skills on the blue outdoor court' },
       { imageUrl: `${IMG}/week1-dance-joy.webp`, alt: 'Campers mid-dance, laughing during a music and movement session' },
       { imageUrl: `${IMG}/week1-shape-men-figures.webp`, alt: 'Paper Shape Men figures with fastener joints on the art table' },
       { imageUrl: `${IMG}/week1-taekwondo-class.webp`, alt: 'Campers holding a taekwondo stance with their instructors' },
@@ -308,7 +308,7 @@ const week2Sections: SeedSection[] = [
     images: [
       {
         imageUrl: `${IMG}/week2-coding-mats.webp`,
-        alt: 'Campers working on floor activity mats, one threading a colorful string toy while others study their coding mats',
+        alt: 'Campers working on floor activity mats, one threading a colourful string toy while others study their coding mats',
         caption: 'Test it, improve it, try again.',
       },
       {
@@ -328,7 +328,7 @@ const week2Sections: SeedSection[] = [
     images: [
       {
         imageUrl: `${IMG}/week2-mosaic-art.webp`,
-        alt: 'A camper proudly holding up a colorful geometric paper mosaic made of orange, green, yellow and pink shapes',
+        alt: 'A camper proudly holding up a colourful geometric paper mosaic made of orange, green, yellow and pink shapes',
         caption: 'One artist, one very bold mosaic.',
       },
       {
@@ -421,9 +421,9 @@ const week2Sections: SeedSection[] = [
       { imageUrl: `${IMG}/week2-music-room.webp`, alt: 'Campers doing movement actions on the music room floor while a teacher plays the keyboard' },
       { imageUrl: `${IMG}/week2-taekwondo-high-kick.webp`, alt: 'A small camper landing a high kick on a training pad held by the instructor' },
       { imageUrl: `${IMG}/week2-playground-hoops.webp`, alt: 'The playground full of campers with hula hoops, swings and the climbing frame' },
-      { imageUrl: `${IMG}/week2-mosaic-art.webp`, alt: 'A camper holding up a colorful geometric paper mosaic artwork' },
+      { imageUrl: `${IMG}/week2-mosaic-art.webp`, alt: 'A camper holding up a colourful geometric paper mosaic artwork' },
       { imageUrl: `${IMG}/week2-hands-up-circle.webp`, alt: 'Campers raising their hands in a discussion circle with their teacher' },
-      { imageUrl: `${IMG}/week2-guitar-lesson.webp`, alt: 'Two campers practicing acoustic guitar with their music teacher' },
+      { imageUrl: `${IMG}/week2-guitar-lesson.webp`, alt: 'Two campers practising acoustic guitar with their music teacher' },
       { imageUrl: `${IMG}/week2-robotics-class.webp`, alt: 'The robotics instructor demonstrating a build while campers raise their hands' },
     ],
   },
@@ -1291,7 +1291,7 @@ const cbt02Sections: SeedSection[] = [
         p: 'The founding story is short, and it is personal. Ato Asfaw G\u2019Hiwot and Engineer Demitu Feyisa have four children. Every early decision about this school was first a decision about them.',
       },
       {
-        p: 'Three years ago they opened a Cambridge-certified preschool at Abo Mekanisa. It has since grown into a full Preschool to Year 9 (Grade 8) school teaching the international Cambridge curriculum at the Vatican campus. The scale changed. The reason did not.',
+        p: 'Three years ago they opened a Cambridge-certified Early Years school at Abo Mekanisa. It has since grown into a full Early Years to Year 9 school teaching the international Cambridge curriculum at the Vatican campus. The scale changed. The reason did not.',
       },
       {
         p: '"Born out of love" is easy to read as a line on an About page. Said out loud, to the people who will actually deliver it, it lands differently. A school you built for your own children is a school you cannot afford to get wrong.',
@@ -1376,7 +1376,7 @@ const cbt02Sections: SeedSection[] = [
     heading: 'The Vision and the Mission, in Plain Words',
     body: [
       {
-        p: 'Our mission is to empower a generation of thinkers, creators and problem solvers who navigate a globalized world with humility, compassion and a heart for service.',
+        p: 'Our mission is to empower a generation of thinkers, creators and problem solvers who navigate a globalised world with humility, compassion and a heart for service.',
       },
       {
         p: 'Read against the founding story, every part of that sentence is load bearing. Thinkers, because the graduate who cannot think for themselves is the problem we started with. Creators, because a country is built by people who make things. Problem solvers, because Ethiopia does not need more people who can describe what is wrong. Humility, compassion and service, because capability pointed at nothing but yourself is not what we are trying to produce.',
@@ -1614,14 +1614,14 @@ const itc01Sections: SeedSection[] = [
         p: 'Why do people leave their home countries? How can disease be prevented? Can we trust everything we read online? Do international brands help or harm Ethiopian businesses?',
       },
       {
-        p: 'These are the kinds of questions students explore in Global Perspectives, a subject taught across all year groups at Nucleus International School. In Year 7 to Year 9 (Grade 6 to Grade 8), it is taught by Tilahun G/Kiristose.',
+        p: 'These are the kinds of questions students explore in Global Perspectives, a subject taught across all year groups at Nucleus International School. In Year 7 to Year 9, it is taught by Tilahun G/Kiristose.',
       },
     ],
     images: [
       {
         imageUrl: `${ITC}/gp01-tilahun-portrait.webp`,
         alt: 'Tilahun G/Kiristose standing in the Global Perspectives classroom at Nucleus International School, in front of a world map and a wall of national flags',
-        caption: 'Tilahun G/Kiristose teaches Global Perspectives to Year 7 to Year 9 (Grade 6 to Grade 8).',
+        caption: 'Tilahun G/Kiristose teaches Global Perspectives to Year 7 to Year 9.',
         portrait: true,
       },
     ],
@@ -1666,7 +1666,7 @@ const itc01Sections: SeedSection[] = [
     images: [
       {
         imageUrl: `${ITC}/gp01-tilahun-teaching-evidence.webp`,
-        alt: 'Tilahun talking through an investigation with Year 7 to Year 9 (Grade 6 to Grade 8) students around a table of working paper in the Global Perspectives room',
+        alt: 'Tilahun talking through an investigation with Year 7 to Year 9 students around a table of working paper in the Global Perspectives room',
         caption: 'Ideas are compared out loud before anything is written down.',
       },
     ],
@@ -1764,7 +1764,7 @@ const itc02Sections: SeedSection[] = [
     heading: 'How Simple Questions Grow Into Independent Thinking',
     body: [
       {
-        p: 'In our last Inside the Nucleus Classroom, we explored Global Perspectives in Year 7 to Year 9 (Grade 6 to Grade 8), where students are learning to research issues, question sources, compare different points of view and support their conclusions with evidence.',
+        p: 'In our last Inside the Nucleus Classroom, we explored Global Perspectives in Year 7 to Year 9, where students are learning to research issues, question sources, compare different points of view and support their conclusions with evidence.',
       },
       { p: 'But those skills do not suddenly appear in Year 7.' },
       { p: 'At Nucleus, the foundations begin much earlier.' },
@@ -2184,17 +2184,17 @@ const ISSUES: SeedIssue[] = [
   {
     seriesSlug: 'inside-the-nucleus-classroom',
     article: {
-      title: 'What Happens in a Global Perspectives Lesson? Inside Year 7 to Year 9 (Grade 6 to Grade 8) at Nucleus',
+      title: 'What Happens in a Global Perspectives Lesson? Inside Year 7 to Year 9 at Nucleus',
       slug: 'what-happens-in-a-global-perspectives-lesson',
       excerpt:
-        'Why do people leave their home countries? Can we trust what we read online? Tilahun G/Kiristose opens his Year 7 to Year 9 (Grade 6 to Grade 8) Global Perspectives classroom in Addis Ababa, where students are taught how to think rather than what to think.',
+        'Why do people leave their home countries? Can we trust what we read online? Tilahun G/Kiristose opens his Year 7 to Year 9 Global Perspectives classroom in Addis Ababa, where students are taught how to think rather than what to think.',
       heroImageUrl: `${ITC}/gp01-global-perspectives-class.webp`,
       publishedAt: '2026-09-21T06:00:00.000Z',
       playlistPart: 1,
       meta: {
         title: 'What Happens in a Global Perspectives Lesson',
         description:
-          'Inside Year 7 to Year 9 (Grade 6 to Grade 8) Global Perspectives at Nucleus: how students question a source, weigh evidence and build an argument.',
+          'Inside Year 7 to Year 9 Global Perspectives at Nucleus: how students question a source, weigh evidence and build an argument.',
       },
     },
     sections: itc01Sections,

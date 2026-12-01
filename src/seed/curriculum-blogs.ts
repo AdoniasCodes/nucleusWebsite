@@ -205,7 +205,7 @@ const posts: SeedPost[] = [
             p: 'What is the Cambridge curriculum? The Cambridge curriculum is an international programme from Cambridge University Press and Assessment for learners aged 3 to 19. It runs in five stages: Early Years, Primary, Lower Secondary, Upper Secondary (IGCSE) and Advanced (AS and A Level). Each subject has stage-by-stage learning objectives, and it is taught in more than 10,000 schools in over 160 countries.',
           },
           {
-            p: 'Is the Cambridge curriculum recognised in Ethiopia? Yes. Cambridge programmes are taught in a number of private and international schools in Ethiopia, and Cambridge IGCSE and A Level qualifications are recognised by universities worldwide. Families planning to re-enter the Ethiopian national system later should ask the school and the Ministry of Education about equivalence for their child’s grade.',
+            p: 'Is the Cambridge curriculum recognised in Ethiopia? Yes. Cambridge programmes are taught in a number of private and international schools in Ethiopia, and Cambridge IGCSE and A Level qualifications are recognised by universities worldwide. Families planning to re-enter the Ethiopian national system later should ask the school and the Ministry of Education about equivalence for their child’s year group.',
           },
           {
             p: 'What age does the Cambridge curriculum start? Cambridge Early Years starts at age 3, Cambridge Primary at about 5, Lower Secondary at about 11, IGCSE at about 14 and A Levels at about 16.',
@@ -223,7 +223,7 @@ const posts: SeedPost[] = [
         style: 'highlight',
         body: [
           {
-            p: 'Nucleus International Schools in Addis Ababa is registered with Cambridge International and teaches the international Cambridge curriculum from Foundation to Year 9 (Grade 8) at our Bisrate Gebriel and Sarbet Vatican campuses. Our Totot Campus in Gerji opens Year 10 to Year 13 (Grade 9 to Grade 12) for the 2027/28 academic year, with a Cambridge IGCSE and A Level pathway.',
+            p: 'Nucleus International Schools in Addis Ababa is registered with Cambridge International and teaches the international Cambridge curriculum from Early Years to Year 9 at our Bisrate Gebriel and Sarbet Vatican campuses. Our Totot Campus in Gerji opens Year 10 to Year 13 for the 2027/28 academic year, with a Cambridge IGCSE and A Level pathway.',
           },
           {
             p: 'Ask us the six questions above. To visit, call +2519 81 99 99 22, or see [the Cambridge pathway at Nucleus](/cambridge-pathway).',
@@ -406,7 +406,7 @@ const posts: SeedPost[] = [
             p: 'What should my child know before starting Year 1? Most children are ready for Year 1 when they can listen in a group, manage their own belongings, hold a pencil comfortably, recognise many letter sounds, count objects reliably and ask an adult for help. Fluent reading is not expected.',
           },
           {
-            p: 'What is the difference between Early Years and kindergarten? Kindergarten (KG) is the name of the classes; Early Years is the curriculum stage those classes follow. In a Cambridge school, children in nursery and KG classes are taught the early years curriculum before moving into Cambridge Primary.',
+            p: 'What is the difference between Early Years and kindergarten? Kindergarten is the common name for the classes; Early Years is the curriculum stage those classes follow. In a Cambridge school, children in nursery and kindergarten classes are taught the early years curriculum before moving into Cambridge Primary.',
           },
         ],
       },
@@ -415,10 +415,10 @@ const posts: SeedPost[] = [
         style: 'highlight',
         body: [
           {
-            p: 'At Nucleus, the early years foundation stage runs at our Bisrate Gebriel Campus (South African Campus) for KG1 (ages three to four) and KG2 (ages four to five). It focuses on language, numeracy, social skills and play-based learning, with time in the agriculture lab, the music room and the STEM lab, and leads straight into Cambridge Primary at our Vatican campus. Parents can read more about the stage on [our Preschool and KG curriculum page](https://nucleusinternationalpreschool.com/curriculum).',
+            p: 'At Nucleus, the early years foundation stage runs at our Bisrate Gebriel Campus (South African Campus) for Early Year 1 (ages three to four) and Early Year 2 (ages four to five). It focuses on language, numeracy, social skills and play-based learning, with time in the agriculture lab, the music room and the STEM lab, and leads straight into Cambridge Primary at our Vatican campus. Parents can read more about the stage on [our Early Years curriculum page](https://nucleusinternationalpreschool.com/curriculum).',
           },
           {
-            p: 'Choosing a kindergarten? Our checklist of [12 things to check](/news/best-kindergarten-addis-ababa) works for any school, including ours. To visit, call +2519 47 50 09 92 or +2519 47 50 04 94 or [register for Preschool and KG](/register/primary).',
+            p: 'Choosing a kindergarten? Our checklist of [12 things to check](/news/best-kindergarten-addis-ababa) works for any school, including ours. To visit, call +2519 47 50 09 92 or +2519 47 50 04 94 or [register for Early Years](/register/primary).',
           },
         ],
       },
@@ -427,7 +427,7 @@ const posts: SeedPost[] = [
       { label: 'How to choose the best kindergarten in Addis Ababa', url: '/news/best-kindergarten-addis-ababa' },
       { label: 'When should my child start school?', url: '/news/best-age-to-start-school' },
       { label: 'The Cambridge curriculum in Ethiopia', url: '/news/cambridge-curriculum-ethiopia' },
-      { label: 'Register for Preschool and KG', url: '/register/primary' },
+      { label: 'Register for Early Years', url: '/register/primary' },
     ],
   },
 
@@ -590,7 +590,7 @@ const posts: SeedPost[] = [
         heading: 'Questions parents ask about Year 1',
         body: [
           {
-            p: 'What age is Year 1? Year 1 is usually for children aged five to six. In Cambridge Primary it is Stage 1, the first of six primary stages. At Nucleus, the first primary class is Year 2 (Grade 1), and entry is assessed individually.',
+            p: 'What age is Year 1? Year 1 is usually for children aged five to six. In Cambridge Primary it is Stage 1, the first of six primary stages. At Nucleus, Year 1 is taught at our Vatican campus, and entry is assessed individually.',
           },
           {
             p: 'What do children learn in Year 1 maths? In Cambridge Primary Stage 1, children count to 100, read and write numbers to 20, count in twos and tens, find one more and one less, start doubling and halving, use the equals sign, and work with shapes, measures, time and simple data.',
@@ -611,10 +611,10 @@ const posts: SeedPost[] = [
         style: 'highlight',
         body: [
           {
-            p: 'Year 2 (Grade 1) at Nucleus is taught at our Sarbet Vatican campus, for children aged five to six, on the international Cambridge curriculum. Our school-wide student to teacher ratio is 9:1, and our learning support team works with teachers and families on extra help or extra challenge where a child needs it.',
+            p: 'Year 1 at Nucleus is taught at our Sarbet Vatican campus, for children aged five to six, on the international Cambridge curriculum. Our school-wide student to teacher ratio is 9:1, and our learning support team works with teachers and families on extra help or extra challenge where a child needs it.',
           },
           {
-            p: 'Come and see a Year 1 class on a normal morning. Call +2519 81 99 99 22, or [register for Year 2 to Year 9 (Grade 1 to Grade 8)](/register/grade-school).',
+            p: 'Come and see a Year 1 class on a normal morning. Call +2519 81 99 99 22, or [register for Year 1 to Year 9](/register/grade-school).',
           },
         ],
       },
@@ -623,7 +623,7 @@ const posts: SeedPost[] = [
       { label: 'The Cambridge Early Years curriculum', url: '/news/cambridge-early-years-curriculum' },
       { label: 'Cambridge Primary subjects and stages', url: '/news/cambridge-primary-curriculum-subjects' },
       { label: 'Maths anxiety in children', url: '/news/maths-anxiety-in-children' },
-      { label: 'Register for Year 2 to Year 9 (Grade 1 to Grade 8)', url: '/register/grade-school' },
+      { label: 'Register for Year 1 to Year 9', url: '/register/grade-school' },
     ],
   },
 
@@ -805,7 +805,7 @@ const posts: SeedPost[] = [
             p: 'Nucleus is registered with Cambridge International for Cambridge Primary, and our primary years are taught at the Sarbet Vatican campus, 50 metres behind the Embassy of Indonesia. English, mathematics and science sit at the centre, taught through inquiry and hands-on projects, alongside Global Perspectives across all year groups, music, art, sport, the STEM and AI labs, and the agriculture lab.',
           },
           {
-            p: 'To see a primary class in session, call +2519 81 99 99 22, or [register for Year 2 to Year 9 (Grade 1 to Grade 8)](/register/grade-school).',
+            p: 'To see a primary class in session, call +2519 81 99 99 22, or [register for Year 1 to Year 9](/register/grade-school).',
           },
         ],
       },
@@ -814,7 +814,7 @@ const posts: SeedPost[] = [
       { label: 'What children learn in Year 1', url: '/news/what-children-learn-in-year-1' },
       { label: 'Cambridge Lower Secondary explained', url: '/news/cambridge-lower-secondary-curriculum' },
       { label: 'Cambridge Global Perspectives explained', url: '/news/cambridge-global-perspectives-explained' },
-      { label: 'Register for Year 2 to Year 9 (Grade 1 to Grade 8)', url: '/register/grade-school' },
+      { label: 'Register for Year 1 to Year 9', url: '/register/grade-school' },
     ],
   },
 
@@ -847,7 +847,7 @@ const posts: SeedPost[] = [
           {
             imageUrl: `${ITC}/gp01-tilahun-teaching-evidence.webp`,
             alt: 'A teacher working through an argument with lower secondary students at a table in a Nucleus classroom',
-            caption: 'A Year 7 to Year 9 (Grade 6 to Grade 8) Global Perspectives session at Nucleus.',
+            caption: 'A Year 7 to Year 9 Global Perspectives session at Nucleus.',
           },
         ],
       },
@@ -980,10 +980,10 @@ const posts: SeedPost[] = [
         style: 'highlight',
         body: [
           {
-            p: 'Nucleus teaches Cambridge Lower Secondary through Year 9 (Grade 8) at our Sarbet Vatican campus, with deeper subject focus and growing student independence. In Year 7 to Year 9 (Grade 6 to Grade 8) Global Perspectives is taught by a subject teacher, Tilahun G/Kiristose, whose classroom is the subject of [our first Inside the Nucleus Classroom issue](/newsletter/what-happens-in-a-global-perspectives-lesson).',
+            p: 'Nucleus teaches Cambridge Lower Secondary through Year 9 at our Sarbet Vatican campus, with deeper subject focus and growing student independence. In Year 7 to Year 9 Global Perspectives is taught by a subject teacher, Tilahun G/Kiristose, whose classroom is the subject of [our first Inside the Nucleus Classroom issue](/newsletter/what-happens-in-a-global-perspectives-lesson).',
           },
           {
-            p: 'For the 2027/28 academic year our Totot Campus in Gerji opens Year 10 to Year 13 (Grade 9 to Grade 12) with a Cambridge IGCSE and A Level pathway, so students can continue straight on. Call +2519 81 99 99 22, or [register for Year 2 to Year 9 (Grade 1 to Grade 8)](/register/grade-school).',
+            p: 'For the 2027/28 academic year our Totot Campus in Gerji opens Year 10 to Year 13 with a Cambridge IGCSE and A Level pathway, so students can continue straight on. Call +2519 81 99 99 22, or [register for Year 1 to Year 9](/register/grade-school).',
           },
         ],
       },
@@ -992,7 +992,7 @@ const posts: SeedPost[] = [
       { label: 'Cambridge Primary subjects and stages', url: '/news/cambridge-primary-curriculum-subjects' },
       { label: 'Teaching critical thinking and problem solving', url: '/news/teaching-critical-thinking-problem-solving-ethiopia' },
       { label: 'British vs American curriculum', url: '/news/british-vs-american-curriculum-addis-ababa' },
-      { label: 'Register for Year 2 to Year 9 (Grade 1 to Grade 8)', url: '/register/grade-school' },
+      { label: 'Register for Year 1 to Year 9', url: '/register/grade-school' },
     ],
   },
 
@@ -1049,7 +1049,7 @@ const posts: SeedPost[] = [
             p: 'STEM is not something to start at secondary school. A landmark analysis of six long-term studies covering close to 36,000 children found that early maths skills at school entry, around age five, were the strongest predictor of later achievement, predicting later reading as well as later maths ([Duncan and colleagues, 2007](https://www.sciencedaily.com/releases/2007/11/071112182442.htm)).',
           },
           {
-            p: 'For young children, STEM looks like counting and sorting, building towers that fall down, planting seeds, pouring water and asking why. A school that only starts STEM in Year 6 (Grade 5) has missed the years when it does the most good.',
+            p: 'For young children, STEM looks like counting and sorting, building towers that fall down, planting seeds, pouring water and asking why. A school that only starts STEM in Year 6 (ages 10–11) has missed the years when it does the most good.',
           },
         ],
       },
@@ -1557,7 +1557,7 @@ const posts: SeedPost[] = [
     slug: 'best-kindergarten-addis-ababa',
     category: 'parent-resources',
     excerpt:
-      'Every kindergarten in Addis Ababa says it is the best. Here are the 12 things that actually separate a good one from a pretty building: ratios, play, language, safety, screens and what happens after KG, with the questions to ask on a visit.',
+      'Every kindergarten in Addis Ababa says it is the best. Here are the 12 things that actually separate a good one from a pretty building: ratios, play, language, safety, screens and what happens after kindergarten, with the questions to ask on a visit.',
     heroImageUrl: `${CAMP}/week3-circle-listening.webp`,
     publishedAt: '2026-10-26T06:00:00.000Z',
     meta: {
@@ -1587,7 +1587,7 @@ const posts: SeedPost[] = [
         heading: 'Why the kindergarten years matter more than they look',
         body: [
           {
-            p: 'It is tempting to treat kindergarten as a warm-up before "real" school starts in Year 2 (Grade 1). The science says the opposite. The [Harvard Center on the Developing Child](https://developingchild.harvard.edu/science/key-concepts/brain-architecture/) reports that more than one million new neural connections form every second in the first few years of life, and that the brain is built through what researchers call serve and return: a child makes a sound, a gesture or a face, and an adult responds.',
+            p: 'It is tempting to treat kindergarten as a warm-up before "real" school starts in Year 1. The science says the opposite. The [Harvard Center on the Developing Child](https://developingchild.harvard.edu/science/key-concepts/brain-architecture/) reports that more than one million new neural connections form every second in the first few years of life, and that the brain is built through what researchers call serve and return: a child makes a sound, a gesture or a face, and an adult responds.',
           },
           {
             p: 'That has a very practical meaning for a school visit. A good kindergarten is one where adults talk with children all day long, not at them. You can see it from the doorway: teachers at child height, asking questions, waiting for answers.',
@@ -1644,9 +1644,9 @@ const posts: SeedPost[] = [
           {
             p: 'Ask how you will hear about your child’s day and progress: a daily note, a weekly message, a report each term, a meeting with the teacher. Ask who you call if something worries you. Silence until the end of term is not good enough at this age.',
           },
-          { h3: '12. What happens after KG' },
+          { h3: '12. What happens after kindergarten' },
           {
-            p: 'This is the question parents most often forget. A child who moves to a new school with a different curriculum at Year 2 (Grade 1) starts again with new teachers, new methods and new friends. If the kindergarten leads straight into a primary school on the same curriculum, the move to Year 2 (Grade 1) is a step rather than a jump.',
+            p: 'This is the question parents most often forget. A child who moves to a new school with a different curriculum at Year 1 starts again with new teachers, new methods and new friends. If the kindergarten leads straight into a primary school on the same curriculum, the move to Year 1 is a step rather than a jump.',
           },
         ],
       },
@@ -1679,7 +1679,7 @@ const posts: SeedPost[] = [
         heading: 'Questions parents ask about kindergartens in Addis Ababa',
         body: [
           {
-            p: 'What age do children start kindergarten in Addis Ababa? Most private and international kindergartens in Addis Ababa take children from about age three, with two or three kindergarten years before Year 2 (Grade 1). At Nucleus, KG1 is for children aged three to four and KG2 for children aged four to five, followed by Year 2 (Grade 1) at five to six.',
+            p: 'What age do children start kindergarten in Addis Ababa? Most private and international kindergartens in Addis Ababa take children from about age three, with two or three kindergarten years before Year 1. At Nucleus, Early Year 1 is for children aged three to four and Early Year 2 for children aged four to five, followed by Year 1 at five to six.',
           },
           {
             p: 'What is a good teacher to child ratio for kindergarten? NAEYC guidance is about one adult for every 9 or 10 children aged three to five, in groups of no more than 18 to 20. Ask for the ratio in your child’s actual classroom, not the school average, and count the adults when you visit.',
@@ -1700,13 +1700,13 @@ const posts: SeedPost[] = [
         style: 'highlight',
         body: [
           {
-            p: '[Nucleus International Preschool](https://nucleusinternationalpreschool.com) opened at Abo Mekanisa in 2022, and it now runs at the South African Campus in Bisrate Gebriel, next to Adot Building. It teaches the early years foundation stage, focused on language, numeracy, social skills and play-based learning, and leads straight into the international Cambridge curriculum through Year 9 (Grade 8) at our Vatican campus.',
+            p: '[Nucleus International Preschool](https://nucleusinternationalpreschool.com) opened at Abo Mekanisa in 2022, and it now runs at the South African Campus in Bisrate Gebriel, next to Adot Building. It teaches the early years foundation stage, focused on language, numeracy, social skills and play-based learning, and leads straight into the international Cambridge curriculum through Year 9 at our Vatican campus.',
           },
           {
-            p: 'Our school-wide student to teacher ratio is 9:1. Preschool children also spend time in the agriculture lab, the music room and the STEM lab, because learning goes beyond books from the very first year.',
+            p: 'Our school-wide student to teacher ratio is 9:1. Early Years children also spend time in the agriculture lab, the music room and the STEM lab, because learning goes beyond books from the very first year.',
           },
           {
-            p: 'The best way to judge us is the way this guide suggests: come on a normal morning and watch. Call +2519 47 50 09 92 or +2519 47 50 04 94 to arrange a visit, or [register for Preschool or KG](/register/primary).',
+            p: 'The best way to judge us is the way this guide suggests: come on a normal morning and watch. Call +2519 47 50 09 92 or +2519 47 50 04 94 to arrange a visit, or [register for Early Years](/register/primary).',
           },
         ],
       },
@@ -1715,7 +1715,7 @@ const posts: SeedPost[] = [
       { label: 'When should my child start school?', url: '/news/best-age-to-start-school' },
       { label: 'How to choose an international school in Addis Ababa', url: '/news/how-to-choose-international-school-addis-ababa' },
       { label: 'Emotional intelligence for kids', url: '/news/emotional-intelligence-for-kids' },
-      { label: 'Register for Preschool and KG', url: '/register/primary' },
+      { label: 'Register for Early Years', url: '/register/primary' },
     ],
   },
 
@@ -1879,7 +1879,7 @@ const posts: SeedPost[] = [
         style: 'highlight',
         body: [
           {
-            p: 'Nucleus International Schools teaches the international Cambridge curriculum from Foundation to Year 9 (Grade 8). For the 2027/28 academic year we will open Year 10 to Year 13 (Grade 9 to Grade 12) at our new Totot Campus in Gerji, with a Cambridge IGCSE and A Level pathway, so a child can complete the whole British route with us.',
+            p: 'Nucleus International Schools teaches the international Cambridge curriculum from Early Years to Year 9. For the 2027/28 academic year we will open Year 10 to Year 13 at our new Totot Campus in Gerji, with a Cambridge IGCSE and A Level pathway, so a child can complete the whole British route with us.',
           },
           {
             p: 'Our community includes families from Ethiopia, Canada, the United States, France, Nigeria, Turkey, India and beyond, so we have this conversation often. Call +2519 81 99 99 22 to talk it through, or read about [the Cambridge pathway at Nucleus](/cambridge-pathway).',

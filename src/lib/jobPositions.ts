@@ -17,8 +17,8 @@ export const JOB_POSITION_GROUPS: JobPositionGroup[] = [
   {
     label: 'Teaching',
     options: [
-      { label: 'Early Years / Preschool Teacher', value: 'early-years-teacher' },
-      { label: 'KG Teacher', value: 'kg-teacher' },
+      { label: 'Early Years Teacher (Early Year 1)', value: 'early-years-teacher' },
+      { label: 'Early Years Teacher (Early Year 2)', value: 'kg-teacher' },
       { label: 'Primary Teacher', value: 'primary-teacher' },
       { label: 'Lower Secondary Teacher', value: 'lower-secondary-teacher' },
       { label: 'English Teacher', value: 'english-teacher' },

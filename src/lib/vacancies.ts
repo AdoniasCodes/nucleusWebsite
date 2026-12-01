@@ -212,12 +212,12 @@ export const VACANCIES: Vacancy[] = [
     status: 'filled',
     postedAt: MARCH_2026,
     employmentType: 'Full-time',
-    summary: 'Leads the Foundation Stage, Pre-KG and KG years: curriculum, teachers and families.',
+    summary: 'Leads the Early Years stage, Early Year 1 and Early Year 2: curriculum, teachers and families.',
     sections: [
       {
         heading: 'The position',
         paragraphs: [
-          'Nucleus International School is looking for an experienced early years leader to head its pre-primary section (Foundation Stage, Pre-KG and KG). The post is open to candidates from within and outside Ethiopia.',
+          'Nucleus International School is looking for an experienced early years leader to head its pre-primary section (Early Year 1 and Early Year 2). The post is open to candidates from within and outside Ethiopia.',
           'The Head of Pre-Primary reports to the Head of School and sits on the Senior Leadership Team. They lead the early years curriculum, the teachers and teaching assistants who deliver it, and the partnership with families at the point where most of them first meet the school. The right person believes young children learn best through purposeful play, warm relationships and a calm, well-planned environment.',
         ],
       },
@@ -229,7 +229,7 @@ export const VACANCIES: Vacancy[] = [
           'Set the daily routines, timetable and learning environment for each pre-primary class.',
           'Track each child through observation-based assessment, and make sure parents receive clear, regular reports.',
           'Own safeguarding, health and safety for the youngest children, working with the School Nurse.',
-          'Plan smooth transitions, from home into school and from KG into Year 2 (Grade 1).',
+          'Plan smooth transitions, from home into school and from Early Year 2 into Year 1.',
           'Build strong relationships with parents through meetings, workshops and open, prompt communication.',
           'Lead professional development for the early years team.',
           'Work with Admissions on entry visits and assessments for new children.',
@@ -552,12 +552,12 @@ export const VACANCIES: Vacancy[] = [
     status: 'filled',
     postedAt: MARCH_2026,
     employmentType: 'Full-time',
-    summary: 'Homeroom teacher for a self-contained Pre-KG or KG class.',
+    summary: 'Homeroom teacher for a self-contained Early Years class.',
     sections: [
       {
         heading: 'The position',
         paragraphs: [
-          'Nucleus International School is looking for Early Years Classroom Teachers to lead self-contained Pre-KG and KG classes.',
+          'Nucleus International School is looking for Early Years Classroom Teachers to lead self-contained Early Years classes.',
           'You will be the main teacher for one class, teaching across all areas of learning with the support of a teaching assistant, and the person parents speak to first about their child. You report to the Head of Pre-Primary.',
         ],
       },

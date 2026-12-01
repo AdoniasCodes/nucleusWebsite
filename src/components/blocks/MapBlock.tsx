@@ -12,7 +12,7 @@ import { SERVER_URL } from '@/lib/serverUrl'
  * (Google Business Profile / local-SEO signal: accurate NAP for each site).
  */
 export type MapCampus = {
-  /** Campus label, e.g. "Grade School Campus". */
+  /** Campus label, e.g. "Early Years Campus". */
   name: string
   /** Google Maps embed src (output=embed). Omit when no verified location exists (no map is shown). */
   embedSrc?: string

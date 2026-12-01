@@ -15,14 +15,15 @@ export function StatsBlock(props: StatsBlockType) {
       <Container>
         <dl className="grid grid-cols-2 gap-8 md:grid-cols-4">
           {items.map((item, i) => {
-            // Long labels (e.g. "PreSchool-G8") shrink so they stay on a single line beside short stats.
+            // Long labels (e.g. "Early Years – Year 9") shrink so they stay on a single line beside short stats.
             const long = (item.value?.length ?? 0) > 9
+            const xlong = (item.value?.length ?? 0) > 16
             return (
             <Reveal key={i} variant="scale" delay={i * 90}>
               <div className="text-center">
                 <dt
                   className={`font-display font-bold leading-tight text-ochre whitespace-nowrap ${
-                    long ? 'text-xl sm:text-3xl' : 'text-[1.6rem] sm:text-5xl'
+                    xlong ? 'text-base sm:text-2xl' : long ? 'text-xl sm:text-3xl' : 'text-[1.6rem] sm:text-5xl'
                   }`}
                 >
                   <CountUp value={item.value} />

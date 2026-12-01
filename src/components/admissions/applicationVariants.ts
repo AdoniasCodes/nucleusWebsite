@@ -12,7 +12,7 @@
 export type ApplicationVariant = {
   /** Storage-key suffix, so a half-filled draft never leaks between the two forms. */
   key: string
-  /** Grades this campus accepts. Replaces the full Preschool to Year 9 (Grade 8) list. */
+  /** Grades this campus accepts. Replaces the full Early Years to Year 9 list. */
   grades: string[]
   /** The one campus this form registers for. Shown read-only and posted as `preferredCampus`. */
   campus: string
@@ -23,25 +23,33 @@ export type ApplicationVariant = {
 export const APPLICATION_VARIANTS = {
   primary: {
     key: 'primary',
-    grades: ['Preschool', 'KG'],
-    campus: 'Bisrate Gebriel Campus (South African Campus)',
-    campusNote: 'Our primary school, South African Campus, Bisrate Gebriel (next to Adot Building), Addis Ababa.',
+    grades: ['Early Year 1', 'Early Year 2'],
+    // Keep "Bisrate" in the stored campus text: submitApplication's call-us line keys off it.
+    campus: 'Early Years Campus (South African Campus, Bisrate Gebriel)',
+    campusNote: 'Our Early Years Campus, South African Campus, Bisrate Gebriel (next to Adot Building), Addis Ababa.',
   },
   'grade-school': {
     key: 'grade-school',
-    grades: ['Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8'],
-    campus: 'Vatican Campus',
-    campusNote: 'Our grade school at Sarbet Vatican, 50 metres behind the Vatican Embassy, Addis Ababa.',
+    grades: ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5', 'Year 6', 'Year 7', 'Year 8', 'Year 9'],
+    // Keep "Vatican" in the stored campus text: submitApplication's call-us line keys off it.
+    campus: 'Cambridge Primary and Lower Secondary Campus (Vatican)',
+    campusNote: 'Our Cambridge Primary and Lower Secondary Campus (Primary and Middle School) at Sarbet Vatican, 50 metres behind the Vatican Embassy, Addis Ababa.',
   },
 } as const satisfies Record<string, ApplicationVariant>
 
 /**
- * Visible label for a stored grade value. The stored value stays "Grade N" so old submissions and
- * admin filters keep working; the Cambridge Year (Grade + 1) leads on screen: "Year 9 (Grade 8)".
+ * Visible label for a stored year-group value. New values are plain ("Early Year 1", "Year 5").
+ * Old submissions are mapped on screen only: "Preschool" and "KG" read "Early Years", and
+ * "Grade N" reads as Cambridge Year N + 1. Nothing stored is rewritten.
  */
 export function gradeLabel(value: string): string {
-  const m = /^Grade (\d+)$/.exec(value)
-  return m ? `Year ${Number(m[1]) + 1} (Grade ${m[1]})` : value
+  const old = /^Grade (\d+)$/.exec(value)
+  if (old) return gradeLabel(`Year ${Number(old[1]) + 1}`)
+  if (value === 'Preschool' || value === 'KG') return 'Early Years'
+  if (value === 'Early Year 1') return 'Early Year 1 (ages 3\u20134)'
+  if (value === 'Early Year 2') return 'Early Year 2 (ages 4\u20135)'
+  const y = /^Year (\d+)$/.exec(value)
+  return y ? `Year ${y[1]} (ages ${Number(y[1]) + 4}\u2013${Number(y[1]) + 5})` : value
 }
 
 export type ApplicationVariantKey = keyof typeof APPLICATION_VARIANTS

@@ -27,7 +27,7 @@ export const FAQS_B: Record<string, PostFaq[]> = {
     },
     {
       q: 'How can I tell if a school is genuinely international?',
-      a: 'Ask which curriculum is taught at your child’s grade this year, who assesses it and whether the school is registered with the awarding body. Ask to see the registration certificate, meet the teacher who would teach your child and sit in on an ordinary lesson. A name or a logo on the gate is not evidence.',
+      a: 'Ask which curriculum is taught at your child’s year group this year, who assesses it and whether the school is registered with the awarding body. Ask to see the registration certificate, meet the teacher who would teach your child and sit in on an ordinary lesson. A name or a logo on the gate is not evidence.',
     },
   ],
 
@@ -61,11 +61,11 @@ export const FAQS_B: Record<string, PostFaq[]> = {
     },
     {
       q: 'How early should I apply for a school in Addis Ababa?',
-      a: 'As soon as your move dates are firm. Application timelines and the number of places differ from school to school, so ask each one what it needs and how long its process takes. The Nucleus admissions team can talk through timing for your child’s grade on +2519 81 99 99 22.',
+      a: 'As soon as your move dates are firm. Application timelines and the number of places differ from school to school, so ask each one what it needs and how long its process takes. The Nucleus admissions team can talk through timing for your child’s year group on +2519 81 99 99 22.',
     },
     {
       q: 'Can my child start school in the middle of the year?',
-      a: 'Often yes, because relocations rarely follow the school calendar, but policies differ between schools and grades. Ask how mid-year arrivals are placed, assessed and welcomed. At Nucleus the admissions team can tell you what is possible for your child’s grade and dates.',
+      a: 'Often yes, because relocations rarely follow the school calendar, but policies differ between schools and year groups. Ask how mid-year arrivals are placed, assessed and welcomed. At Nucleus the admissions team can tell you what is possible for your child’s year group and dates.',
     },
     {
       q: 'What documents do I need to enrol my child in an international school in Addis Ababa?',

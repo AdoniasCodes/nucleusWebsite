@@ -22,8 +22,8 @@ const LEGAL = [
 ]
 
 const CAMPUS_ORDER = [
-  { value: 'preschool', label: 'Preschool and KG (Bisrate Gebriel)' },
-  { value: 'grade-school', label: 'Year 2 to Year 9 (Grade 1 to Grade 8), Vatican' },
+  { value: 'preschool', label: 'Early Years Campus (Bisrate Gebriel)' },
+  { value: 'grade-school', label: 'Cambridge Primary and Lower Secondary Campus (Vatican)' },
 ] as const
 
 export async function Footer() {
@@ -40,7 +40,7 @@ export async function Footer() {
     : [{ numbers: phones.map((p) => p.number ?? '').filter(Boolean) }]
   const address =
     settings?.address ??
-    'Vatican campus (grade school): Sarbet Vatican, behind the Vatican Embassy. Bisrate Gebriel campus (preschool and KG): South African Campus, Bisrate Gebriel, next to Adot Building. Totot campus: behind World Vision. Addis Ababa, Ethiopia.'
+    'Cambridge Primary and Lower Secondary Campus: Sarbet Vatican, behind the Vatican Embassy. Early Years Campus: South African Campus, Bisrate Gebriel, next to Adot Building. Totot campus: behind World Vision. Addis Ababa, Ethiopia.'
   const email = settings?.email
   const tagline = settings?.footerTagline ?? 'Think Deeply. Create Boldly. Solve Truly.'
   const socials = settings?.socials ?? []
