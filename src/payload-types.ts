@@ -124,10 +124,12 @@ export interface Config {
   globals: {
     'site-settings': SiteSetting;
     'seo-settings': SeoSetting;
+    'form-notifications': FormNotification;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     'seo-settings': SeoSettingsSelect<false> | SeoSettingsSelect<true>;
+    'form-notifications': FormNotificationsSelect<false> | FormNotificationsSelect<true>;
   };
   locale: null;
   widgets: {
@@ -2204,6 +2206,56 @@ export interface SeoSetting {
   createdAt?: string | null;
 }
 /**
+ * Choose who receives the email when someone sends a form on the website.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-notifications".
+ */
+export interface FormNotification {
+  id: number;
+  /**
+   * Add one row per form, then list the people who should receive it. Each person gets the same email at once. If a form has no row, or its list is empty, the email goes to the school's default inbox instead.
+   */
+  routes?:
+    | {
+        form:
+          | 'registration'
+          | 'admissions-enquiry'
+          | 'tour-booking'
+          | 'career-application'
+          | 'summer-camp'
+          | 'testimonial';
+        recipients?:
+          | {
+              email: string;
+              /**
+               * For your own reference, for example Melat.
+               */
+              name?: string | null;
+              /**
+               * For example Admissions, HR or Management.
+               */
+              department?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * These people get a separate copy of EVERY form email, marked "[Copy]" in the subject. The family or applicant is never copied on it, so they cannot see these addresses.
+   */
+  managersCopy?:
+    | {
+        email: string;
+        name?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings_select".
  */
@@ -2256,6 +2308,36 @@ export interface SeoSettingsSelect<T extends boolean = true> {
         legalName?: T;
         foundingYear?: T;
         logo?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "form-notifications_select".
+ */
+export interface FormNotificationsSelect<T extends boolean = true> {
+  routes?:
+    | T
+    | {
+        form?: T;
+        recipients?:
+          | T
+          | {
+              email?: T;
+              name?: T;
+              department?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  managersCopy?:
+    | T
+    | {
+        email?: T;
+        name?: T;
+        id?: T;
       };
   updatedAt?: T;
   createdAt?: T;

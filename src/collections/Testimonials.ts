@@ -15,7 +15,7 @@ const staffOnlyField: FieldAccess = ({ req }) => Boolean(isAdminOrStaff({ req } 
 /** Only website submissions email the school; staff-created rows stay silent. */
 const notifyWebsiteTestimonial: ReturnType<typeof notifyLead> = async (args) => {
   if (args.operation !== 'create' || args.doc?.source !== 'website') return args.doc
-  return notifyLead('Parent Testimonial')(args)
+  return notifyLead('Parent Testimonial', 'testimonial')(args)
 }
 
 /** Parent & student testimonials (social proof for the admissions funnel). */

@@ -25,7 +25,7 @@ export const TourBookings: CollectionConfig = {
     delete: isSuperAdmin,
   },
   hooks: {
-    afterChange: [notifyLead('Tour Booking')],
+    afterChange: [notifyLead('Tour Booking', 'tour-booking')],
   },
   fields: [
     {

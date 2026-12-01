@@ -26,7 +26,7 @@ export const SummerCampRegistrations: CollectionConfig = {
     delete: isSuperAdmin,
   },
   hooks: {
-    afterChange: [notifyLead('Summer Camp Registration')],
+    afterChange: [notifyLead('Summer Camp Registration', 'summer-camp')],
   },
   fields: [
     {

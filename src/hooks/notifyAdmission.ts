@@ -2,21 +2,18 @@ import type { CollectionAfterChangeHook } from 'payload'
 
 import { gradeLabel } from '../components/admissions/applicationVariants'
 import { buildAdmissionPdf } from '../lib/admissionPdf'
+import { getFormRecipients } from '../lib/formRecipients'
 
 /**
  * Emails for every admission application and every admissions enquiry (replaces `notifyLead`
  * for these two collections only; other lead forms keep LEAD_NOTIFY_TO).
  *
- *  1. To the admissions mailbox, with the parent(s) on CC and Reply-To set to the parent, so
+ *  1. To the list set in admin (Forms > Form notifications; env/code default if empty), with the parent(s) on CC and Reply-To set to the parent, so
  *     "Reply All" reaches the family. Applications carry the filled form as a PDF.
- *  2. A SEPARATE "[Copy]" email to the managers, no parent CC: parents never see those addresses.
+ *  2. A SEPARATE "[Copy]" email to the managers copy list, no parent CC: parents never see those addresses.
  *
  * Never throws: the record is already saved, a mail failure is only logged.
  */
-
-export const ADMISSIONS_NOTIFY_TO = process.env.ADMISSIONS_NOTIFY_TO || 'melatnucleus@gmail.com'
-export const ADMISSIONS_MANAGERS_NOTIFY_TO =
-  process.env.ADMISSIONS_MANAGERS_NOTIFY_TO || 'nigussienathan@gmail.com, yonasendale57@gmail.com'
 
 const isEmail = (v: unknown): v is string => typeof v === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim())
 const esc = (s: string) =>
@@ -140,8 +137,9 @@ export const notifyAdmission =
         }
       }
 
+      const rec = await getFormRecipients(req.payload, isApp ? 'registration' : 'admissions-enquiry')
       await send('admissions email', {
-        to: ADMISSIONS_NOTIFY_TO,
+        to: rec.to.join(', '),
         cc: parentEmails.length ? parentEmails : undefined,
         replyTo,
         subject,
@@ -150,14 +148,16 @@ export const notifyAdmission =
         attachments,
       })
       // Separate message: no parent CC, so parents never see the managers' addresses.
-      await send('managers copy', {
-        to: ADMISSIONS_MANAGERS_NOTIFY_TO,
-        replyTo,
-        subject: `[Copy] ${subject}`,
-        text,
-        html,
-        attachments,
-      })
+      if (rec.managers.length) {
+        await send('managers copy', {
+          to: rec.managers.join(', '),
+          replyTo,
+          subject: `[Copy] ${subject}`,
+          text,
+          html,
+          attachments,
+        })
+      }
     } catch (err) {
       log.error(`[notifyAdmission] failed for ${kind}: ${(err as Error)?.message ?? err}`)
     }

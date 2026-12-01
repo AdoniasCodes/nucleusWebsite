@@ -27,7 +27,7 @@ export const CareerApplications: CollectionConfig = {
     delete: isSuperAdmin,
   },
   hooks: {
-    afterChange: [notifyLead('Career Application')],
+    afterChange: [notifyLead('Career Application', 'career-application')],
   },
   fields: [
     {
