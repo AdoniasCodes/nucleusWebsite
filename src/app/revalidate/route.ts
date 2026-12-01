@@ -29,5 +29,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: false }, { status: 401 })
   }
   revalidatePath('/', 'layout')
+  // The layout scope does not reach the sitemap metadata route, so seeded slugs missed it.
+  revalidatePath('/sitemap.xml')
   return Response.json({ ok: true, revalidated: '/' })
 }
