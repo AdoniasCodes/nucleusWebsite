@@ -4,6 +4,7 @@ import { headers } from 'next/headers'
 import { getPayloadClient } from '@/lib/payload'
 import { verifyFormToken } from '@/lib/formToken'
 import { cleanText } from '@/lib/phone'
+import { checkApplication, stepOf, DOCUMENT_CHECKS } from '@/lib/applicationRules'
 import { PRESCHOOL_PHONES, VATICAN_PHONES, bothCampusesText, phoneText } from '@/lib/campusPhones'
 
 export type ApplicationState = { status: 'idle' | 'success' | 'error'; message: string }
@@ -74,8 +75,14 @@ export async function submitApplication(
   const childLastName = get('childLastName', 100)
   const studentName = [childFirstName, childMiddleName, childLastName].filter(Boolean).join(' ')
 
-  if (!childFirstName || !childLastName) {
-    return { status: 'error', message: 'Please add your child’s first and last name.' }
+  // Same rules as the browser form (src/lib/applicationRules.ts): the action is a public endpoint.
+  const problems = checkApplication((k) => get(k, 2000))
+  if (Object.keys(problems).length) {
+    const first = Object.entries(problems).sort(([a], [b]) => stepOf(a) - stepOf(b))[0]
+    return {
+      status: 'error',
+      message: `Some answers are missing or not valid. ${first[1]} Please go back, complete the form and try again.`,
+    }
   }
 
   const fatherEmail = get('fatherEmail').toLowerCase()
@@ -103,6 +110,9 @@ export async function submitApplication(
   if (!phones.some(Boolean)) {
     return { status: 'error', message: 'Please add at least one phone number so the school can reach you.' }
   }
+
+  const fatherIdType = get('fatherIdType', 10)
+  const motherIdType = get('motherIdType', 10)
 
   try {
     const payload = await getPayloadClient()
@@ -140,9 +150,11 @@ export async function submitApplication(
         fatherLastName: get('fatherLastName', 100) || undefined,
         fatherNationality: get('fatherNationality', 100) || undefined,
         fatherOccupation: get('fatherOccupation', 150) || undefined,
-        fatherPassport: get('fatherPassport', 60) || undefined,
-        fatherPassportExpiry: get('fatherPassportExpiry', 30) || undefined,
-        fatherNationalId: get('fatherNationalId', 60) || undefined,
+        fatherIdType: (fatherIdType || undefined) as 'digital' | 'passport' | undefined,
+        // Only the chosen ID is stored; the other box may still hold text from a change of mind.
+        fatherPassport: fatherIdType === 'passport' ? get('fatherPassport', 60) : undefined,
+        fatherPassportExpiry: fatherIdType === 'passport' ? get('fatherPassportExpiry', 30) : undefined,
+        fatherNationalId: fatherIdType === 'digital' ? get('fatherNationalId', 60) : undefined,
         fatherMobile: phones[0] || undefined,
         fatherBusinessPhone: phones[1] || undefined,
         fatherEmergencyPhone: phones[2] || undefined,
@@ -156,9 +168,11 @@ export async function submitApplication(
         motherLastName: get('motherLastName', 100) || undefined,
         motherNationality: get('motherNationality', 100) || undefined,
         motherOccupation: get('motherOccupation', 150) || undefined,
-        motherPassport: get('motherPassport', 60) || undefined,
-        motherPassportExpiry: get('motherPassportExpiry', 30) || undefined,
-        motherNationalId: get('motherNationalId', 60) || undefined,
+        motherIdType: (motherIdType || undefined) as 'digital' | 'passport' | undefined,
+        // Only the chosen ID is stored; the other box may still hold text from a change of mind.
+        motherPassport: motherIdType === 'passport' ? get('motherPassport', 60) : undefined,
+        motherPassportExpiry: motherIdType === 'passport' ? get('motherPassportExpiry', 30) : undefined,
+        motherNationalId: motherIdType === 'digital' ? get('motherNationalId', 60) : undefined,
         motherMobile: phones[3] || undefined,
         motherBusinessPhone: phones[4] || undefined,
         motherEmergencyPhone: phones[5] || undefined,
@@ -188,7 +202,12 @@ export async function submitApplication(
         transportInterest: bool('transportInterest'),
         heardAbout: get('heardAbout') || undefined,
         declarationName: get('declarationName') || undefined,
-        declarationAccepted: bool('declarationAccepted') || get('declarationAccepted', 5) === 'Yes',
+        declarationAccepted: bool('declarationAccepted'),
+        docIdNumbers: bool('docIdNumbers'),
+        docPhotos: bool('docPhotos'),
+        docImmunisation: bool('docImmunisation'),
+        docSenReports: bool('docSenReports'),
+        docReportCard: bool('docReportCard'),
 
         sourcePage: get('sourcePage', 300),
       },

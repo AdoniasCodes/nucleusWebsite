@@ -1,7 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { isAdminOrStaff, isSuperAdmin } from '../access'
-import { notifyLead } from '../hooks/notifyLead'
+import { notifyAdmission } from '../hooks/notifyAdmission'
 
 /**
  * Admissions inquiries (incl. gated fee-sheet requests). Staff can read + update status but
@@ -27,7 +27,7 @@ export const AdmissionsInquiries: CollectionConfig = {
     delete: isSuperAdmin,
   },
   hooks: {
-    afterChange: [notifyLead('Admissions Inquiry')],
+    afterChange: [notifyAdmission('inquiry')],
   },
   fields: [
     {

@@ -460,7 +460,7 @@ export interface Testimonial {
   quote: string;
   authorName: string;
   /**
-   * e.g. "Parent of Year 4 (Grade 3) student" or "Alumnus, Class of 2024".
+   * e.g. "Parent of Year 4 (ages 8–9) student" or "Alumnus, Class of 2024".
    */
   relationship?: string | null;
   photo?: (number | null) | Media;
@@ -469,7 +469,7 @@ export interface Testimonial {
    */
   rating?: number | null;
   /**
-   * Shown publicly, e.g. "Year 4 (Grade 3)".
+   * Shown publicly, e.g. "Year 4 (ages 8–9)".
    */
   childYear?: string | null;
   /**
@@ -886,6 +886,10 @@ export interface AdmissionApplication {
   fatherLastName?: string | null;
   fatherNationality?: string | null;
   fatherOccupation?: string | null;
+  /**
+   * Which ID the parent gave. Older applications have this blank.
+   */
+  fatherIdType?: ('digital' | 'passport') | null;
   fatherPassport?: string | null;
   fatherPassportExpiry?: string | null;
   fatherNationalId?: string | null;
@@ -900,6 +904,10 @@ export interface AdmissionApplication {
   motherLastName?: string | null;
   motherNationality?: string | null;
   motherOccupation?: string | null;
+  /**
+   * Which ID the parent gave. Older applications have this blank.
+   */
+  motherIdType?: ('digital' | 'passport') | null;
   motherPassport?: string | null;
   motherPassportExpiry?: string | null;
   motherNationalId?: string | null;
@@ -926,6 +934,11 @@ export interface AdmissionApplication {
   mediaConsent?: boolean | null;
   parentsSeparated?: boolean | null;
   transportInterest?: boolean | null;
+  docIdNumbers?: boolean | null;
+  docPhotos?: boolean | null;
+  docImmunisation?: boolean | null;
+  docSenReports?: boolean | null;
+  docReportCard?: boolean | null;
   heardAbout?: string | null;
   /**
    * Typed full name: the parent’s electronic signature on the declaration.
@@ -1855,6 +1868,7 @@ export interface AdmissionApplicationsSelect<T extends boolean = true> {
   fatherLastName?: T;
   fatherNationality?: T;
   fatherOccupation?: T;
+  fatherIdType?: T;
   fatherPassport?: T;
   fatherPassportExpiry?: T;
   fatherNationalId?: T;
@@ -1869,6 +1883,7 @@ export interface AdmissionApplicationsSelect<T extends boolean = true> {
   motherLastName?: T;
   motherNationality?: T;
   motherOccupation?: T;
+  motherIdType?: T;
   motherPassport?: T;
   motherPassportExpiry?: T;
   motherNationalId?: T;
@@ -1895,6 +1910,11 @@ export interface AdmissionApplicationsSelect<T extends boolean = true> {
   mediaConsent?: T;
   parentsSeparated?: T;
   transportInterest?: T;
+  docIdNumbers?: T;
+  docPhotos?: T;
+  docImmunisation?: T;
+  docSenReports?: T;
+  docReportCard?: T;
   heardAbout?: T;
   declarationName?: T;
   declarationAccepted?: T;

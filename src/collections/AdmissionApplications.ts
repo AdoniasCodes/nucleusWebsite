@@ -1,7 +1,8 @@
 import type { CollectionConfig } from 'payload'
 
 import { isAdminOrStaff, isSuperAdmin } from '../access'
-import { notifyLead } from '../hooks/notifyLead'
+import { buildAdmissionPdf } from '../lib/admissionPdf'
+import { notifyAdmission } from '../hooks/notifyAdmission'
 
 /**
  * Full admission applications: the web version of the printed "Student Profile" admission form.
@@ -29,8 +30,36 @@ export const AdmissionApplications: CollectionConfig = {
     delete: isSuperAdmin,
   },
   hooks: {
-    afterChange: [notifyLead('Admission Application')],
+    afterChange: [notifyAdmission('application')],
   },
+  endpoints: [
+    {
+      // GET /api/admission-applications/:id/pdf: the filled school form, staff only, built on demand.
+      path: '/:id/pdf',
+      method: 'get',
+      handler: async (req) => {
+        const deny = (status: number, error: string) =>
+          Response.json({ error }, { status, headers: { 'Cache-Control': 'no-store' } })
+        if (!req.user) return deny(401, 'Unauthorized')
+        // overrideAccess:false makes Payload apply this collection's read rule (staff/admin only).
+        const id = req.routeParams?.id as string | undefined
+        if (!id) return deny(404, 'Not found')
+        const doc = await req.payload
+          .findByID({ collection: 'admission-applications', id, depth: 0, req, overrideAccess: false })
+          .catch(() => null)
+        if (!doc) return deny(404, 'Not found')
+        const pdf = await buildAdmissionPdf(doc as unknown as Record<string, unknown>)
+        const name = String(doc.studentName || 'Child').replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '')
+        return new Response(Buffer.from(pdf), {
+          headers: {
+            'Content-Type': 'application/pdf',
+            'Content-Disposition': `attachment; filename="Nucleus-Application-${name || 'Child'}.pdf"`,
+            'Cache-Control': 'private, no-store',
+          },
+        })
+      },
+    },
+  ],
   fields: [
     {
       name: 'studentName',
@@ -153,6 +182,15 @@ export const AdmissionApplications: CollectionConfig = {
               ],
             },
             {
+              name: 'fatherIdType',
+              type: 'select',
+              options: [
+                { label: 'Digital ID / Ethiopian ID number (Fayda)', value: 'digital' },
+                { label: 'Passport number', value: 'passport' },
+              ],
+              admin: { description: 'Which ID the parent gave. Older applications have this blank.' },
+            },
+            {
               type: 'row',
               fields: [
                 { name: 'fatherPassport', type: 'text', maxLength: 60, admin: { width: '33%' } },
@@ -190,6 +228,15 @@ export const AdmissionApplications: CollectionConfig = {
                 { name: 'motherNationality', type: 'text', maxLength: 100, admin: { width: '50%' } },
                 { name: 'motherOccupation', type: 'text', maxLength: 150, admin: { width: '50%' } },
               ],
+            },
+            {
+              name: 'motherIdType',
+              type: 'select',
+              options: [
+                { label: 'Digital ID / Ethiopian ID number (Fayda)', value: 'digital' },
+                { label: 'Passport number', value: 'passport' },
+              ],
+              admin: { description: 'Which ID the parent gave. Older applications have this blank.' },
             },
             {
               type: 'row',
@@ -267,6 +314,21 @@ export const AdmissionApplications: CollectionConfig = {
                 { name: 'transportInterest', type: 'checkbox', label: 'Interested in school transport', admin: { width: '34%' } },
               ],
             },
+            {
+              type: 'row',
+              fields: [
+                { name: 'docIdNumbers', type: 'checkbox', label: 'Confirmed: parent / guardian Digital ID or passport numbers', admin: { width: '50%' } },
+                { name: 'docPhotos', type: 'checkbox', label: 'Confirmed: two passport-size photographs', admin: { width: '50%' } },
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                { name: 'docImmunisation', type: 'checkbox', label: 'Confirmed: immunisation record', admin: { width: '33%' } },
+                { name: 'docSenReports', type: 'checkbox', label: 'Confirmed: SEN reports, if applicable', admin: { width: '33%' } },
+                { name: 'docReportCard', type: 'checkbox', label: 'Confirmed: previous report card', admin: { width: '34%' } },
+              ],
+            },
             { name: 'heardAbout', type: 'text', maxLength: 200, label: 'How they heard about the school' },
             {
               name: 'declarationName',
@@ -278,6 +340,11 @@ export const AdmissionApplications: CollectionConfig = {
           ],
         },
       ],
+    },
+    {
+      name: 'filledFormPdf',
+      type: 'ui',
+      admin: { components: { Field: '@/components/admin/DownloadFilledForm#DownloadFilledForm' } },
     },
     {
       name: 'sourcePage',

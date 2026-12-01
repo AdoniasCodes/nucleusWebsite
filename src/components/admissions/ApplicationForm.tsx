@@ -9,6 +9,7 @@ import { COUNTRY_NAMES, DEFAULT_COUNTRY } from '@/lib/countries'
 import { HEARD_ABOUT_OPTIONS, HEARD_ABOUT_LABEL } from '@/lib/heardAbout'
 import { PhoneField, composePhone, validatePhone, type PhoneValue } from './PhoneField'
 import { gradeLabel, type ApplicationVariant } from './applicationVariants'
+import { checkApplication, stepOf, YEAR_LEVELS, DOCUMENT_CHECKS, ID_TYPES } from '@/lib/applicationRules'
 import { submitApplication, type ApplicationState } from '@/app/(frontend)/actions/submitApplication'
 import { trackLead } from '@/lib/pixels'
 import { PRESCHOOL_PHONES, VATICAN_PHONES } from '@/lib/campusPhones'
@@ -71,17 +72,6 @@ const SAVE_DEBOUNCE_MS = 600
 /* ------------------------------------------------------------- validation */
 
 const isEmail = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)
-
-/** Fields that must be answered, per step, with the message shown when they are not. */
-const REQUIRED: Record<number, { key: string; label: string }[]> = {
-  0: [{ key: 'gradeApplyingTo', label: 'the year group you are applying for' }],
-  1: [
-    { key: 'childFirstName', label: 'your child’s first name' },
-    { key: 'childLastName', label: 'your child’s last name' },
-    { key: 'dateOfBirth', label: 'your child’s date of birth' },
-  ],
-  5: [{ key: 'declarationName', label: 'your full name as a signature' }],
-}
 
 /* ---------------------------------------------------------------- controls */
 
@@ -222,15 +212,19 @@ function YesNo({
   question,
   value,
   onChange,
+  error,
 }: {
   name: string
   question: string
   value: string
   onChange: (v: string) => void
+  error?: string
 }) {
   return (
-    <fieldset className="rounded-xl border border-navy/12 bg-mist/40 p-4">
-      <legend className="px-1 font-display text-sm font-semibold text-navy">{question}</legend>
+    <fieldset className={`rounded-xl border p-4 ${error ? 'border-coral bg-coral/5' : 'border-navy/12 bg-mist/40'}`}>
+      <legend className="px-1 font-display text-sm font-semibold text-navy">
+        {question} <span className="text-coral">*</span>
+      </legend>
       <div className="mt-2 flex gap-3">
         {['Yes', 'No'].map((opt) => {
           const active = value === opt
@@ -252,6 +246,7 @@ function YesNo({
         })}
       </div>
       <input type="hidden" name={name} value={value} />
+      {error && <ErrorText id={`${name}-error`}>{error}</ErrorText>}
     </fieldset>
   )
 }
@@ -263,6 +258,8 @@ function Textarea({
   onChange,
   rows = 3,
   hint,
+  error,
+  required,
 }: {
   name: string
   label: string
@@ -270,10 +267,14 @@ function Textarea({
   onChange: (v: string) => void
   rows?: number
   hint?: string
+  error?: string
+  required?: boolean
 }) {
   return (
     <div>
-      <Label htmlFor={name}>{label}</Label>
+      <Label htmlFor={name} required={required}>
+        {label}
+      </Label>
       <textarea
         id={name}
         name={name}
@@ -281,9 +282,11 @@ function Textarea({
         maxLength={2000}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`${fieldBase} ${fieldOk} resize-y`}
+        aria-invalid={error ? true : undefined}
+        className={`${fieldBase} ${error ? fieldBad : fieldOk} resize-y`}
       />
-      {hint && <span className="mt-1.5 block text-sm text-ink/55">{hint}</span>}
+      {hint && !error && <span className="mt-1.5 block text-sm text-ink/55">{hint}</span>}
+      {error && <ErrorText id={`${name}-error`}>{error}</ErrorText>}
     </div>
   )
 }
@@ -355,6 +358,14 @@ export function ApplicationForm({
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [restored, setRestored] = useState(false)
   const [savedAt, setSavedAt] = useState<number | null>(null)
+  // Errors block the page in a dialog with an OK button (site rule: never a vanishing toast).
+  const [modal, setModal] = useState<{ title: string; lines: string[] } | null>(null)
+  const okRef = useRef<HTMLButtonElement>(null)
+  const showProblems = (found: Record<string, string>) =>
+    setModal({
+      title: 'Please check your answers',
+      lines: [...new Set(Object.values(found).filter(Boolean))].slice(0, 6),
+    })
 
   const topRef = useRef<HTMLDivElement>(null)
   const errorSummaryRef = useRef<HTMLDivElement>(null)
@@ -412,6 +423,13 @@ export function ApplicationForm({
     return () => clearTimeout(t)
   }, [values, phones, step, STORAGE_KEY])
 
+  useEffect(() => {
+    if (state.status === 'error') setModal({ title: 'We could not send your application', lines: [state.message] })
+  }, [state])
+  useEffect(() => {
+    if (modal) okRef.current?.focus()
+  }, [modal])
+
   /* --- clear the draft once the application is safely in --------------- */
   useEffect(() => {
     if (state.status !== 'success') return
@@ -428,8 +446,9 @@ export function ApplicationForm({
   const validateStep = (i: number): Record<string, string> => {
     const next: Record<string, string> = {}
 
-    for (const { key, label } of REQUIRED[i] ?? []) {
-      if (!val(key).trim()) next[key] = `Please add ${label}.`
+    // One shared rule set (src/lib/applicationRules.ts), also enforced again by the server action.
+    for (const [k, msg] of Object.entries(checkApplication(val))) {
+      if (stepOf(k) === i) next[k] = msg
     }
 
     // Emails: optional everywhere, but a typo'd address is worse than a blank one.
@@ -459,10 +478,6 @@ export function ApplicationForm({
       else if (!anyEmail) next.motherEmail = 'Please give us at least one parent email address.'
     }
 
-    if (i === 5 && !val('declarationAccepted')) {
-      next.declarationAccepted = 'Please confirm the declaration before submitting.'
-    }
-
     return next
   }
 
@@ -477,6 +492,7 @@ export function ApplicationForm({
     const found = validateStep(step)
     if (Object.keys(found).length) {
       setErrors(found)
+      showProblems(found)
       requestAnimationFrame(() => errorSummaryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }))
       return
     }
@@ -495,6 +511,7 @@ export function ApplicationForm({
     if (Object.keys(all).length) {
       e.preventDefault()
       setErrors(all)
+      showProblems(all)
       if (firstBad !== -1 && firstBad !== step) setStep(firstBad)
       requestAnimationFrame(() => errorSummaryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }))
     }
@@ -512,6 +529,68 @@ export function ApplicationForm({
     setRestored(false)
     setSavedAt(null)
     setStep(0)
+  }
+
+  /** ID type choice. Passport-only extras (expiry) appear, and become required, only for Passport. */
+  const idChoice = (who: 'father' | 'mother') => {
+    const t = val(`${who}IdType`)
+    return (
+      <>
+        <fieldset className={`sm:col-span-2 rounded-xl border p-4 ${errors[`${who}IdType`] ? 'border-coral bg-coral/5' : 'border-navy/12 bg-mist/40'}`}>
+          <legend className="px-1 font-display text-sm font-semibold text-navy">
+            ID type <span className="text-coral">*</span>
+          </legend>
+          <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:gap-6">
+            {ID_TYPES.map(([v, label]) => (
+              <label key={v} className="flex cursor-pointer items-center gap-2.5 text-base text-ink">
+                <input
+                  type="radio"
+                  name={`${who}IdType-radio`}
+                  checked={t === v}
+                  onChange={() => set(`${who}IdType`, v)}
+                  className="h-5 w-5 shrink-0 cursor-pointer accent-ochre"
+                />
+                {label}
+              </label>
+            ))}
+          </div>
+          {errors[`${who}IdType`] && <ErrorText id={`${who}IdType-error`}>{errors[`${who}IdType`]}</ErrorText>}
+        </fieldset>
+        {t === 'digital' && (
+          <Text
+            name={`${who}NationalId`}
+            label="Digital ID / Ethiopian ID number (Fayda)"
+            required
+            value={val(`${who}NationalId`)}
+            onChange={(v) => set(`${who}NationalId`, v)}
+            error={errors[`${who}NationalId`]}
+            maxLength={60}
+          />
+        )}
+        {t === 'passport' && (
+          <>
+            <Text
+              name={`${who}Passport`}
+              label="Passport number"
+              required
+              value={val(`${who}Passport`)}
+              onChange={(v) => set(`${who}Passport`, v)}
+              error={errors[`${who}Passport`]}
+              maxLength={60}
+            />
+            <Text
+              name={`${who}PassportExpiry`}
+              label="Passport expiry date"
+              required
+              type="date"
+              value={val(`${who}PassportExpiry`)}
+              onChange={(v) => set(`${who}PassportExpiry`, v)}
+              error={errors[`${who}PassportExpiry`]}
+            />
+          </>
+        )}
+      </>
+    )
   }
 
   const phoneProps = (key: PhoneKey, label: string, hint?: string) => ({
@@ -648,6 +727,30 @@ export function ApplicationForm({
           </div>
         )}
 
+        {modal && (
+          <div
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-navy/60 p-4"
+            onKeyDown={(e) => e.key === 'Escape' && setModal(null)}
+          >
+            <div role="alertdialog" aria-modal="true" aria-labelledby="app-modal-title" className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl">
+              <h3 id="app-modal-title" className="text-xl font-bold text-navy">{modal.title}</h3>
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-ink/80">
+                {modal.lines.map((l) => (
+                  <li key={l}>{l}</li>
+                ))}
+              </ul>
+              <button
+                ref={okRef}
+                type="button"
+                onClick={() => setModal(null)}
+                className="mt-6 min-h-[3rem] w-full cursor-pointer rounded-full bg-ochre px-7 py-3 font-display font-semibold text-navy transition-colors duration-200 hover:bg-ochre-600"
+              >
+                OK
+              </button>
+            </div>
+          </div>
+        )}
+
         <form
           action={action}
           onSubmit={handleSubmit}
@@ -696,9 +799,11 @@ export function ApplicationForm({
                   <Text
                     name="previousSchool"
                     label="Previous school name"
+                    required
                     value={val('previousSchool')}
                     onChange={(v) => set('previousSchool', v)}
-                    placeholder="Leave blank if this is their first school"
+                    error={errors.previousSchool}
+                    hint="Write “None” if your child has not been to school."
                   />
                   <Text
                     name="previousCurriculum"
@@ -707,11 +812,15 @@ export function ApplicationForm({
                     onChange={(v) => set('previousCurriculum', v)}
                     placeholder="e.g. Cambridge, National, IB"
                   />
-                  <Text
+                  <Select
                     name="currentGrade"
-                    label="Current year group"
+                    label="Current year level"
+                    required
                     value={val('currentGrade')}
                     onChange={(v) => set('currentGrade', v)}
+                    options={[...YEAR_LEVELS]}
+                    error={errors.currentGrade}
+                    placeholder="Select a year level…"
                   />
                 </Grid>
               </>
@@ -746,6 +855,8 @@ export function ApplicationForm({
                   <Select
                     name="gender"
                     label="Gender"
+                    required
+                    error={errors.gender}
                     value={val('gender')}
                     onChange={(v) => set('gender', v)}
                     options={['Male', 'Female']}
@@ -762,6 +873,8 @@ export function ApplicationForm({
                   <Select
                     name="placeOfBirth"
                     label="Country of birth"
+                    required
+                    error={errors.placeOfBirth}
                     value={val('placeOfBirth')}
                     onChange={(v) => set('placeOfBirth', v)}
                     options={COUNTRY_NAMES}
@@ -769,6 +882,8 @@ export function ApplicationForm({
                   <Select
                     name="nationality"
                     label="Nationality (country)"
+                    required
+                    error={errors.nationality}
                     value={val('nationality')}
                     onChange={(v) => set('nationality', v)}
                     options={COUNTRY_NAMES}
@@ -776,6 +891,8 @@ export function ApplicationForm({
                   <Select
                     name="citizenship"
                     label="Citizenship (country)"
+                    required
+                    error={errors.citizenship}
                     value={val('citizenship')}
                     onChange={(v) => set('citizenship', v)}
                     options={COUNTRY_NAMES}
@@ -783,6 +900,8 @@ export function ApplicationForm({
                   <Text
                     name="motherTongue"
                     label="Mother tongue / first language"
+                    required
+                    error={errors.motherTongue}
                     value={val('motherTongue')}
                     onChange={(v) => set('motherTongue', v)}
                     placeholder="e.g. Amharic"
@@ -803,9 +922,11 @@ export function ApplicationForm({
                   <Select
                     name="primaryContact"
                     label="Who should we contact first?"
+                    required
+                    error={errors.primaryContact}
                     value={val('primaryContact')}
                     onChange={(v) => set('primaryContact', v)}
-                    options={['Father', 'Mother', 'Both parents']}
+                    options={['Father', 'Mother']}
                   />
                 </Grid>
               </>
@@ -824,6 +945,8 @@ export function ApplicationForm({
                   <Text
                     name="fatherFirstName"
                     label="First name"
+                    required
+                    error={errors.fatherFirstName}
                     value={val('fatherFirstName')}
                     onChange={(v) => set('fatherFirstName', v)}
                   />
@@ -836,12 +959,16 @@ export function ApplicationForm({
                   <Text
                     name="fatherLastName"
                     label="Last name"
+                    required
+                    error={errors.fatherLastName}
                     value={val('fatherLastName')}
                     onChange={(v) => set('fatherLastName', v)}
                   />
                   <Select
                     name="fatherNationality"
                     label="Nationality (country)"
+                    required
+                    error={errors.fatherNationality}
                     value={val('fatherNationality')}
                     onChange={(v) => set('fatherNationality', v)}
                     options={COUNTRY_NAMES}
@@ -849,28 +976,12 @@ export function ApplicationForm({
                   <Text
                     name="fatherOccupation"
                     label="Occupation"
+                    required
+                    error={errors.fatherOccupation}
                     value={val('fatherOccupation')}
                     onChange={(v) => set('fatherOccupation', v)}
                   />
-                  <Text
-                    name="fatherNationalId"
-                    label="Digital ID / Ethiopian ID no."
-                    value={val('fatherNationalId')}
-                    onChange={(v) => set('fatherNationalId', v)}
-                  />
-                  <Text
-                    name="fatherPassport"
-                    label="Passport number"
-                    value={val('fatherPassport')}
-                    onChange={(v) => set('fatherPassport', v)}
-                  />
-                  <Text
-                    name="fatherPassportExpiry"
-                    label="Passport expiry date"
-                    type="date"
-                    value={val('fatherPassportExpiry')}
-                    onChange={(v) => set('fatherPassportExpiry', v)}
-                  />
+                  {idChoice('father')}
                 </Grid>
                 <Grid>
                   <PhoneField {...phoneProps('fatherMobile', 'Mobile')} />
@@ -921,6 +1032,8 @@ export function ApplicationForm({
                   <Text
                     name="motherFirstName"
                     label="First name"
+                    required
+                    error={errors.motherFirstName}
                     value={val('motherFirstName')}
                     onChange={(v) => set('motherFirstName', v)}
                   />
@@ -933,12 +1046,16 @@ export function ApplicationForm({
                   <Text
                     name="motherLastName"
                     label="Last name"
+                    required
+                    error={errors.motherLastName}
                     value={val('motherLastName')}
                     onChange={(v) => set('motherLastName', v)}
                   />
                   <Select
                     name="motherNationality"
                     label="Nationality (country)"
+                    required
+                    error={errors.motherNationality}
                     value={val('motherNationality')}
                     onChange={(v) => set('motherNationality', v)}
                     options={COUNTRY_NAMES}
@@ -946,28 +1063,12 @@ export function ApplicationForm({
                   <Text
                     name="motherOccupation"
                     label="Occupation"
+                    required
+                    error={errors.motherOccupation}
                     value={val('motherOccupation')}
                     onChange={(v) => set('motherOccupation', v)}
                   />
-                  <Text
-                    name="motherNationalId"
-                    label="Digital ID / Ethiopian ID no."
-                    value={val('motherNationalId')}
-                    onChange={(v) => set('motherNationalId', v)}
-                  />
-                  <Text
-                    name="motherPassport"
-                    label="Passport number"
-                    value={val('motherPassport')}
-                    onChange={(v) => set('motherPassport', v)}
-                  />
-                  <Text
-                    name="motherPassportExpiry"
-                    label="Passport expiry date"
-                    type="date"
-                    value={val('motherPassportExpiry')}
-                    onChange={(v) => set('motherPassportExpiry', v)}
-                  />
+                  {idChoice('mother')}
                 </Grid>
                 <Grid>
                   <PhoneField {...phoneProps('motherMobile', 'Mobile')} />
@@ -1008,6 +1109,7 @@ export function ApplicationForm({
               <>
                 <YesNo
                   name="hasSiblings"
+                  error={errors.hasSiblings}
                   question="Does the student have sibling(s) currently studying at, or applying to, this school?"
                   value={val('hasSiblings')}
                   onChange={(v) => set('hasSiblings', v)}
@@ -1015,6 +1117,8 @@ export function ApplicationForm({
                 {val('hasSiblings') === 'Yes' && (
                   <Textarea
                     name="siblingDetails"
+                    required
+                    error={errors.siblingDetails}
                     label="Sibling names and year groups"
                     value={val('siblingDetails')}
                     onChange={(v) => set('siblingDetails', v)}
@@ -1023,6 +1127,7 @@ export function ApplicationForm({
 
                 <YesNo
                   name="isStaffChild"
+                  error={errors.isStaffChild}
                   question="Is the father or mother of the student an employee of our school?"
                   value={val('isStaffChild')}
                   onChange={(v) => set('isStaffChild', v)}
@@ -1030,12 +1135,14 @@ export function ApplicationForm({
 
                 <YesNo
                   name="hasHealthConditions"
+                  error={errors.hasHealthConditions}
                   question="Are there any health problems the school should be aware of?"
                   value={val('hasHealthConditions')}
                   onChange={(v) => set('hasHealthConditions', v)}
                 />
                 <YesNo
                   name="needsTreatment"
+                  error={errors.needsTreatment}
                   question="Are any treatments required?"
                   value={val('needsTreatment')}
                   onChange={(v) => set('needsTreatment', v)}
@@ -1043,6 +1150,8 @@ export function ApplicationForm({
                 {(val('hasHealthConditions') === 'Yes' || val('needsTreatment') === 'Yes') && (
                   <Textarea
                     name="healthDetails"
+                    required
+                    error={errors.healthDetails}
                     label="Please tell us more about your child’s health"
                     value={val('healthDetails')}
                     onChange={(v) => set('healthDetails', v)}
@@ -1052,12 +1161,14 @@ export function ApplicationForm({
 
                 <YesNo
                   name="hasLearningNeeds"
+                  error={errors.hasLearningNeeds}
                   question="Does the child have any learning difficulty or special educational need?"
                   value={val('hasLearningNeeds')}
                   onChange={(v) => set('hasLearningNeeds', v)}
                 />
                 <YesNo
                   name="hasDisability"
+                  error={errors.hasDisability}
                   question="Does the child have any disability, or behavioural, emotional or social difficulty?"
                   value={val('hasDisability')}
                   onChange={(v) => set('hasDisability', v)}
@@ -1065,6 +1176,8 @@ export function ApplicationForm({
                 {(val('hasLearningNeeds') === 'Yes' || val('hasDisability') === 'Yes') && (
                   <Textarea
                     name="learningNeedsDetails"
+                    required
+                    error={errors.learningNeedsDetails}
                     label="Please tell us more"
                     value={val('learningNeedsDetails')}
                     onChange={(v) => set('learningNeedsDetails', v)}
@@ -1074,6 +1187,7 @@ export function ApplicationForm({
 
                 <YesNo
                   name="hasAllergies"
+                  error={errors.hasAllergies}
                   question="Does the student have allergies of any kind?"
                   value={val('hasAllergies')}
                   onChange={(v) => set('hasAllergies', v)}
@@ -1081,6 +1195,8 @@ export function ApplicationForm({
                 {val('hasAllergies') === 'Yes' && (
                   <Textarea
                     name="allergyDetails"
+                    required
+                    error={errors.allergyDetails}
                     label="Which allergies?"
                     value={val('allergyDetails')}
                     onChange={(v) => set('allergyDetails', v)}
@@ -1092,7 +1208,7 @@ export function ApplicationForm({
             {step === 5 && (
               <>
                 <fieldset>
-                  <legend className="font-display text-sm font-semibold text-navy">CAT4 scores (if available)</legend>
+                  <legend className="font-display text-sm font-semibold text-navy">CAT4 scores (optional)</legend>
                   <p className="mt-1 text-sm text-ink/60">Leave blank if your child has not taken a CAT4 assessment.</p>
                   <div className="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-4">
                     {[
@@ -1116,18 +1232,21 @@ export function ApplicationForm({
 
                 <YesNo
                   name="mediaConsent"
+                  error={errors.mediaConsent}
                   question="Do you give permission for the school to take and use photos or videos of your child in school media?"
                   value={val('mediaConsent')}
                   onChange={(v) => set('mediaConsent', v)}
                 />
                 <YesNo
                   name="parentsSeparated"
+                  error={errors.parentsSeparated}
                   question="Are the parents separated or divorced?"
                   value={val('parentsSeparated')}
                   onChange={(v) => set('parentsSeparated', v)}
                 />
                 <YesNo
                   name="transportInterest"
+                  error={errors.transportInterest}
                   question="If the school offered a transport service in the future, would you be interested?"
                   value={val('transportInterest')}
                   onChange={(v) => set('transportInterest', v)}
@@ -1135,11 +1254,38 @@ export function ApplicationForm({
 
                 <Select
                   name="heardAbout"
+                  required
+                  error={errors.heardAbout}
                   label={HEARD_ABOUT_LABEL}
                   value={val('heardAbout')}
                   onChange={(v) => set('heardAbout', v)}
                   options={[...HEARD_ABOUT_OPTIONS]}
                 />
+
+                <fieldset className={`rounded-xl border p-4 ${DOCUMENT_CHECKS.some(([k]) => errors[k]) ? 'border-coral bg-coral/5' : 'border-navy/12 bg-mist/40'}`}>
+                  <legend className="px-1 font-display text-sm font-semibold text-navy">
+                    Documents to bring to campus <span className="text-coral">*</span>
+                  </legend>
+                  <p className="mt-1 text-sm text-ink/60">Tick each one to confirm you know to bring it.</p>
+                  <div className="mt-3 space-y-2.5">
+                    {DOCUMENT_CHECKS.map(([key, label]) => (
+                      <label key={key} htmlFor={key} className="flex cursor-pointer items-start gap-3">
+                        <input
+                          id={key}
+                          type="checkbox"
+                          checked={val(key) === 'Yes'}
+                          onChange={(e) => set(key, e.target.checked ? 'Yes' : '')}
+                          aria-invalid={errors[key] ? true : undefined}
+                          className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-ochre"
+                        />
+                        <span className="text-base text-ink">{label}</span>
+                      </label>
+                    ))}
+                  </div>
+                  {DOCUMENT_CHECKS.some(([k]) => errors[k]) && (
+                    <ErrorText id="documents-error">Please tick every document to confirm.</ErrorText>
+                  )}
+                </fieldset>
 
                 <div className="rounded-xl border border-navy/12 bg-mist/50 p-5">
                   <h4 className="font-display font-semibold text-navy">Declaration</h4>
@@ -1218,6 +1364,7 @@ export function ApplicationForm({
 
             {step < STEPS.length - 1 ? (
               <button
+                key="continue"
                 type="button"
                 onClick={handleNext}
                 className="min-h-[3rem] flex-1 cursor-pointer rounded-full bg-ochre px-7 py-3 font-display font-semibold text-navy transition-colors duration-200 hover:bg-ochre-600 sm:flex-none"
@@ -1226,6 +1373,7 @@ export function ApplicationForm({
               </button>
             ) : (
               <button
+                key="submit"
                 type="submit"
                 disabled={isPending}
                 className="min-h-[3rem] flex-1 cursor-pointer rounded-full bg-ochre px-7 py-3 font-display font-semibold text-navy transition-colors duration-200 hover:bg-ochre-600 disabled:cursor-not-allowed disabled:opacity-60 sm:flex-none"

@@ -22,9 +22,11 @@ const commonTail = (campus: string, phones: CampusPhoneSet): RenderableBlock[] =
         type: 'ul',
         items: [
           'Child’s birth certificate (for the exact date and place of birth)',
-          'Previous report card, if your child has been at school before',
-          'Parent / guardian ID or passport numbers',
-          'Passport-size photographs (bring these with you to campus)',
+          'Parent / guardian Digital ID or passport numbers',
+          'Two passport-size photographs (bring these with you to campus)',
+          'Immunisation record',
+          'Special Educational Needs (SEN) reports, if applicable',
+          'Previous report card (if your child has been at school before)',
         ],
       },
     ],
@@ -60,7 +62,6 @@ export const registerPages: Record<'primary' | 'grade-school', DefaultPage> = {
           'This form registers your child at our Early Years Campus (South African Campus, Bisrate Gebriel). It takes about ten minutes, it saves as you go, and you can stop and come back to it any time on the same device.',
         links: [
           { link: { appearance: 'primary', type: 'custom', label: 'Start the form', url: '#application' } },
-          { link: { appearance: 'outline', type: 'custom', label: 'Joining Year 1 to Year 9?', url: '/register/grade-school' } },
         ],
       },
       { blockType: 'admissionApplication', variant: 'primary' },
@@ -84,7 +85,6 @@ export const registerPages: Record<'primary' | 'grade-school', DefaultPage> = {
           'This form registers your child at our Cambridge Primary and Lower Secondary Campus (Primary and Middle School) at Vatican, on the international Cambridge curriculum. It takes about ten minutes, it saves as you go, and you can stop and come back to it any time on the same device.',
         links: [
           { link: { appearance: 'primary', type: 'custom', label: 'Start the form', url: '#application' } },
-          { link: { appearance: 'outline', type: 'custom', label: 'Joining Early Years?', url: '/register/primary' } },
         ],
       },
       { blockType: 'admissionApplication', variant: 'grade-school' },

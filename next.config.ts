@@ -69,6 +69,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [{ source: '/admissions', destination: '/register', permanent: true }]
   },
+  // The admission PDF reads its template and fonts with fs at run time; tracing cannot see that.
+  // Includes both the Payload API (staff download) and the public form routes (email attachment).
+  outputFileTracingIncludes: { '/**': ['./src/assets/**'] },
   experimental: {
     serverActions: {
       // The /careers form posts a CV through a server action, and Next caps action bodies at 1 MB
