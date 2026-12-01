@@ -138,7 +138,7 @@ export const POST_FAQS: Record<string, PostFaq[]> = {
     },
     {
       q: 'What should I do when my child gets a bad grade?',
-      a: 'Stay calm and ask your child what they think happened before offering your own view. A grade shows what a student has understood so far and where more work is needed. It is a stepping stone, not a label. Then look at the paper together, pick the one or two areas to improve, and ask the teacher what support would help.',
+      a: 'Stay calm and ask your child what they think happened before offering your own view. A grade is a snapshot of what a student understood on one day, not a verdict on the child. Then look at the paper together, pick the one or two areas to improve, and ask the teacher what support would help.',
     },
     {
       q: 'How do I motivate a child who is falling behind?',
@@ -395,6 +395,32 @@ export const POST_FAQS: Record<string, PostFaq[]> = {
     {
       q: 'Is the Cambridge curriculum the same as the British curriculum?',
       a: 'Not exactly. Cambridge is an international curriculum from Cambridge University Press and Assessment, designed for schools around the world and built on the British tradition. It is not the national curriculum of England, but it follows the same broad structure and leads to IGCSEs and A Levels.',
+    },
+  ],
+  'how-to-help-your-child-with-homework': [
+    {
+      q: 'How can I help my child with homework?',
+      a: 'Set a regular time and a quiet place, then stay nearby without taking over. Ask your child to explain the task to you first. Give a hint when they are stuck, not the answer. Praise the effort, and let them hand in work that is their own, even if it is not perfect.',
+    },
+    {
+      q: 'How long should my child spend on homework?',
+      a: 'This depends on your child’s age and what the class teacher sets, so ask the teacher rather than guess. At home, short and steady works better than long and tired. If homework regularly takes much longer than the teacher expects, tell the teacher.',
+    },
+    {
+      q: 'What if I do not understand the method my child is taught?',
+      a: 'This is very common. Methods change, and it is fine not to know them. Ask your child to teach you how their teacher does it. If you are both stuck, write a short note or message to the teacher. Please do not teach a different method, because that can confuse your child.',
+    },
+    {
+      q: 'Should I help with school projects?',
+      a: 'Help with the practical side, such as finding materials or keeping time. Let your child plan, build and speak about the project themselves. A slightly crooked model made by a child shows more learning than a perfect one made by an adult.',
+    },
+    {
+      q: 'Is it a good idea to let my child use a phone or tablet for homework?',
+      a: 'Only when the task needs it. Switch off notifications, keep the device in a shared room and set an end time. If your child uses an app to find answers, ask them to explain the answer back to you in their own words.',
+    },
+    {
+      q: 'When should I talk to my child’s teacher about homework?',
+      a: 'Talk to the teacher if your child often cannot start the work, is upset or in tears over it, or if homework regularly takes far too long. Do not wait for the next report. A short message early on helps the teacher support your child.',
     },
   ],
   // Oct 2026 expansions of the original nine short posts (data shared with their seeds).

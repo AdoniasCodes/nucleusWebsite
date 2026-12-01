@@ -26,6 +26,7 @@ const HEAD_TERM_POSTS = new Set([
   'maths-anxiety-in-children',
   'how-to-help-a-child-struggling-at-school',
   'emotional-intelligence-for-kids',
+  'how-to-help-your-child-with-homework',
   // Curriculum cluster, Oct 2026.
   'cambridge-curriculum-ethiopia',
   'cambridge-early-years-curriculum',

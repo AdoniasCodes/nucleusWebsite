@@ -80,6 +80,18 @@ const SERIES: SeedSeries[] = [
       { label: 'Register your child at Nucleus', url: '/register' },
     ],
   },
+  {
+    title: 'The Lighter Side of School Life',
+    slug: 'lighter-side-of-school-life',
+    description:
+      'Light-hearted, relatable stories of everyday school life at Nucleus International Schools in Addis Ababa, from homework nights to lost lunchboxes, each with a real message underneath.',
+    coverImageUrl: `${ITC}/gp01-global-perspectives-class.webp`,
+    related: [
+      { label: 'How to help your child with homework: a parent’s guide', url: '/news/how-to-help-your-child-with-homework' },
+      { label: 'The Cambridge pathway at Nucleus', url: '/cambridge-pathway' },
+      { label: 'Register your child at Nucleus', url: '/register' },
+    ],
+  },
 ]
 
 type SeedSection = {
@@ -1525,111 +1537,70 @@ const pbn01Sections: SeedSection[] = [
   },
 ]
 
-const pbn02Sections: SeedSection[] = [
+const lsl01Sections: SeedSection[] = [
   {
-    heading: 'The Question Parents Ask Us Most',
     body: [
+      { p: 'Nobody mentioned when you enrolled your child at Nucleus that you might be going back to school yourself.' },
+      { p: 'It’s 6:30 in the evening, dinner is almost ready, and you are looking forward to a quiet evening. Then comes the familiar sound of a WhatsApp notification. It’s the teacher reminding parents about tomorrow’s homework.' },
+      { p: '“Have you done your homework?”' },
+      { p: '“What homework?”' },
+      { p: 'And there goes your evening.' },
+    ],
+    images: [
       {
-        p: 'Families visit our admissions office every week, and one question comes up more than any other. It usually arrives quietly, near the end of the visit: “My child got a bad grade. What does it mean?”',
-      },
-      {
-        p: 'This issue is our answer, written by the admissions team at Nucleus International Schools. It is what we tell parents across the desk, and what we believe about how children learn.',
+        imageUrl: `${ITC}/gp01-global-perspectives-class.webp`,
+        alt: 'Students working at a shared table in a bright Nucleus classroom while their teacher looks on',
       },
     ],
   },
   {
-    heading: 'Opportunity, Not Intellect',
+    heading: 'When did mathematics become so complicated?',
     body: [
+      { p: 'Many of us have university degrees, successful careers and years of experience managing budgets. Yet there is something remarkably humbling about sitting beside a ten-year-old and discovering that we apparently no longer know how to do division.' },
+      { p: '“But Mum, that’s not how my teacher does it!”' },
+      { p: 'Before long, you are watching a YouTube video on primary school mathematics. Your child, meanwhile, is becoming increasingly concerned about your qualifications.' },
+    ],
+    images: [
       {
-        p: 'Education is very often a question of opportunity, not of intellect. We meet bright children every week whose results do not yet show what they can do.',
-      },
-      {
-        p: 'Ability alone does not decide a young person’s future. Opportunity, encouragement and access to a good education matter enormously, and those are things a school and a family can give.',
-      },
-      {
-        p: 'We want Nucleus to be known for strong teaching and serious learning: a school where students master essential knowledge, think critically, communicate clearly and are challenged to achieve their best. That takes high expectations, skilled teaching and the right support for each child.',
+        imageUrl: `${ITC}/gp01-tilahun-with-student.webp`,
+        alt: 'A Nucleus teacher standing beside a young girl as she sorts counting beads on a table',
       },
     ],
   },
   {
-    heading: 'High Expectations and a Path Forward',
+    heading: 'Thank goodness for WhatsApp',
     body: [
+      { p: 'Children have fascinating memories. They can recall the names of every player on their favourite football team and remind you of something you promised them six months ago. Remembering what homework was assigned three hours earlier, however, seems to present a considerable challenge.' },
+      { p: '“I think we did that in class.”' },
+      { p: '“The teacher said it was optional.”' },
+      { p: '“Oh, I didn’t see the other page.”' },
+      { p: 'Fortunately, there is the parents’ WhatsApp group. One parent asks a question, another posts a photograph of the assignment, and someone else asks when it is due. Within minutes, several highly qualified adults are discussing a primary school homework assignment.' },
+      { p: 'And somewhere in Addis Ababa, a teacher is probably wondering whether to send yet another reminder.' },
+    ],
+  },
+  {
+    heading: 'A word about school projects',
+    body: [
+      { p: 'We also know what happens when a child announces, just before bedtime, that they need to build a model of the solar system for tomorrow.' },
+      { p: 'Someone finds the cardboard, someone goes looking for glue, and an older sibling is recruited to paint the planets. By 10 o’clock, the family is producing something that NASA might be interested in.' },
+      { p: 'The child, of course, has gone to bed.' },
+      { p: 'Tempting as it may be to help, we would much rather see a slightly crooked Saturn made by a seven-year-old than a masterpiece produced by their parents.' },
+      { p: 'Homework is an opportunity for children to practise, make mistakes and learn to take responsibility. Help them when they need it, but resist the temptation to take over. And please don’t worry if you cannot remember how to do fractions. You are in very good company.' },
+    ],
+    images: [
       {
-        p: 'A grade matters because it shows what a student has understood and where more work is needed. It should not become a permanent label or put a ceiling on a child’s ambitions.',
-      },
-      {
-        p: 'So when a result disappoints, the school’s job is clear: set clear academic expectations, find where the student needs extra support, and make sure they keep progressing. There is always a path forward.',
+        imageUrl: `${IMG}/week3-city-mat-build.webp`,
+        alt: 'Two Nucleus children kneeling on a play mat, building a model together with plastic bricks',
       },
     ],
   },
   {
-    heading: '“The Grade Does Not Define the Child”',
     style: 'highlight',
     body: [
-      {
-        p: 'A grade does not define a child. It is a stepping stone to the next level of achievement.',
-      },
-      {
-        p: 'This does not mean making education easier. It means finding exactly where a student is struggling, giving effective support and expecting that student to keep working towards a higher standard.',
-      },
-    ],
-  },
-  {
-    heading: 'Learning to Think Independently',
-    body: [
-      {
-        p: 'We want Nucleus students to take an active part in their education. They should learn not only to remember information, but to ask good questions, examine evidence, solve problems, express their ideas and think for themselves. These are the abilities that carry them through the next stages of school and into a fast-changing world.',
-      },
-    ],
-  },
-  {
-    heading: 'Technology With Purpose',
-    body: [
-      {
-        p: 'Parents often ask us where artificial intelligence fits. Technology and AI have a place in school, and young people need to know how to use them well. But they are tools, not the purpose of education.',
-      },
-      {
-        p: 'AI can give students speed and access to an extraordinary amount of information. Information is not the same as understanding. Students still have to question what they read, decide whether it is reliable and think about how knowledge should be used.',
-      },
-      {
-        p: 'Technology is one part of a rich education, alongside science, mathematics, the humanities, music and the arts. It should strengthen independent thought and good judgement, never replace them.',
-      },
-    ],
-  },
-  {
-    heading: 'Learning Across Cultures',
-    body: [
-      {
-        p: 'The families who sit with us come from Addis Ababa, from the diaspora and from all over the world. Whatever their background, they share the same hope: that their children will receive an excellent education and build meaningful, successful lives.',
-      },
-      {
-        p: 'We see no contradiction between preserving Ethiopian identity and offering an internationally focused education. Students can stay grounded in who they are while building the knowledge, confidence and skills to succeed anywhere.',
-      },
-    ],
-  },
-  {
-    heading: 'What Parents Can Expect From Us',
-    body: [
-      {
-        p: 'Nucleus is a young school with ambitious plans, and we want it to be recognised for the quality of its teaching, the seriousness of its learning and the progress its students make.',
-      },
-      {
-        p: 'That begins in the classroom. Students should meet lessons that challenge them to think, take part and apply what they have learned. Teachers should know the needs of each child, hold high standards and give the guidance every child needs to move forward.',
-      },
-      { p: 'Academic growth and personal growth go hand in hand.' },
-    ],
-  },
-  {
-    heading: 'An Education of the Heart',
-    style: 'highlight',
-    body: [
-      {
-        p: 'There is an old saying we return to often in the admissions office:',
-      },
-      { p: '“Educating the mind without educating the heart is no education at all.”' },
-      {
-        p: 'At Nucleus, this means combining academic ambition with the judgement and character to use education responsibly. If your child is discouraged by a result, call us on +2519 81 99 99 22 and we will talk it through with you.',
-      },
+      { p: 'To our parents, thank you for your patience. To our teachers, thank you for those reminders.' },
+      { p: 'And to our students, a small favour: please tell your parents when you have homework.' },
+      { p: 'Preferably before bedtime.' },
+      { p: 'From the Admissions Team at Nucleus International Schools.' },
     ],
   },
 ]
@@ -2193,23 +2164,22 @@ const ISSUES: SeedIssue[] = [
     sections: pbn01Sections,
   },
   {
-    seriesSlug: 'people-behind-nucleus',
+    seriesSlug: 'lighter-side-of-school-life',
     article: {
-      // Written by the admissions team. Targets the parent query (what a grade means), not a person.
-      title: 'When Your Child Gets a Bad Grade: What Our Admissions Team Tells Parents',
-      slug: 'when-your-child-gets-a-bad-grade',
+      title: 'Homework: A Family Affair Nobody Signed Up For',
+      slug: 'homework-a-family-affair',
       excerpt:
-        'It is the question families ask our admissions team most. Here is what we tell them: why a grade never defines a child, how high expectations and the right support work together, where AI belongs in school, and what we mean by an education of the heart.',
-      heroImageUrl: `${PBN}/pbn02-preschool-gate.webp`,
-      publishedAt: '2026-10-07T09:00:00.000Z',
-      playlistPart: 2,
+        'It is 6:30 in the evening and the WhatsApp reminder has just landed. A light-hearted look at maths, parent groups and last-minute projects, and why homework is for the child to do.',
+      heroImageUrl: `${ITC}/gp01-global-perspectives-class.webp`,
+      publishedAt: '2026-12-01T09:00:00.000Z',
+      playlistPart: 1,
       meta: {
-        title: 'When Your Child Gets a Bad Grade',
+        title: 'Homework Help at Home: A Family Affair',
         description:
-          'A grade is a stepping stone, not a label. Our admissions team in Addis Ababa on high expectations, the right support and an education of the heart.',
+          'Homework nights, parent WhatsApp groups and last-minute projects: a light-hearted look at school life in Addis Ababa, and why children should do the work.',
       },
     },
-    sections: pbn02Sections,
+    sections: lsl01Sections,
   },
   {
     seriesSlug: 'inside-the-nucleus-classroom',

@@ -13,7 +13,8 @@ import type { Post } from '../payload-types'
  * cannibalise each other.
  *
  *  - `when-a-child-says-i-am-not-good-at-maths` (issue)  <->  `maths-anxiety-in-children` (blog)
- *  - `when-your-child-gets-a-bad-grade` (issue)          <->  `how-to-help-a-child-struggling-at-school` (blog)
+ *  - `homework-a-family-affair` (issue)                  <->  `how-to-help-your-child-with-homework` (blog)
+ *  - (no issue)                                          <->  `how-to-help-a-child-struggling-at-school` (blog)
  *  - `emotional-intelligence-in-the-classroom` (issue)   <->  `emotional-intelligence-for-kids` (blog)
  *
  * Photos are the newsletter photographs, already optimised, so this seed adds no new files.
@@ -25,6 +26,8 @@ import type { Post } from '../payload-types'
  */
 const PBN = '/images/newsletter/people-behind-nucleus'
 const CBT = '/images/newsletter/teachers-cbt'
+const ITC = '/images/newsletter/inside-the-classroom'
+const IMG = '/images/newsletter/summer-camp-2026'
 
 type SeedImage = { imageUrl: string; alt: string; caption?: string; portrait?: boolean }
 type SeedSection = {
@@ -266,13 +269,13 @@ const posts: SeedPost[] = [
     slug: 'how-to-help-a-child-struggling-at-school',
     category: 'parent-resources',
     excerpt:
-      'A bad grade, a falling report or a child who says school is pointless. Here is how to find the real cause, what to say at home, how to work with the teacher, and what our admissions team tells the parents who ask us.',
+      'A bad grade, a falling report or a child who says school is pointless. Here is how to find the real cause, what to say at home, and how to work with the teacher.',
     heroImageUrl: `${PBN}/pbn02-teacher-mat-circle.webp`,
     publishedAt: '2026-10-09T08:00:00.000Z',
     meta: {
       title: 'Help a Child Struggling at School',
       description:
-        'How to help a child who is struggling or falling behind at school: find the cause, talk it through, work with the teacher. Advice from a school admissions team.',
+        'How to help a child who is struggling or falling behind at school: find the cause, talk it through, work with the teacher. Practical advice for parents.',
     },
     sections: [
       {
@@ -284,7 +287,7 @@ const posts: SeedPost[] = [
             p: 'What happens in the next hour matters more than the grade itself. A child who is met with calm interest tends to try again. A child who is met with disappointment tends to hide the next paper.',
           },
           {
-            p: 'This guide is for any parent whose child is struggling at school: one bad result, a slow slide, or a growing sense that they have given up. It draws on what the admissions team at Nucleus International Schools tells the families who ask us this question every week.',
+            p: 'This guide is for any parent whose child is struggling at school: one bad result, a slow slide, or a growing sense that they have given up. It is written by Nucleus International Schools, an international school in Addis Ababa.',
           },
         ],
       },
@@ -316,7 +319,7 @@ const posts: SeedPost[] = [
             p: 'Do less than you want to, and do it more slowly. Ask your child what they think happened before you offer your view. Then look at the paper together, with curiosity rather than a verdict.',
           },
           {
-            p: 'Our approach is plain: a grade matters because it shows what a student has understood and where further work is needed. It should not become a permanent label or place a limit on a child’s ambitions.',
+            p: 'A grade is a snapshot. It tells you what your child understood on one day, and nothing more. Treat it as a clue about what to practise next, not as a label.',
           },
         ],
       },
@@ -325,13 +328,13 @@ const posts: SeedPost[] = [
         style: 'highlight',
         body: [
           {
-            p: 'No, and a school should be able to say it plainly. We do: a grade does not define a child. It is a stepping stone to the next level of achievement.',
+            p: 'No. One result cannot describe a whole child, and a good school will say so. Your child is more than a number on a page.',
           },
           {
-            p: 'This does not mean lowering the bar. The answer is not to make education easier. It means identifying where a student is struggling, providing effective support and expecting that student to continue working towards a higher standard.',
+            p: 'This does not mean lowering the bar. Easier work is not the answer. The answer is to find the exact spot where your child is stuck, give help that fits it, and keep expecting them to improve.',
           },
           {
-            p: 'It comes down to a sentence worth repeating at home: “There is always a path forward.”',
+            p: 'A sentence worth repeating at home: “We will work out the next step together.”',
           },
         ],
       },
@@ -376,7 +379,7 @@ const posts: SeedPost[] = [
               'Praise effort, strategy and improvement, not just the result.',
               'Read together, or read the same book, even for older children. It builds vocabulary and gives you an easy way to talk.',
               'Keep your own tone steady. Your child reads your face before they read the number.',
-              'Remember what school is for. We want students to ask good questions, examine evidence, solve problems and think independently, which grows from curiosity at home as much as from lessons.',
+              'Stay curious. Ask your child what they found interesting this week. Curiosity at home helps them in lessons too.',
             ],
           },
         ],
@@ -391,7 +394,7 @@ const posts: SeedPost[] = [
             p: 'Useful questions to bring: Where exactly is my child finding this hard? What support is already in place? What can I do at home that matches what you are doing in class? How will we know in a few weeks whether it is working?',
           },
           {
-            p: 'A good school will welcome these questions. Recognising where a student needs additional support, and making sure they keep progressing, is the school’s job. If you cannot get clear answers, that is useful information too.',
+            p: 'A good school will welcome these questions. Finding out where a child needs extra help is part of the school’s job. If you cannot get clear answers, that is useful information too.',
           },
         ],
       },
@@ -399,7 +402,7 @@ const posts: SeedPost[] = [
         heading: 'Should I worry about AI and homework help?',
         body: [
           {
-            p: 'Many parents now ask whether to allow AI tools while a child is struggling. Our view is balanced: technology and artificial intelligence have a place in school, and young people need to know how to use them well, but they are tools, not the purpose of education.',
+            p: 'Many parents now ask whether to allow AI tools while a child is struggling. Our view is balanced: children do need to learn to use these tools well, but a tool is there to help them learn, not to learn for them.',
           },
           {
             p: 'A tool that hands over the answer gives speed without understanding. A child who is already behind needs the opposite. If your child uses one, ask them to explain the answer back to you in their own words. If they cannot, the learning has not happened yet.',
@@ -413,7 +416,7 @@ const posts: SeedPost[] = [
             p: 'You are entitled to expect a clear response. In practice that means a teacher who knows your child by name, finds the specific gap, offers support that is matched to it, and keeps expecting more.',
           },
           {
-            p: 'It also means attention to the child as well as the marks. We return often to an old saying: “Educating the mind without educating the heart is no education at all.” At Nucleus that means combining academic ambition with the judgement and character to use education responsibly.',
+            p: 'It also means attention to the child as well as the marks. A child who feels known and safe at school is far more willing to try again after a poor result.',
           },
           {
             p: 'The international Cambridge curriculum helps because it is built in clear stages, so a school can see exactly where a child’s understanding stopped and begin again from there. If you are comparing schools, our guide to choosing an international school in Addis Ababa lists the questions worth asking about support.',
@@ -429,18 +432,18 @@ const posts: SeedPost[] = [
         style: 'highlight',
         body: [
           {
-            p: 'Nucleus International Schools teaches the international Cambridge curriculum from age 2 through Year 9 (Grade 8) in Mekanisa, Addis Ababa. The belief that there is always a path forward shapes how we respond when a student is discouraged by a result.',
+            p: 'Nucleus International Schools teaches the international Cambridge curriculum from age 2 through Year 9 (Grade 8) in Mekanisa, Addis Ababa. If your child is discouraged by a result, we are happy to talk it through.',
           },
           {
-            p: 'Our admissions team’s full piece, including what we mean by an education of the heart, is in the second issue of The People Behind Nucleus. To visit a classroom or talk through your child’s situation, call +2519 81 99 99 22 or start the registration form.',
+            p: 'For a lighter look at family life around school, read our newsletter issue on [homework nights](/newsletter/homework-a-family-affair). To visit a classroom or talk through your child’s situation, call +2519 81 99 99 22 or start the registration form.',
           },
         ],
       },
     ],
     related: [
       {
-        label: 'What our admissions team tells parents about a bad grade',
-        url: '/newsletter/when-your-child-gets-a-bad-grade',
+        label: 'Homework: a family affair nobody signed up for',
+        url: '/newsletter/homework-a-family-affair',
       },
       {
         label: 'How to choose an international school in Addis Ababa',
@@ -642,6 +645,202 @@ const posts: SeedPost[] = [
       },
       { label: 'The Cambridge pathway at Nucleus', url: '/cambridge-pathway' },
       { label: 'Meet the team at Nucleus', url: '/about' },
+      { label: 'Register your child at Nucleus', url: '/register' },
+    ],
+  },
+
+  {
+    title: 'How to Help Your Child With Homework: A Parent’s Guide',
+    slug: 'how-to-help-your-child-with-homework',
+    category: 'parent-resources',
+    excerpt:
+      'Homework nights are hard for many families. Here is how to set a routine, help without taking over, cope with methods you do not know, handle projects and screens, and when to talk to the teacher.',
+    heroImageUrl: `${ITC}/gp01-global-perspectives-class.webp`,
+    publishedAt: '2026-12-01T08:00:00.000Z',
+    meta: {
+      title: 'How to Help Your Child With Homework',
+      description:
+        'How to help your child with homework: set a routine, help without taking over, handle projects and screens, and know when to talk to the teacher.',
+    },
+    sections: [
+      {
+        body: [
+          {
+            p: 'It is evening. Dinner is nearly ready. Then your child says, “I have homework.” Suddenly the evening is not quiet any more.',
+          },
+          {
+            p: 'Almost every parent knows this moment. This guide is for parents who want to help with homework without doing it for their child. It is written by Nucleus International Schools, an international school in Addis Ababa.',
+          },
+        ],
+        images: [
+          {
+            imageUrl: `${ITC}/gp01-global-perspectives-class.webp`,
+            alt: 'Students working at a shared table in a bright Nucleus classroom while their teacher looks on',
+          },
+        ],
+      },
+      {
+        heading: 'Why does homework matter?',
+        body: [
+          {
+            p: 'Homework gives children a chance to practise what they learned in class. It also teaches them to plan, to keep going when something is hard, and to take responsibility for their own work.',
+          },
+        ],
+      },
+      {
+        heading: 'How do I set up a homework routine?',
+        body: [
+          {
+            p: 'A routine takes the arguments out of the evening. Children cope better when they know what happens next.',
+          },
+          {
+            ul: [
+              'Pick a regular time. Many children work best after a snack and a short rest, not straight off the school bus.',
+              'Keep it short and steady. Twenty focused minutes beat an hour of a tired child staring at a page.',
+              'Ask your child to check the homework list before the routine starts, so there are no surprises at bedtime.',
+              'Finish at a set time. If the work is not done, tell the teacher. Do not stay up late to finish it.',
+              'Keep a sleep routine. A rested child learns more than a tired one.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'What makes a good place to do homework?',
+        body: [
+          {
+            p: 'You do not need a special desk. You need a table, good light and a calm spot. Turn off the television. Keep the phone away unless the task needs it. If you have more than one child, give each a space, or take turns.',
+          },
+        ],
+      },
+      {
+        heading: 'How can I help without taking over?',
+        body: [
+          {
+            p: 'The golden rule is simple: the homework belongs to your child. Your job is to help them do it, not to do it for them.',
+          },
+          {
+            ul: [
+              'Ask first. “What do you have to do? Where would you start?”',
+              'Give a hint, not the answer. “What did your teacher show you last time?”',
+              'Let them make mistakes. A mistake that the teacher sees shows what to teach next.',
+              'Praise effort and improvement, not only the right answer.',
+              'Stay nearby. Sometimes a child just needs someone in the room.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'What if I do not know the method?',
+        body: [
+          {
+            p: 'This happens to every parent. Methods change, and the way you learned division may not be the way your child learns it today. That is fine.',
+          },
+          {
+            p: 'Ask your child to teach you. Explaining a method is one of the best ways to learn it. If you are both stuck, write a short note or message to the class teacher. Please do not teach a different method at home. Two methods can confuse a child more than none.',
+          },
+        ],
+        images: [
+          {
+            imageUrl: `${ITC}/gp01-tilahun-with-student.webp`,
+            alt: 'A Nucleus teacher standing beside a young girl as she sorts counting beads on a table',
+          },
+        ],
+      },
+      {
+        heading: 'What about school projects?',
+        body: [
+          {
+            p: 'Projects often arrive with a short deadline. Try to stay calm, and keep the job where it belongs.',
+          },
+          {
+            ul: [
+              'Ask your child to plan it. What do they need, and what will they do first?',
+              'Help with the practical side: find the card, the glue or a lift to the shop.',
+              'Let your child do the building, drawing and writing.',
+              'Start early. Ask on the day the project is set, not the night before.',
+              'Let them present it in their own words, even if the model is a little crooked.',
+            ],
+          },
+          {
+            p: 'A child who made a rough model alone has learned more than a child who handed in a perfect one made by an adult. If you enjoy a good school-project story, read our newsletter issue [Homework: A Family Affair Nobody Signed Up For](/newsletter/homework-a-family-affair).',
+          },
+        ],
+        images: [
+          {
+            imageUrl: `${IMG}/week3-city-mat-build.webp`,
+            alt: 'Two Nucleus children kneeling on a play mat, building a model together with plastic bricks',
+          },
+        ],
+      },
+      {
+        heading: 'How do I manage screens during homework?',
+        body: [
+          {
+            p: 'A phone or tablet can help, and it can also steal an hour. Decide the rules before homework starts.',
+          },
+          {
+            ul: [
+              'Use a device only when the task needs it.',
+              'Turn off notifications, games and chat.',
+              'Keep the device in a shared room, not behind a closed door.',
+              'If your child uses an app that gives answers, ask them to explain the answer back to you in their own words. If they cannot, the learning has not happened yet.',
+            ],
+          },
+        ],
+      },
+      {
+        heading: 'How do the teacher and the WhatsApp group fit in?',
+        body: [
+          {
+            p: 'Many classes in Addis Ababa use a parents’ WhatsApp group for reminders. Use it for what it is good at: checking what was set, when it is due and what the class is doing.',
+          },
+          {
+            p: 'Check the homework yourself too, and ask your child what was set. A reminder from the teacher is a safety net. It is not a replacement for a child learning to keep track of their own work.',
+          },
+          {
+            p: 'Keep the group kind and useful. If you have a worry about your own child, write to the teacher directly instead of in the group.',
+          },
+        ],
+      },
+      {
+        heading: 'When should I talk to the teacher?',
+        body: [
+          {
+            p: 'Talk to the teacher early, not after the report arrives. Good reasons to get in touch:',
+          },
+          {
+            ul: [
+              'Your child cannot start the work, even with a hint.',
+              'Homework regularly takes much longer than the teacher expects.',
+              'Your child is upset, worried or in tears about it.',
+              'Your child says they do not understand the lesson.',
+              'You are not sure what the task is asking.',
+            ],
+          },
+          {
+            p: 'Teachers want to know. A short message is usually enough. If your child is falling behind more widely, our guide on [how to help a child who is struggling at school](/news/how-to-help-a-child-struggling-at-school) has more steps.',
+          },
+        ],
+      },
+      {
+        heading: 'Questions parents ask about homework',
+        body: faqBody('how-to-help-your-child-with-homework'),
+      },
+      {
+        heading: 'Where this happens at Nucleus',
+        style: 'highlight',
+        body: [
+          {
+            p: 'Nucleus International Schools is an international school in Addis Ababa, teaching the international Cambridge curriculum from early years to Year 9. Parents and teachers work as a team, and we are always glad to talk about how homework is going. To visit a classroom or ask a question, call +2519 81 99 99 22 or start the registration form.',
+          },
+        ],
+      },
+    ],
+    related: [
+      { label: 'Homework: a family affair nobody signed up for', url: '/newsletter/homework-a-family-affair' },
+      { label: 'How to help a child who is struggling at school', url: '/news/how-to-help-a-child-struggling-at-school' },
+      { label: 'How to choose an international school in Addis Ababa', url: '/news/how-to-choose-international-school-addis-ababa' },
+      { label: 'The Cambridge pathway at Nucleus', url: '/cambridge-pathway' },
       { label: 'Register your child at Nucleus', url: '/register' },
     ],
   },
