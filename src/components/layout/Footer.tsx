@@ -83,7 +83,7 @@ export async function Footer() {
         </nav>
 
         <nav aria-label="Footer program links">
-          <p className="font-display text-sm font-semibold uppercase tracking-wider text-ochre">Programs</p>
+          <p className="font-display text-sm font-semibold uppercase tracking-wider text-ochre">Programmes</p>
           <ul className="mt-4 space-y-2.5 text-sm text-pale/80">
             {PROGRAMS.map((item, i) => (
               <li key={i}>
