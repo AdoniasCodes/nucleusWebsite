@@ -17,6 +17,7 @@ const IMG = '/images/newsletter/summer-camp-2026'
 const CBT = '/images/newsletter/teachers-cbt'
 const PBN = '/images/newsletter/people-behind-nucleus'
 const ITC = '/images/newsletter/inside-the-classroom'
+const LSL = '/images/newsletter/lighter-side-of-school-life'
 
 type SeedSeries = {
   title: string
@@ -85,7 +86,7 @@ const SERIES: SeedSeries[] = [
     slug: 'lighter-side-of-school-life',
     description:
       'Light-hearted, relatable stories of everyday school life at Nucleus International Schools in Addis Ababa, from homework nights to lost lunchboxes, each with a real message underneath.',
-    coverImageUrl: `${ITC}/gp01-global-perspectives-class.webp`,
+    coverImageUrl: `${LSL}/homework-teacher-helps-writing.webp`,
     related: [
       { label: 'How to help your child with homework: a parent’s guide', url: '/news/how-to-help-your-child-with-homework' },
       { label: 'The Cambridge pathway at Nucleus', url: '/cambridge-pathway' },
@@ -1546,12 +1547,6 @@ const lsl01Sections: SeedSection[] = [
       { p: '“What homework?”' },
       { p: 'And there goes your evening.' },
     ],
-    images: [
-      {
-        imageUrl: `${ITC}/gp01-global-perspectives-class.webp`,
-        alt: 'Students working at a shared table in a bright Nucleus classroom while their teacher looks on',
-      },
-    ],
   },
   {
     heading: 'When did mathematics become so complicated?',
@@ -1559,12 +1554,6 @@ const lsl01Sections: SeedSection[] = [
       { p: 'Many of us have university degrees, successful careers and years of experience managing budgets. Yet there is something remarkably humbling about sitting beside a ten-year-old and discovering that we apparently no longer know how to do division.' },
       { p: '“But Mum, that’s not how my teacher does it!”' },
       { p: 'Before long, you are watching a YouTube video on primary school mathematics. Your child, meanwhile, is becoming increasingly concerned about your qualifications.' },
-    ],
-    images: [
-      {
-        imageUrl: `${ITC}/gp01-tilahun-with-student.webp`,
-        alt: 'A Nucleus teacher standing beside a young girl as she sorts counting beads on a table',
-      },
     ],
   },
   {
@@ -1586,12 +1575,6 @@ const lsl01Sections: SeedSection[] = [
       { p: 'The child, of course, has gone to bed.' },
       { p: 'Tempting as it may be to help, we would much rather see a slightly crooked Saturn made by a seven-year-old than a masterpiece produced by their parents.' },
       { p: 'Homework is an opportunity for children to practise, make mistakes and learn to take responsibility. Help them when they need it, but resist the temptation to take over. And please don’t worry if you cannot remember how to do fractions. You are in very good company.' },
-    ],
-    images: [
-      {
-        imageUrl: `${IMG}/week3-city-mat-build.webp`,
-        alt: 'Two Nucleus children kneeling on a play mat, building a model together with plastic bricks',
-      },
     ],
   },
   {
@@ -2170,7 +2153,7 @@ const ISSUES: SeedIssue[] = [
       slug: 'homework-a-family-affair',
       excerpt:
         'It is 6:30 in the evening and the WhatsApp reminder has just landed. A light-hearted look at maths, parent groups and last-minute projects, and why homework is for the child to do.',
-      heroImageUrl: `${ITC}/gp01-global-perspectives-class.webp`,
+      heroImageUrl: `${LSL}/homework-teacher-helps-writing.webp`,
       publishedAt: '2026-12-01T09:00:00.000Z',
       playlistPart: 1,
       meta: {

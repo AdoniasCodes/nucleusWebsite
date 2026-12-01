@@ -672,12 +672,6 @@ const posts: SeedPost[] = [
             p: 'Almost every parent knows this moment. This guide is for parents who want to help with homework without doing it for their child. It is written by Nucleus International Schools, an international school in Addis Ababa.',
           },
         ],
-        images: [
-          {
-            imageUrl: `${ITC}/gp01-global-perspectives-class.webp`,
-            alt: 'Students working at a shared table in a bright Nucleus classroom while their teacher looks on',
-          },
-        ],
       },
       {
         heading: 'Why does homework matter?',
@@ -739,12 +733,6 @@ const posts: SeedPost[] = [
             p: 'Ask your child to teach you. Explaining a method is one of the best ways to learn it. If you are both stuck, write a short note or message to the class teacher. Please do not teach a different method at home. Two methods can confuse a child more than none.',
           },
         ],
-        images: [
-          {
-            imageUrl: `${ITC}/gp01-tilahun-with-student.webp`,
-            alt: 'A Nucleus teacher standing beside a young girl as she sorts counting beads on a table',
-          },
-        ],
       },
       {
         heading: 'What about school projects?',
@@ -763,12 +751,6 @@ const posts: SeedPost[] = [
           },
           {
             p: 'A child who made a rough model alone has learned more than a child who handed in a perfect one made by an adult. If you enjoy a good school-project story, read our newsletter issue [Homework: A Family Affair Nobody Signed Up For](/newsletter/homework-a-family-affair).',
-          },
-        ],
-        images: [
-          {
-            imageUrl: `${IMG}/week3-city-mat-build.webp`,
-            alt: 'Two Nucleus children kneeling on a play mat, building a model together with plastic bricks',
           },
         ],
       },
