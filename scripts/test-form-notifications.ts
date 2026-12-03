@@ -61,6 +61,15 @@ try {
   assert.match(app.mails[0].text, /Reply All reaches them/)
   assert.equal(app.mails[1].attachments.length, 1)
 
+  // Early Years registrations go ONLY to the Early Years list; managers still get their copy.
+  const ey = await make('admission-applications', {
+    studentName: 'ZZ Test Early', childFirstName: 'ZZ', childLastName: 'Early', gradeApplyingTo: 'Early Year 1',
+    preferredCampus: 'Early Years Campus (South African Campus, Bisrate Gebriel)', fatherFirstName: 'Test',
+    fatherEmail: 'test-father@example.com', fatherIdType: 'passport', fatherPassport: 'X1',
+    docPhotos: true, declarationName: 'Test Parent', applicationDate: '2026-12-03',
+  })
+  pair(ey.mails, 'sabafiresew@gmail.com', 'registration early years')
+
   const inq = await make('admissions-inquiries', { parentName: 'ZZ Test Parent', email: 'test-inquiry@example.com', message: 'hello' })
   pair(inq.mails, 'melatnucleus@gmail.com', 'enquiry')
   assert.deepEqual(inq.mails[0].cc, ['test-inquiry@example.com'])

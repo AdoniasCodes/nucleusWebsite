@@ -137,7 +137,12 @@ export const notifyAdmission =
         }
       }
 
-      const rec = await getFormRecipients(req.payload, isApp ? 'registration' : 'admissions-enquiry')
+      // Each campus's admissions team gets only its own registrations; managers still get every one.
+      const isEarlyYears = isApp && /bisrate|early years/i.test(str(d.preferredCampus))
+      const rec = await getFormRecipients(
+        req.payload,
+        isApp ? (isEarlyYears ? 'registration-early-years' : 'registration') : 'admissions-enquiry',
+      )
       await send('admissions email', {
         to: rec.to.join(', '),
         cc: parentEmails.length ? parentEmails : undefined,

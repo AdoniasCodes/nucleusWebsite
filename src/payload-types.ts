@@ -2220,6 +2220,7 @@ export interface FormNotification {
     | {
         form:
           | 'registration'
+          | 'registration-early-years'
           | 'admissions-enquiry'
           | 'tour-booking'
           | 'career-application'

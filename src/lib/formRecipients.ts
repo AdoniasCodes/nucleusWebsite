@@ -2,7 +2,8 @@ import type { Payload } from 'payload'
 
 /** Every form that emails the school. The key is stored in the "Form notifications" global. */
 export const FORM_OPTIONS = [
-  { label: 'Registration (admission application)', value: 'registration' },
+  { label: 'Registration: Primary and Lower Secondary Campus (Year 1 to Year 9)', value: 'registration' },
+  { label: 'Registration: Early Years Campus', value: 'registration-early-years' },
   { label: 'Admissions enquiry', value: 'admissions-enquiry' },
   { label: 'Tour or visit booking', value: 'tour-booking' },
   { label: 'Career application', value: 'career-application' },
@@ -13,6 +14,7 @@ export const FORM_OPTIONS = [
 export type FormKey = (typeof FORM_OPTIONS)[number]['value']
 
 const ADMISSIONS_KEYS: FormKey[] = ['registration', 'admissions-enquiry']
+const EARLY_YEARS_DEFAULT = 'sabafiresew@gmail.com'
 
 const split = (s: string | undefined) =>
   (s ?? '')
@@ -29,7 +31,9 @@ const clean = (list: unknown): string[] => {
 
 /** Code defaults and env overrides: used only when a list is empty or the global cannot be read. */
 const fallbackTo = (form: FormKey): string[] =>
-  ADMISSIONS_KEYS.includes(form)
+  form === 'registration-early-years'
+    ? split(process.env.EARLY_YEARS_NOTIFY_TO || EARLY_YEARS_DEFAULT)
+    : ADMISSIONS_KEYS.includes(form)
     ? split(process.env.ADMISSIONS_NOTIFY_TO || 'melatnucleus@gmail.com')
     : split(process.env.LEAD_NOTIFY_TO || 'info@nucleusinternationalschoolsystem.com')
 
