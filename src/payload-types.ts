@@ -789,6 +789,10 @@ export interface AdmissionsInquiry {
   phone?: string | null;
   childAge?: string | null;
   childGrade?: string | null;
+  /**
+   * Chosen by the family. Decides which campus team gets the email (Form notifications).
+   */
+  preferredCampus?: string | null;
   childAgeOrGrade?: string | null;
   interest?: ('general' | 'registration' | 'fee-request' | 'admissions' | 'summer-camp') | null;
   message?: string | null;
@@ -811,6 +815,10 @@ export interface TourBooking {
   phone?: string | null;
   childAge?: string | null;
   childGrade?: string | null;
+  /**
+   * Chosen by the family. Decides which campus team gets the email (Form notifications).
+   */
+  preferredCampus?: string | null;
   childAgeOrGrade?: string | null;
   preferredDate?: string | null;
   preferredTime?: ('morning' | 'afternoon') | null;
@@ -1795,6 +1803,7 @@ export interface AdmissionsInquiriesSelect<T extends boolean = true> {
   phone?: T;
   childAge?: T;
   childGrade?: T;
+  preferredCampus?: T;
   childAgeOrGrade?: T;
   interest?: T;
   message?: T;
@@ -1813,6 +1822,7 @@ export interface TourBookingsSelect<T extends boolean = true> {
   phone?: T;
   childAge?: T;
   childGrade?: T;
+  preferredCampus?: T;
   childAgeOrGrade?: T;
   preferredDate?: T;
   preferredTime?: T;
@@ -2214,18 +2224,21 @@ export interface SeoSetting {
 export interface FormNotification {
   id: number;
   /**
-   * Add one row per form, then list the people who should receive it. Each person gets the same email at once. If a form has no row, or its list is empty, the email goes to the school's default inbox instead.
+   * Add one row per form and campus, then list the people who should receive it. Each person gets the same email at once. A row with a campus gets only that campus's forms. A row with no campus gets the rest (forms with no campus chosen, or a campus with no row of its own). If nothing matches, the email goes to the school's default inbox.
    */
   routes?:
     | {
         form:
           | 'registration'
-          | 'registration-early-years'
           | 'admissions-enquiry'
           | 'tour-booking'
           | 'career-application'
           | 'summer-camp'
           | 'testimonial';
+        /**
+         * Leave empty for all campuses.
+         */
+        campus?: ('early-years' | 'primary') | null;
         recipients?:
           | {
               email: string;
@@ -2323,6 +2336,7 @@ export interface FormNotificationsSelect<T extends boolean = true> {
     | T
     | {
         form?: T;
+        campus?: T;
         recipients?:
           | T
           | {

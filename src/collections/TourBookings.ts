@@ -15,7 +15,7 @@ export const TourBookings: CollectionConfig = {
   labels: { singular: 'Tour Booking', plural: 'Tour Bookings' },
   admin: {
     useAsTitle: 'parentName',
-    defaultColumns: ['parentName', 'preferredDate', 'status', 'createdAt'],
+    defaultColumns: ['parentName', 'preferredCampus', 'preferredDate', 'status', 'createdAt'],
     group: 'Forms',
   },
   access: {
@@ -42,6 +42,13 @@ export const TourBookings: CollectionConfig = {
         { name: 'childAge', type: 'text', label: "Child's age", maxLength: 50, admin: { width: '33%' } },
         { name: 'childGrade', type: 'text', label: 'Grade applying for', maxLength: 100, admin: { width: '34%' } },
       ],
+    },
+    {
+      name: 'preferredCampus',
+      type: 'text',
+      label: 'Campus',
+      maxLength: 100,
+      admin: { description: 'Chosen by the family. Decides which campus team gets the email (Form notifications).' },
     },
     // Legacy column kept (hidden) so the schema change stays additive, no dev-push rename prompt.
     // TODO: drop via a proper migration once we're on production migrations.

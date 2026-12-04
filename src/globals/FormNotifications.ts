@@ -1,6 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
 import { isSuperAdmin, superAdminOnlyUI } from '../access'
+import { CAMPUS_OPTIONS } from '../lib/campuses'
 import { FORM_OPTIONS } from '../lib/formRecipients'
 
 /**
@@ -25,10 +26,21 @@ export const FormNotifications: GlobalConfig = {
       labels: { singular: 'Form', plural: 'Forms' },
       admin: {
         description:
-          'Add one row per form, then list the people who should receive it. Each person gets the same email at once. If a form has no row, or its list is empty, the email goes to the school\'s default inbox instead.',
+          'Add one row per form and campus, then list the people who should receive it. Each person gets the same email at once. A row with a campus gets only that campus\'s forms. A row with no campus gets the rest (forms with no campus chosen, or a campus with no row of its own). If nothing matches, the email goes to the school\'s default inbox.',
       },
       fields: [
-        { name: 'form', type: 'select', required: true, options: [...FORM_OPTIONS] },
+        {
+          type: 'row',
+          fields: [
+            { name: 'form', type: 'select', required: true, options: [...FORM_OPTIONS], admin: { width: '50%' } },
+            {
+              name: 'campus',
+              type: 'select',
+              options: CAMPUS_OPTIONS,
+              admin: { width: '50%', description: 'Leave empty for all campuses.' },
+            },
+          ],
+        },
         {
           name: 'recipients',
           type: 'array',

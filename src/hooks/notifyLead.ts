@@ -22,6 +22,7 @@ const FIELD_ORDER = [
   'quote',
   'parentName',
   'fullName',
+  'preferredCampus',
   'email',
   'phone',
   'childAge',
@@ -46,6 +47,7 @@ const LABELS: Record<string, string> = {
   fullName: 'Applicant',
   positionLabel: 'Position applied for',
   yearsExperience: 'Years of experience',
+  preferredCampus: 'Campus',
   email: 'Email',
   phone: 'Phone',
   childAge: "Child's age",
@@ -159,12 +161,12 @@ export const notifyLead = (kind: string, formKey: FormKey): CollectionAfterChang
     const who = doc?.parentName ?? doc?.fullName ?? doc?.authorName ?? doc?.studentName ?? 'Unknown'
     const subject = isCareer
       ? `New job application: ${who}, ${doc?.positionLabel ?? doc?.position ?? 'position not given'}`
-      : `New ${kind}: ${who}`
+      : `New ${kind}: ${who}${doc?.preferredCampus ? `, ${doc.preferredCampus}` : ''}`
     // Staff can hit "Reply" and write straight back to the parent or applicant.
     const replyTo = typeof doc?.email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(doc.email) ? doc.email : undefined
 
     try {
-      const rec = await getFormRecipients(req.payload, formKey)
+      const rec = await getFormRecipients(req.payload, formKey, doc?.preferredCampus)
       const send = async (label: string, opts: Parameters<typeof req.payload.sendEmail>[0]) => {
         try {
           await req.payload.sendEmail(opts)

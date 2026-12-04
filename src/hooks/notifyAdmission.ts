@@ -54,6 +54,7 @@ function inquiryRows(doc: Record<string, unknown>): Row[] {
     ['Name', str(doc.parentName)],
     ['Email', str(doc.email)],
     ['Phone', str(doc.phone)],
+    ['Campus', shortCampus(str(doc.preferredCampus))],
     ["Child's age", str(doc.childAge)],
     ['Year applying for', str(doc.childGrade)],
     ['Message', str(doc.message)],
@@ -83,7 +84,7 @@ export const notifyAdmission =
       const who = isApp ? str(d.studentName) || 'Unknown' : str(d.parentName) || 'Unknown'
       const subject = isApp
         ? `New registration: ${who}${d.gradeApplyingTo ? `, ${gradeLabel(str(d.gradeApplyingTo))}` : ''}${d.preferredCampus ? `, ${shortCampus(str(d.preferredCampus))}` : ''}`
-        : `New admissions enquiry: ${who}`
+        : `New admissions enquiry: ${who}${d.preferredCampus ? `, ${shortCampus(str(d.preferredCampus))}` : ''}`
 
       const alert = 'Please reply to this family promptly. They are copied on this email, so Reply All reaches them.'
       const intro = isApp
@@ -137,12 +138,8 @@ export const notifyAdmission =
         }
       }
 
-      // Each campus's admissions team gets only its own registrations; managers still get every one.
-      const isEarlyYears = isApp && /bisrate|early years/i.test(str(d.preferredCampus))
-      const rec = await getFormRecipients(
-        req.payload,
-        isApp ? (isEarlyYears ? 'registration-early-years' : 'registration') : 'admissions-enquiry',
-      )
+      // Each campus's team gets only its own forms (Form notifications rows per campus); managers get every one.
+      const rec = await getFormRecipients(req.payload, isApp ? 'registration' : 'admissions-enquiry', d.preferredCampus)
       await send('admissions email', {
         to: rec.to.join(', '),
         cc: parentEmails.length ? parentEmails : undefined,

@@ -12,6 +12,7 @@ import { Icon } from '@/components/ui/Icon'
 import { submitForm, type FormState } from '@/app/(frontend)/actions/submitForm'
 import { trackLead } from '@/lib/pixels'
 import { gradeLabel } from '@/components/admissions/applicationVariants'
+import { CAMPUSES } from '@/lib/campuses'
 
 /** Year groups served: Early Years through Year 9. Used by the "Year group applying for" dropdown. */
 const GRADE_OPTIONS = [
@@ -186,6 +187,20 @@ export function FormBlock(props: FormBlockType & { anchor?: string; formToken?: 
                     {GRADE_OPTIONS.map((g) => (
                       <option key={g} value={g}>
                         {gradeLabel(g)}
+                      </option>
+                    ))}
+                  </select>
+                </Field>
+              )}
+
+              {!isSummerCamp && (
+                // Each campus has its own team: this choice decides who gets the email.
+                <Field label={isTour ? 'Campus to visit *' : 'Campus'}>
+                  <select name="preferredCampus" required={isTour} className={inputBase} defaultValue="">
+                    <option value="">{isTour ? 'Select a campus…' : 'Not sure yet'}</option>
+                    {CAMPUSES.map((c) => (
+                      <option key={c.value} value={c.label}>
+                        {c.label}
                       </option>
                     ))}
                   </select>

@@ -5,6 +5,7 @@ import { getPayloadClient } from '@/lib/payload'
 import { verifyFormToken } from '@/lib/formToken'
 import { normalizePhone, PHONE_ERROR, cleanText } from '@/lib/phone'
 import { bothCampusesText } from '@/lib/campusPhones'
+import { campusKey } from '@/lib/campuses'
 
 export type FormState = { status: 'idle' | 'success' | 'error'; message: string }
 
@@ -82,6 +83,8 @@ export async function submitForm(_prev: FormState, formData: FormData): Promise<
   // Normalized before storing: Ethiopian mobiles → 09.../07..., international → +E.164.
   const phone = normalizePhone(get('phone'))
   if (!phone) return { status: 'error', message: PHONE_ERROR }
+  // Each campus runs its own tours, so a tour must name one (it decides who gets the email).
+  if (formType === 'tour' && !campusKey(preferredCampus)) return { status: 'error', message: 'Please choose which campus you would like to visit.' }
 
   try {
     const payload = await getPayloadClient()
@@ -95,6 +98,7 @@ export async function submitForm(_prev: FormState, formData: FormData): Promise<
           phone,
           childAge,
           childGrade,
+          preferredCampus,
           preferredDate: get('preferredDate') || undefined,
           preferredTime: (get('preferredTime') as 'morning' | 'afternoon') || undefined,
           heardAbout: get('heardAbout', 100) || undefined,
@@ -131,6 +135,7 @@ export async function submitForm(_prev: FormState, formData: FormData): Promise<
           childAge,
           childGrade,
           interest,
+          preferredCampus: preferredCampus || undefined,
           message: getLong('message') || undefined,
           sourcePage,
         },

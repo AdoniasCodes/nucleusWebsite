@@ -74,6 +74,18 @@ try {
   pair(inq.mails, 'melatnucleus@gmail.com', 'enquiry')
   assert.deepEqual(inq.mails[0].cc, ['test-inquiry@example.com'])
   assert.equal(inq.mails[0].subject, 'New admissions enquiry: ZZ Test Parent')
+  const inqEy = await make('admissions-inquiries', { parentName: 'ZZ Test Parent EY', email: 'test-inquiry@example.com', preferredCampus: 'Early Years Campus (Bisrate Gabriel)' })
+  pair(inqEy.mails, 'sabafiresew@gmail.com', 'enquiry early years')
+  assert.equal(inqEy.mails[0].subject, 'New admissions enquiry: ZZ Test Parent EY, Early Years Campus')
+  const inqP = await make('admissions-inquiries', { parentName: 'ZZ Test Parent P', email: 'test-inquiry@example.com', preferredCampus: 'Primary and Middle School Campus (Vatican)' })
+  pair(inqP.mails, 'melatnucleus@gmail.com', 'enquiry primary (all-campus row)')
+
+  // Tours: each campus has its own row; a tour with no campus has no row and falls back.
+  const tourV = await make('tour-bookings', { parentName: 'ZZ Test Tour V', email: 'zz-tour@example.com', preferredCampus: 'Primary and Middle School Campus (Vatican)' })
+  pair(tourV.mails, 'jordiworku16@gmail.com', 'tour vatican')
+  assert.match(tourV.mails[0].text, /Campus: Primary and Middle School Campus \(Vatican\)/)
+  const tourE = await make('tour-bookings', { parentName: 'ZZ Test Tour E', email: 'zz-tour@example.com', preferredCampus: 'Early Years Campus (Bisrate Gabriel)' })
+  pair(tourE.mails, 'sabafiresew@gmail.com', 'tour early years')
 
   // Forms with an empty list fall back to LEAD_NOTIFY_TO (or the code default).
   const leadTo = process.env.LEAD_NOTIFY_TO || 'info@nucleusinternationalschoolsystem.com'
@@ -97,7 +109,7 @@ try {
     fullName: 'ZZ Test Applicant', email: 'zz-applicant@example.com', phone: '+251900000000', yearsExperience: '5',
     position: 'other', otherPosition: 'ZZ Test Role', positionLabel: 'ZZ Test Role', message: 'ZZ cover note for the test application.', cv: cv.id, sourcePage: '/careers',
   })
-  pair(car.mails, 'meaza.abzaw@gmail.com', 'career')
+  pair(car.mails, 'meaza.abzaw@gmail.com, meaza.m@nucints.com', 'career')
   const c = car.mails[0]
   assert.equal(c.subject, 'New job application: ZZ Test Applicant, ZZ Test Role')
   assert.equal(c.replyTo, 'zz-applicant@example.com')
