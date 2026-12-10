@@ -11,7 +11,8 @@ import Script from 'next/script'
  * `src/lib/pixels.ts` (`trackLead`) on successful submit.
  * (Microsoft Clarity was removed 2026-06-11: re-add from git history if heatmaps are wanted later.)
  */
-// GA4: defaults to the live Nucleus Measurement ID; override via env if it ever changes.
+// GA4: visits go to BOTH. GA_ID is the June 2026 property (no login for it); GA_OWNED_ID is the one we can read.
+const GA_OWNED_ID = 'G-03MES6759R'
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-9WN6K3GHST'
 // Marketing pixels: OFF until Eyoel adds the IDs (env or hardcode default here, like GA4 above).
 const FB_PIXEL_ID = process.env.NEXT_PUBLIC_FB_PIXEL_ID || ''
@@ -22,9 +23,9 @@ export function Analytics() {
     <>
       {GA_ID && (
         <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_OWNED_ID}`} strategy="afterInteractive" />
           <Script id="ga4-init" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}
+            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');gtag('config','${GA_OWNED_ID}');`}
           </Script>
         </>
       )}
