@@ -117,6 +117,12 @@ export default buildConfig({
     meta: {
       titleSuffix: '| Nucleus International Schools',
     },
+    components: {
+      afterNavLinks: ['@/components/admin/ReportNavLink#ReportNavLink'],
+      views: {
+        marketingReport: { Component: '@/components/admin/MarketingReport#MarketingReport', path: '/marketing-report' },
+      },
+    },
   },
   // Order here = order in the admin sidebar (within each `admin.group`).
   collections: [

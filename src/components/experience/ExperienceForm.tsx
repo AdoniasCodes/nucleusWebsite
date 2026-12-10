@@ -32,6 +32,7 @@ export function ExperienceForm({ formToken, facebookUrl }: { formToken: string; 
   const [state, action, isPending] = useActionState(submitTestimonial, initial)
   const [modal, setModal] = useState<string | null>(null)
   const [phone, setPhone] = useState('')
+  const [words, setWords] = useState('')
   const okRef = useRef<HTMLButtonElement>(null)
 
   // Every error (server or client) opens a blocking modal with an OK button, the site convention.
@@ -49,14 +50,39 @@ export function ExperienceForm({ formToken, facebookUrl }: { formToken: string; 
         <h2 className="mt-4 text-2xl text-navy">Thank you</h2>
         <p className="mt-3 text-lg text-ink/80">{state.message}</p>
         <p className="mt-6 text-ink/70">Would you also share it where other parents look?</p>
-        <a
-          href={facebookUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-4 inline-flex min-h-[3rem] items-center justify-center rounded-full bg-ochre px-7 py-3 font-display font-semibold text-navy transition-colours hover:bg-ochre-600"
-        >
-          Also leave a review on Facebook
-        </a>
+        <p className="mt-2 text-sm text-ink/60">
+          The first button copies your words. On Facebook, press and hold (or right click) and choose Paste.
+        </p>
+        <textarea
+          readOnly
+          value={words}
+          rows={4}
+          aria-label="Your words"
+          onFocus={(e) => e.target.select()}
+          className={`${inputBase} mt-3`}
+        />
+        <div className="mt-4 flex flex-col items-center gap-3">
+          <a
+            href={facebookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            // The text box above is the fallback if the browser blocks copying.
+            onClick={() => navigator.clipboard?.writeText(words).catch(() => {})}
+            className="inline-flex min-h-[3rem] items-center justify-center rounded-full bg-ochre px-7 py-3 font-display font-semibold text-navy transition-colours hover:bg-ochre-600"
+          >
+            Copy my words and review on Facebook
+          </a>
+          <a
+            href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(facebookUrl.replace(/\/reviews$/, ''))}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => navigator.clipboard?.writeText(words).catch(() => {})}
+            className="inline-flex min-h-[3rem] items-center justify-center rounded-full border border-navy/20 px-7 py-3 font-display font-semibold text-navy"
+          >
+            Share our page on my profile
+          </a>
+        </div>
+        <p className="mt-3 text-sm text-ink/60">When sharing, type @Nucleus to tag our page.</p>
       </div>
     )
   }
@@ -66,6 +92,7 @@ export function ExperienceForm({ formToken, facebookUrl }: { formToken: string; 
       <form
         action={action}
         onSubmit={(e) => {
+          setWords(new FormData(e.currentTarget).get('quote')?.toString().trim() ?? '')
           if (phone.trim()) {
             const n = normalizePhone(phone)
             if (!n) {
