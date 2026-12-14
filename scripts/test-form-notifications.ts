@@ -109,7 +109,7 @@ try {
     fullName: 'ZZ Test Applicant', email: 'zz-applicant@example.com', phone: '+251900000000', yearsExperience: '5',
     position: 'other', otherPosition: 'ZZ Test Role', positionLabel: 'ZZ Test Role', message: 'ZZ cover note for the test application.', cv: cv.id, sourcePage: '/careers',
   })
-  pair(car.mails, 'meaza.abzaw@gmail.com, meaza.m@nucints.com', 'career')
+  pair(car.mails, 'meaza.m@nucints.com', 'career')
   const c = car.mails[0]
   assert.equal(c.subject, 'New job application: ZZ Test Applicant, ZZ Test Role')
   assert.equal(c.replyTo, 'zz-applicant@example.com')
