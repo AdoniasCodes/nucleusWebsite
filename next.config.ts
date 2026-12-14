@@ -51,6 +51,7 @@ const nextConfig: NextConfig = {
   // then serve that copy to Google too. A canonical outside <head> is ignored, so every client
   // gets blocking metadata in <head>.
   htmlLimitedBots: /.*/,
+  poweredByHeader: false,
   async headers() {
     const noindex = [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive' }]
     return [
