@@ -183,7 +183,7 @@ const posts: SeedPost[] = [
         heading: 'How Nucleus handles the early years',
         body: [
           {
-            p: 'Nucleus International Schools teaches the international Cambridge curriculum from Early Years to Year 9. Our Early Years Campus opened at Abo Mekanisa in 2022 and now runs at Bisrate Gebriel (South African Campus). Year 1 to Year 9 is taught at our Vatican campus in Sarbet. The prospectus describes the Early Years stage as a foundation stage focused on language, numeracy, social skills and play-based learning, and we welcome children from age 2. Because the early years and the primary years sit on one pathway, the move into Year 1 is a planned step inside the same school community.',
+            p: 'Nucleus International Schools teaches the international Cambridge curriculum from Early Years to Year 9. Our Early Years Campus opened at Abo Mekanisa in 2022 and now runs at Bisrate Gebriel (South African Campus). Year 1 to Year 9 is taught at our Vatican campus in Sarbet. The prospectus describes the Early Years stage as a foundation stage focused on language, numeracy, social skills and play-based learning, and we welcome children from age 3. Because the early years and the primary years sit on one pathway, the move into Year 1 is a planned step inside the same school community.',
           },
           {
             p: 'Fees are shared by phone: call +2519 81 99 99 22 and we will walk you through them. When you are ready, you can [register your child](/register) or book a visit and watch a normal school day.',
