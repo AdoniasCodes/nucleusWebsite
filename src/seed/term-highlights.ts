@@ -62,6 +62,9 @@ export const TERM_SERIES = {
     'The moments that close each term at Nucleus International Schools in Addis Ababa: celebrations, student exhibitions and reports, told for parents.',
   coverImageUrl: HERO.art,
   related: [
+    { label: 'Inclusive school celebrations: a parent guide', url: '/news/inclusive-school-celebrations' },
+    { label: 'Why art and design matter in primary school', url: '/news/art-and-design-in-primary-school' },
+    { label: 'How to read a school report card', url: '/news/how-to-read-a-school-report-card' },
     { label: 'The Cambridge pathway at Nucleus', url: '/cambridge-pathway' },
     { label: 'Register your child at Nucleus', url: '/register' },
   ],
@@ -119,7 +122,7 @@ export const TERM_ISSUES: Issue[] = [
       meta: {
         title: 'School Art and Design Fair at Nucleus, Addis Ababa',
         description:
-          'School art and design fair at Nucleus, Addis Ababa: children showed and sold their own work, and half of each sale goes to our school charity.',
+          'Children sold their own work at our school art and design fair in Addis Ababa. Half of each sale goes to school charity, half to the young artist.',
       },
     },
     sections: [
