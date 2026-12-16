@@ -119,7 +119,7 @@ export const TERM_ISSUES: Issue[] = [
       meta: {
         title: 'School Art and Design Fair in Addis Ababa',
         description:
-          'At the Nucleus school art and design fair in Addis Ababa, children showed and sold their work. Half of each sale goes to school charity.',
+          'School art and design fair at Nucleus, Addis Ababa: children showed and sold their work, and half of each sale goes to school charity.',
       },
     },
     sections: [
