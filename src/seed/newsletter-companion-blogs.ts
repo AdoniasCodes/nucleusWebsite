@@ -4,6 +4,7 @@ import config from '../payload.config'
 import { richTextFromBlocks, type ContentBlock } from '../lib/lexical'
 import { POST_FAQS } from '../lib/postFaqs'
 import type { Post } from '../payload-types'
+import { TERM_POSTS } from './term-highlights'
 
 /**
  * Companion SEO blogs for three newsletter issues that shipped without one.
@@ -831,7 +832,8 @@ const posts: SeedPost[] = [
 const run = async () => {
   const payload = await getPayload({ config })
 
-  for (const post of posts) {
+  // No hero photo yet = not ready: never publish it (see term-highlights.ts).
+  for (const post of [...posts, ...TERM_POSTS].filter((p) => p.heroImageUrl)) {
     await payload.delete({ collection: 'posts', where: { slug: { equals: post.slug } } }).catch(() => {})
 
     await payload.create({

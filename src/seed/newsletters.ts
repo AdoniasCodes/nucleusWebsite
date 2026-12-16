@@ -2,6 +2,7 @@ import 'dotenv/config'
 import { getPayload } from 'payload'
 import config from '../payload.config'
 import { richTextFromBlocks, type ContentBlock } from '../lib/lexical'
+import { TERM_ISSUES, TERM_SERIES } from './term-highlights'
 import type { Post } from '../payload-types'
 import { LEGACY_NEWSLETTER_SLUGS } from '../lib/legacySlugs'
 
@@ -2212,6 +2213,9 @@ const contentBlocksFor = (sections: SeedSection[], related: SeedSeries['related'
   return blocks
 }
 
+// No hero photo yet = not ready: never publish it (see term-highlights.ts).
+const READY = [...ISSUES, ...TERM_ISSUES].filter((i) => i.article.heroImageUrl)
+
 const run = async () => {
   const payload = await getPayload({ config })
 
@@ -2226,7 +2230,8 @@ const run = async () => {
   // Upsert every series (playlist) by slug. Never delete them: articles point at them.
   const playlistIds = new Map<string, number>()
   const relatedBySeries = new Map<string, SeedSeries['related']>()
-  for (const series of SERIES) {
+  for (const series of [...SERIES, TERM_SERIES]) {
+    if (!READY.some((i) => i.seriesSlug === series.slug)) continue
     const { related, ...data } = series
     const existing = await payload.find({
       collection: 'playlists',
@@ -2241,7 +2246,7 @@ const run = async () => {
     console.log('playlist ready:', playlist.slug, `(#${playlist.id})`)
   }
 
-  for (const { seriesSlug, article, sections } of ISSUES) {
+  for (const { seriesSlug, article, sections } of READY) {
     const playlistId = playlistIds.get(seriesSlug)
     if (!playlistId) throw new Error(`Unknown seriesSlug "${seriesSlug}" on article "${article.slug}"`)
     await payload.delete({ collection: 'posts', where: { slug: { equals: article.slug } } }).catch(() => {})

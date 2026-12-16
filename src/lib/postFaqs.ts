@@ -17,6 +17,36 @@ import { FAQS_C } from '../seed/expanded-faqs-c'
 export type PostFaq = { q: string; a: string }
 
 export const POST_FAQS: Record<string, PostFaq[]> = {
+  'inclusive-school-celebrations': [
+    {
+      q: 'Can my child skip a school celebration?',
+      a: 'Good schools let families choose. At Nucleus, parents could tell the class teacher through the Communication Book, and other activities would be arranged.',
+    },
+    {
+      q: 'Is a secular celebration still festive?',
+      a: 'Yes. Games, craft and time with friends make a day feel special without any religious content.',
+    },
+  ],
+  'art-and-design-in-primary-school': [
+    {
+      q: 'Does my child need to be talented at art?',
+      a: 'No. Primary art and design is about looking, trying and improving. Skill grows with practice.',
+    },
+    {
+      q: 'Is Art & Design part of Cambridge Primary?',
+      a: 'Yes. Cambridge Primary offers Art & Design as a subject alongside subjects such as English and mathematics.',
+    },
+  ],
+  'how-to-read-a-school-report-card': [
+    {
+      q: 'What should I do about a low mark on a report card?',
+      a: 'Stay calm, read the teacher comment, and ask what would help most. Choose one small goal for next term.',
+    },
+    {
+      q: 'Should I reward my child for a good report?',
+      a: 'Praise effort and habits by name. Time together, such as a favourite meal or an outing, often means more than money.',
+    },
+  ],
   'best-international-schools-addis-ababa': [
     {
       q: 'What is the best international school in Addis Ababa?',
