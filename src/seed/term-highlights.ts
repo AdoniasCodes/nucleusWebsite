@@ -164,7 +164,7 @@ export const TERM_ISSUES: Issue[] = [
       publishedAt: '2026-12-21T08:00:00.000Z',
       playlistPart: 3,
       meta: {
-        title: 'End of First Term Report Cards at Nucleus',
+        title: 'End of First Term Report Cards at Nucleus, Addis Ababa',
         description:
           'How end of first term report cards reached Nucleus parents in Addis Ababa, what each report is for, and a thank you from our School Director.',
       },
