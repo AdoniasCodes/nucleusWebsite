@@ -117,9 +117,9 @@ export const TERM_ISSUES: Issue[] = [
       publishedAt: '2026-12-21T07:00:00.000Z',
       playlistPart: 2,
       meta: {
-        title: 'School Art and Design Fair in Addis Ababa',
+        title: 'School Art and Design Fair at Nucleus, Addis Ababa',
         description:
-          'School art and design fair at Nucleus, Addis Ababa: children showed and sold their work, and half of each sale goes to school charity.',
+          'School art and design fair at Nucleus, Addis Ababa: children showed and sold their own work, and half of each sale goes to our school charity.',
       },
     },
     sections: [
