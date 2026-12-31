@@ -123,6 +123,7 @@ export function FormBlock(props: FormBlockType & { anchor?: string; formToken?: 
           </div>
         ) : (
           <form
+            data-clarity-mask="True"
             action={action}
             onSubmit={(e) => {
               if (!checkPhone()) e.preventDefault()

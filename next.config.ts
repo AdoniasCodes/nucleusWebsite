@@ -25,8 +25,8 @@ const csp = [
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
   "style-src 'self' 'unsafe-inline'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com",
-  "connect-src 'self' https://www.google.com https://www.google-analytics.com https://region1.google-analytics.com https://*.supabase.co https://*.supabase.com",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google.com https://www.gstatic.com https://www.googletagmanager.com https://www.google-analytics.com https://*.clarity.ms",
+  "connect-src 'self' https://www.google.com https://www.google-analytics.com https://region1.google-analytics.com https://*.clarity.ms https://c.bing.com https://*.supabase.co https://*.supabase.com",
   "frame-src 'self' https://www.google.com https://recaptcha.google.com",
   "worker-src 'self' blob:",
 ].join('; ')

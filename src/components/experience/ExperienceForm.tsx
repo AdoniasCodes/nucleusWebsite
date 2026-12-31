@@ -90,6 +90,7 @@ export function ExperienceForm({ formToken, facebookUrl }: { formToken: string; 
   return (
     <>
       <form
+        data-clarity-mask="True"
         action={action}
         onSubmit={(e) => {
           setWords(new FormData(e.currentTarget).get('quote')?.toString().trim() ?? '')

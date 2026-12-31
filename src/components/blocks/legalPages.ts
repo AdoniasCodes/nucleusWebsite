@@ -582,6 +582,10 @@ export const legalPages: Record<string, DefaultPage> = {
                 type: 'p',
                 text: 'Our website uses standard technical cookies to improve user experience, measure traffic, and optimise website functionality. Users can adjust their web browser settings to block cookies, though certain features of our online portal may be affected.',
               },
+              {
+                type: 'p',
+                text: 'We use Google Analytics to count visits and Microsoft Clarity to see how visitors use our pages. Clarity records clicks, scrolling and page views through cookies. Our forms are hidden in these recordings, so we do not see what you type through Clarity.',
+              },
             ],
           },
           {

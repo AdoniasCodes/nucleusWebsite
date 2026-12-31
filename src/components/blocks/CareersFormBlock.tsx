@@ -160,6 +160,7 @@ export function CareersFormBlock({
         <SectionHeading eyebrow={eyebrow} heading={heading} intro={intro} />
 
         <form
+          data-clarity-mask="True"
           action={action}
           onSubmit={(e) => {
             // Both checks run: a single `&&` would hide the CV error whenever the phone is wrong.

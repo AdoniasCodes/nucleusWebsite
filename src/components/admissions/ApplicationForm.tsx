@@ -752,6 +752,7 @@ export function ApplicationForm({
         )}
 
         <form
+          data-clarity-mask="True"
           action={action}
           onSubmit={handleSubmit}
           noValidate

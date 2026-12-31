@@ -9,11 +9,13 @@ import Script from 'next/script'
  * Everything loads `afterInteractive` so it never blocks first paint / hurts the speed score.
  * A standard PageView fires on load; the lead/registration forms fire a conversion event via
  * `src/lib/pixels.ts` (`trackLead`) on successful submit.
- * (Microsoft Clarity was removed 2026-06-11: re-add from git history if heatmaps are wanted later.)
+ * Microsoft Clarity (heatmaps, recordings) is back since 2026-12-31. It needs the clarity.ms and
+ * c.bing.com entries in next.config.ts, and every form carries data-clarity-mask (children's data).
  */
 // GA4: visits go to BOTH. GA_ID is the June 2026 property (no login for it); GA_OWNED_ID is the one we can read.
 const GA_OWNED_ID = 'G-03MES6759R'
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-9WN6K3GHST'
+const CLARITY_ID = 'x4tumr5we9'
 // Marketing pixels: OFF until Eyoel adds the IDs (env or hardcode default here, like GA4 above).
 const FB_PIXEL_ID = process.env.NEXT_PUBLIC_FB_PIXEL_ID || ''
 const TIKTOK_PIXEL_ID = process.env.NEXT_PUBLIC_TIKTOK_PIXEL_ID || ''
@@ -28,6 +30,12 @@ export function Analytics() {
             {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');gtag('config','${GA_OWNED_ID}');`}
           </Script>
         </>
+      )}
+
+      {process.env.NODE_ENV === 'production' && (
+        <Script id="clarity-init" strategy="afterInteractive">
+          {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_ID}");`}
+        </Script>
       )}
 
       {FB_PIXEL_ID && (
