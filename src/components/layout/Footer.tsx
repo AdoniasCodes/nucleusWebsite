@@ -10,6 +10,8 @@ const PROGRAMS = [
   { label: 'Agriculture & Animal Care', href: '/agriculture-animal-care' },
   { label: 'Summer Camp', href: '/summer-camp' },
   { label: 'Nucleus International Preschool', href: 'https://nucleusinternationalpreschool.com' },
+  { label: 'Preschool programmes', href: 'https://nucleusinternationalpreschool.com/programs' },
+  { label: 'Preschool campus, Bisrate Gebriel', href: 'https://nucleusinternationalpreschool.com/new-campus' },
   { label: 'Admissions', href: '/register' },
   { label: 'Careers', href: '/careers' },
   { label: 'Share your experience', href: '/experience' },
